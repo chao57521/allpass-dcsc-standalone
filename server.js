@@ -78,6 +78,11 @@ function serveFile(req, res, rel, extraDirs = []) {
         for (const dir of extraDirs) {
             const candidate = path.join(dir, rel);
             if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) { full = candidate; break; }
+            // Uploads are stored at the root of UPLOADS, while the client previews them via /image/<name>
+            if (rel.startsWith("image/")) {
+                const flat = path.join(dir, rel.slice("image/".length));
+                if (fs.existsSync(flat) && fs.statSync(flat).isFile()) { full = flat; break; }
+            }
         }
     }
     if (!full) return false;

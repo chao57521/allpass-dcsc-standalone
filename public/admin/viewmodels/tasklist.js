@@ -18,10 +18,10 @@ var __extends = (this && this.__extends) || (function () {
 ** 描 述:    任务书管理
 **-----------------------------------------------------------------
 ******************************************************************/
-var allpassdcsc;
-(function (allpassdcsc) {
-    var teacher;
-    (function (teacher) {
+var allpasshve;
+(function (allpasshve) {
+    var admin;
+    (function (admin) {
         var loginEntity = ap.scripts.common.loginentity.instance.getLoginEntity();
         var tasklist = /** @class */ (function (_super) {
             __extends(tasklist, _super);
@@ -58,7 +58,7 @@ var allpassdcsc;
              * 页面开始交互 用于注册初始化Vue组件
              */
             tasklist.prototype.initAtInteractive = function () {
-                var self = tasklistteacherself;
+                var self = this;
                 self.butSave = new ap.ui.widget.button("butSave");
                 self.header = new ap.ui.com.backheader("backheader");
                 self.menu = new ap.ui.com.backmenu("backmenu");
@@ -68,7 +68,7 @@ var allpassdcsc;
              * 初始化静态数据
              */
             tasklist.prototype.renderData = function () {
-                var self = tasklistteacherself;
+                var self = this;
                 //菜单
                 self.menu.options = commonFunction.getMenu(ap.common.commonenum.UserType.管理员);
                 self.menu.defaultOption = ap.common.commonenum.AdminMenu.任务查看;
@@ -80,7 +80,7 @@ var allpassdcsc;
              * 页面js,css加载完成，相当于window.onload()
              */
             tasklist.prototype.initAtComplete = function () {
-                var self = tasklistteacherself;
+                var self = this;
             };
             /**
              * 初始化动态数据
@@ -94,7 +94,7 @@ var allpassdcsc;
              * @param data
              */
             tasklist.prototype.on_getTaskMainList = function (data) {
-                var self = tasklistteacherself;
+                var self = this;
                 //任务书列表
                 self.taskMainList = data;
                 //根据任务书编号获取考题
@@ -107,7 +107,7 @@ var allpassdcsc;
              * @param data
              */
             tasklist.prototype.on_getTaskDataListByTaskMainID = function (data) {
-                var self = tasklistteacherself;
+                var self = this;
                 self.taskDataList = data;
                 //加载考题对应的考题内容
                 if (self.taskDataList.length > 0) {
@@ -119,7 +119,7 @@ var allpassdcsc;
              * @param data
              */
             tasklist.prototype.on_getTaskListByTaskDataID = function (data) {
-                var self = tasklistteacherself;
+                var self = this;
                 self.taskList = data;
                 self.taskList.forEach(function (item, index) {
                     if (item.TaskSourceType == ap.common.commonenum.TaskSourceType.资源附件) {
@@ -145,7 +145,7 @@ var allpassdcsc;
              * @param index 任务书索引
              */
             tasklist.prototype.btnTaskMain = function (index) {
-                var self = tasklistteacherself;
+                var self = this;
                 self.taskMainIndex = index;
                 //重新加载任务书对应的考题
                 self.taskDataIndex = 0;
@@ -156,7 +156,7 @@ var allpassdcsc;
              * @param index 考题索引
              */
             tasklist.prototype.btnTaskData = function (index) {
-                var self = tasklistteacherself;
+                var self = this;
                 self.taskDataIndex = index;
                 //加载考题对应的考题内容
                 self.action("/getTaskListByTaskDataID/" + self.taskDataList[index].TaskDataID);
@@ -165,7 +165,7 @@ var allpassdcsc;
              * 绑定上传组件
              */
             tasklist.prototype.bindUpload = function (divID, index) {
-                var self = tasklistteacherself;
+                var self = tasklistself;
                 var upload = new ap.utility.upload.UploadPackage();
                 upload.uploadTaskfile(divID, ap.common.commonenum.DownAndUpload.officeurl + '/' + self.skillModule, function (file, response, images) {
                     var tempArr = [];
@@ -214,7 +214,7 @@ var allpassdcsc;
              * @returns 返回列表
              */
             tasklist.prototype.bindFileUrl = function (sourceUrl) {
-                var self = tasklistteacherself;
+                var self = tasklistself;
                 if (sourceUrl != "" && sourceUrl != null) {
                     return JSON.parse(sourceUrl);
                 }
@@ -225,7 +225,7 @@ var allpassdcsc;
              * @param key 任务资源索引
              */
             tasklist.prototype.btnTaskSourceType = function (index, key) {
-                var self = tasklistteacherself;
+                var self = tasklistself;
                 self.taskList[index].TaskSourceType = key;
             };
             /**
@@ -234,8 +234,8 @@ var allpassdcsc;
              * @param strFileName
              */
             tasklist.prototype.downloadfile = function (url, strFileName) {
-                var self = tasklistteacherself;
-                commonFunction.downloadfile(self.officeUrl + self.skillModule + '/' + url, strFileName);
+                var self = tasklistself;
+                commonFunction.downloadfile(tasklistself.officeUrl + self.skillModule + '/' + url, strFileName);
             };
             /**
              * 编辑任务书
@@ -249,7 +249,7 @@ var allpassdcsc;
              * 删除
              */
             tasklist.prototype.btnDel = function (taskIndex, fileIndex) {
-                var self = tasklistteacherself;
+                var self = tasklistself;
                 var tempArr = JSON.parse(self.taskList[taskIndex].SourceUrl);
                 tempArr.splice(fileIndex, 1);
                 self.taskList[taskIndex].SourceUrl = JSON.stringify(tempArr);
@@ -258,7 +258,7 @@ var allpassdcsc;
              * 保存
              */
             tasklist.prototype.btnSave = function () {
-                var self = tasklistteacherself;
+                var self = tasklistself;
                 self.taskList.forEach(function (item) {
                     if (item.TaskSourceType == ap.common.commonenum.TaskSourceType.无资源) {
                         item.SourceInfo = "";
@@ -303,7 +303,7 @@ var allpassdcsc;
             };
             return tasklist;
         }(ap.core.page));
-        teacher.tasklist = tasklist;
-    })(teacher = allpassdcsc.teacher || (allpassdcsc.teacher = {}));
-})(allpassdcsc || (allpassdcsc = {}));
-var tasklistteacherself = new allpassdcsc.teacher.tasklist("../workers/taskbll.js");
+        admin.tasklist = tasklist;
+    })(admin = allpasshve.admin || (allpasshve.admin = {}));
+})(allpasshve || (allpasshve = {}));
+var tasklistself = new allpasshve.admin.tasklist("../workers/taskbll.js");

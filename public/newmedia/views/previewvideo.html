@@ -68,10 +68,13 @@
     <form>
         <div class="f-layerpd f-pdt20">
             <div class="m-formbox" style="margin:0 auto;width: 600px;">
-                <video width="600" height="450" controls>
+                <video width="600" height="450" controls v-if="context.isUploadSuc">
                     <source v-if="context.isUploadSuc" v-bind:src="context.video" type="video/mp4">
                     您的浏览器不支持 HTML5 video 标签。
                 </video>
+                <div v-if="!context.isUploadSuc" style="width:600px;height:450px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box;background:#f5f7fa;color:#888;border:1px solid #e6eaef;font-size:14px;line-height:1.8;">
+                    暂无可预览的视频，请先在「短视频发布」「新媒体图文 / 海量文章」等页面生成视频后，再点击预览。
+                </div>
             </div>
         </div>
         <!-- <div class="m-btns">

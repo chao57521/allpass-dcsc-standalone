@@ -125,8 +125,8 @@
                                                         <div v-for="(item,index) in context.taskList">
                                                             <div class="examinationTitle display-flex justify-between f-mgt10">
                                                                 <h2>{{ '任务'+(index+1)+'：'+item.TaskName }}</h2>
-                                                                <!-- <button type="button" class="u-button primary"
-                                                                    v-on:click="context.btnEditTask(item.TaskID,index)">编辑任务</button> -->
+                                                                <button type="button" class="u-button primary"
+                                                                    v-on:click="context.btnEditTask(item.TaskID,index)">编辑任务</button>
                                                             </div>
                                                             <div class="mission-details">
                                                                 <table cellpadding="0" cellspacing="0" border="0" width="100%"
@@ -155,7 +155,8 @@
                                                                             <div class="radio-checkbox-box flex-con">
                                                                                 <ul class="display-flex">
                                                                                     <li v-for="(row,key) in context.taskSourceTypeList"><i
-                                                                                            class="u-radio" v-bind:class="item.TaskSourceType==row.key?'dis':'unseldis'"></i>{{row.value}}</li>
+                                                                                            class="u-radio" v-on:click="context.btnTaskSourceType(index,row.key)"
+                                                                                            v-bind:class="item.TaskSourceType==row.key?'icon-radiosel':''"></i>{{row.value}}</li>
                                                                                 </ul>
                                                                             </div>
                                                                             <div v-show="item.TaskSourceType === 1">
@@ -175,10 +176,10 @@
                                                                                             v-text="files.FileName"
                                                                                             class="f-mgl10"></span>
                                                                                         <a v-on:click="context.downloadfile(files.FileUrl,files.FileName)">下载</a>
-                                                                                        <!-- <a class="f-mgl10" v-on:click="context.btnDel(index,key)">删除</a> -->
+                                                                                        <a class="f-mgl10" v-on:click="context.btnDel(index,key)">删除</a>
                                                                                     </li>
                                                                                 </ul>
-                                                                                <!-- <div class="f-clear">
+                                                                                <div class="f-clear">
                                                                                     <div class="f-left">
                                                                                         <div v-bind:id="'fileUpload'+index"
                                                                                             class=""></div>
@@ -186,7 +187,7 @@
                                                                                     <small class="f-left f-mgl10 f-cgray"><i
                                                                                             class="iconfont icon-tishi"></i>
                                                                                         文档大小1M,支持.pdf;*.ppt;*.pptx;*.doc;*.docx;*.rar;*.zip;*.xls;*.xlsx格式</small>
-                                                                                </div> -->
+                                                                                </div>
                                                                             </div>
                                                                             <div v-if="item.TaskSourceType== 2">
                                                                                 <textarea rows="3" v-model="item.SourceInfo"
@@ -205,9 +206,9 @@
                                 </div>
 
                             </div>
-                            <!-- <div class="m-bottom-pop f-tac">
+                            <div class="m-bottom-pop f-tac">
                                 <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">确定</ap-button>
-                            </div> -->
+                            </div>
                         </div>
                     </div>
                 </div>
