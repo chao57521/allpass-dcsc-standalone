@@ -78,9 +78,9 @@ var ap;
                 //    return;
                 var self = this;
                 return axios.get("../../ap_scripts/config/acbb_basicconfig.acg").then(function (response) {
-                    axios.defaults.baseURL = location.protocol + "//" + response.data.webapi_IP;
+                    axios.defaults.baseURL = location.origin;
                     axios.defaults.headers.post['Content-Type'] = 'application/json';
-                    self.baseurl = location.protocol + "//" + response.data.file_IP + response.data.web_Name;
+                    self.baseurl = location.origin + response.data.web_Name;
                 }).catch(function (error) {
                     console.log(error);
                 });

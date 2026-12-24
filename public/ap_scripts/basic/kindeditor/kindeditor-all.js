@@ -7218,7 +7218,7 @@ KindEditor.plugin('image', function (K) {
                                     srcUrl = commonFunction.getOss_base_file_url() + res.Url;
                                 }
                                 else{
-                                    srcUrl = "http://" + acbbBasicConfig.webapi_IP + res.Url;
+                                    srcUrl = location.protocol + "//" + acbbBasicConfig.webapi_IP + res.Url;
                                 }
                                 
                                 var img = new Image();

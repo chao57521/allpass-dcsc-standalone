@@ -17,6 +17,9 @@ var ap;
                         content = acbbAjaxPackage.ajax_getcontent(acbbCommon.GetPath(path));
                         sessionStore.set(name, content);
                     }
+                    if (name == "acbbBasicConfig" && window.__fixStandaloneOrigin) {
+                        window.__fixStandaloneOrigin(content);
+                    }
                     content.GetValue = function (name) {
                         return content[name];
                     };
@@ -67,22 +70,22 @@ acbbBasicConfig.GetEqshowUpload = function () {
     return acbbBasicConfig.GetValue("eqshowupload");
 };
 acbbBasicConfig.GetEqshowPreview = function () {
-    return "http://" + acbbBasicConfig.GetValue("file_IP")
+    return location.protocol + "//" + acbbBasicConfig.GetValue("file_IP")
         + acbbBasicConfig.GetValue("web_Name")
         + acbbBasicConfig.GetValue("eqshowview");
 };
 acbbBasicConfig.GetEqshowImage = function () {
-    return "http://" + acbbBasicConfig.GetValue("file_IP")
+    return location.protocol + "//" + acbbBasicConfig.GetValue("file_IP")
         + acbbBasicConfig.GetValue("web_Name")
         + acbbBasicConfig.GetValue("eqshowimage");
 };
 acbbBasicConfig.GetEqshowFile = function () {
-    return "http://" + acbbBasicConfig.GetValue("file_IP")
+    return location.protocol + "//" + acbbBasicConfig.GetValue("file_IP")
         + acbbBasicConfig.GetValue("web_Name")
         + acbbBasicConfig.GetValue("eqshowfile");
 };
 acbbWCF.GetValue = function (name) {
-    return "http://" + acbbBasicConfig.GetValue("wcf_IP")
+    return location.protocol + "//" + acbbBasicConfig.GetValue("wcf_IP")
         + acbbBasicConfig.GetValue("wcf_Name")
         + acbbWCF[name];
 };
@@ -92,3 +95,22 @@ acbbColumnsName.GetColonValue = function (name) {
 acbbTips.GetColonValue = function (name) {
     return acbbTips.GetValue(name) + "：";
 };
+
+/* Standalone edition: always resolve service endpoints to the current browser origin */
+window.__fixStandaloneOrigin = function (cfg) {
+    var host = location.host;
+    var hostname = location.hostname;
+    var port = location.port;
+    cfg.front_IP = host;
+    cfg.file_IP = host;
+    cfg.webapi_IP = host;
+    cfg.filebase_Url = "/";
+    var plats = cfg.platform || {};
+    for (var k in plats) {
+        if (!plats.hasOwnProperty(k)) continue;
+        if ("ip" in plats[k]) plats[k].ip = hostname;
+        if ("port" in plats[k]) plats[k].port = port;
+    }
+    return cfg;
+};
+window.__fixStandaloneOrigin(acbbBasicConfig);

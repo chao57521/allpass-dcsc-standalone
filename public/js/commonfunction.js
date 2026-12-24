@@ -236,7 +236,7 @@ var ap;
                  */
                 commonfunction.prototype.monitoringMessage = function (experimentID, userID, callbackfunc) {
                     if (typeof EventSource != "undefined") {
-                        var source = new EventSource("http://" + acbbBasicConfig.webapi_IP + "/api/video/GetVideoState?userID=" + userID + "&experimentID=" + experimentID, { headers: { 'Cache-Control': 'no-store' } });
+                        var source = new EventSource(location.protocol + "//" + acbbBasicConfig.webapi_IP + "/api/video/GetVideoState?userID=" + userID + "&experimentID=" + experimentID, { headers: { 'Cache-Control': 'no-store' } });
                         source.onopen = function (e) {
                         };
                         source.onmessage = function (e) {
@@ -531,7 +531,7 @@ var ap;
                     editor1 = KindEditor.create(dom, {
                         resizeType: 0,
                         cssPath: '../../ap_scripts/basic/kindeditor/plugins/code/prettify.css',
-                        uploadJson: "http://" + acbbBasicConfig.webapi_IP + "/api/editor/up",
+                        uploadJson: location.protocol + "//" + acbbBasicConfig.webapi_IP + "/api/editor/up",
                         fileManagerJson: '../../ap_scripts/basic/kindeditor/asp.net/file_manager_json.ashx',
                         allowFileManager: true,
                         allowImageUpload: true,
@@ -572,7 +572,7 @@ var ap;
                     editor1 = KindEditor.create(dom, {
                         resizeType: 0,
                         cssPath: '../../ap_scripts/basic/kindeditor/plugins/code/prettify.css',
-                        uploadJson: "http://" + acbbBasicConfig.webapi_IP + "/api/editor/up",
+                        uploadJson: location.protocol + "//" + acbbBasicConfig.webapi_IP + "/api/editor/up",
                         fileManagerJson: '../../ap_scripts/basic/kindeditor/asp.net/file_manager_json.ashx',
                         allowFileManager: true,
                         allowImageUpload: true,
@@ -970,7 +970,7 @@ var ap;
                  */
                 commonfunction.prototype.monitoringGetStudentExperimentStateMessage = function (self, experimentID, studentID, callbackfunc) {
                     if (typeof EventSource != "undefined") {
-                        var source = new EventSource("http://" + acbbBasicConfig.webapi_IP + "/api/base/GetStudentExperimentState?studentID=" + studentID + "&experimentID=" + experimentID);
+                        var source = new EventSource(location.protocol + "//" + acbbBasicConfig.webapi_IP + "/api/base/GetStudentExperimentState?studentID=" + studentID + "&experimentID=" + experimentID);
                         source.onopen = function (e) {
                         };
                         source.onmessage = function (e) {

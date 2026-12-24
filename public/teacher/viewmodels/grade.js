@@ -74,7 +74,7 @@ var allpasshve;
                 _this.imgurl = commonFunction.getOss_base_file_url();
                 _this.fileUrl = acbbBasicConfig.GetPluginValueNoRoute("officeread");
                 //内置工具封面地址
-                _this.coverImageUrl = "http://" + acbbBasicConfig.webapi_IP + ap.common.commonenum.StaticFiles.coverImageUrl;
+                _this.coverImageUrl = location.protocol + "//" + acbbBasicConfig.webapi_IP + ap.common.commonenum.StaticFiles.coverImageUrl;
                 //店铺装修
                 //装修商品标题
                 _this.designTitle = "";

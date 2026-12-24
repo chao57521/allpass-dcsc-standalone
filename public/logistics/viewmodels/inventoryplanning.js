@@ -215,7 +215,7 @@ var allpassdcsc;
              * 下载
              */
             inventoryplanning.prototype.btnDownLoad = function () {
-                var url = "http://" + acbbBasicConfig.webapi_IP + "/api/logistics/ExportInventory?v=" + Math.random() + '&taskDataID=' + loginEntity.taskDataID;
+                var url = location.protocol + "//" + acbbBasicConfig.webapi_IP + "/api/logistics/ExportInventory?v=" + Math.random() + '&taskDataID=' + loginEntity.taskDataID;
                 window.open(url);
             };
             /**

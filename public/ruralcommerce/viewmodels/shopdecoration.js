@@ -37,7 +37,7 @@ var allpassdcsc;
                 //视频封面地址
                 _this.videoUrl = acbbBasicConfig.GetPluginValueVideo("videoread");
                 //内置工具封面地址
-                _this.coverImageUrl = "http://" + acbbBasicConfig.webapi_IP + ap.common.commonenum.StaticFiles.coverImageUrl;
+                _this.coverImageUrl = location.protocol + "//" + acbbBasicConfig.webapi_IP + ap.common.commonenum.StaticFiles.coverImageUrl;
                 //视频上传
                 _this.isNewUpload = false;
                 //视频文件

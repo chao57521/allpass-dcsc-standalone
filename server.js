@@ -179,6 +179,10 @@ async function handle(req, res) {
     }
 
     const rel = safeRel(u.pathname);
+    if (rel === "ap_scripts/config/acbb_wcf.acg") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        return res.end("{}");
+    }
     if (serveFile(req, res, rel, [UPLOADS])) return;
     if (rel.startsWith("allpassdcsc/")) {
         const stripped = rel.slice("allpassdcsc/".length);
