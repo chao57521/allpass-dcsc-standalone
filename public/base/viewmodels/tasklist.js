@@ -34,7 +34,8 @@ var allpasshve;
                 _this.moduleTaskList = [];
                 //查询实体
                 _this.searchEntity = {
-                    experimentID: loginEntity.experimentID
+                    experimentID: loginEntity.experimentID,
+                    studentID: loginEntity.userID
                 };
                 return _this;
             }

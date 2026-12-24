@@ -35,7 +35,8 @@ var allpassdcsc;
                 _this.gotoUrl = "";
                 //查询实体
                 _this.searchEntity = {
-                    experimentID: loginEntity.experimentID
+                    experimentID: loginEntity.experimentID,
+                    studentID: loginEntity.userID
                 };
                 //重置任务
                 _this.resetEntity = {

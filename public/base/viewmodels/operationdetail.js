@@ -33,6 +33,7 @@ var allpasslecx;
                 //查询条件
                 _this.searchEntity = {
                     experimentID: loginEntity.experimentID,
+                    studentID: loginEntity.userID,
                     skillsModule: _this.skillsModule,
                     mainPoint: _this.mainPoint
                 };
