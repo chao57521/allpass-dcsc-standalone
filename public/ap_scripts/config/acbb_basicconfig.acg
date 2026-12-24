@@ -1,0 +1,75 @@
+{
+  "name": "AllPassDCSC",
+  "title": "-",
+  "front_IP": "localhost",
+  "file_IP": "localhost",
+  "webapi_IP": "localhost",
+  "download_file": "/downloadfile/",
+  "web_Name": "/AllPassDCSC/",
+  "filebase_Url": "http://localhost/",
+  "isonline": true,
+  "user_Empty_ID": "00000000-0000-0000-0000-000000000000",
+  "version": "20261224",
+  "practice_ExperimentID": "8ebb1adb-87bd-45c8-b478-9b350a14d432",
+  "isallmodule": true,
+  "course_Train_ID": "00000000-0000-0000-0000-000000000001",
+  "copyright": {
+    "id": "4E3E7AD3-2A7F-4C8C-BB9C-8415F43FD728",
+    "logo": "../Img/Common/logo.png",
+    "name": "-"
+  },
+  "platform": {
+    "upload": {
+      "ip": "localhost",
+      "port": "",
+      "route": "UploadService"
+    },
+    "download": {
+      "ip": "localhost",
+      "port": "",
+      "route": "DownloadService"
+    },
+    "imgread": {
+      "ip": "localhost",
+      "port": "",
+      "img_Name": "allpassdcsc",
+      "folder_Name": "image"
+    },
+    "videoread": {
+      "ip": "localhost",
+      "port": "",
+      "img_Name": "allpassdcsc",
+      "folder_Name": "video"
+    },
+    "videoreadimg": {
+      "ip": "localhost",
+      "port": "",
+      "img_Name": "UploadService",
+      "folder_Name": "GetVideoInfo"
+    },
+    "voiceread": {
+      "ip": "localhost",
+      "port": "",
+      "img_Name": "allpassdcsc",
+      "folder_Name": "voice"
+    },
+    "officeread": {
+      "ip": "localhost",
+      "port": "",
+      "img_Name": "allpassdcsc",
+      "folder_Name": "office"
+    },
+    "copyright": {
+      "ip": "localhost",
+      "port": "",
+      "route": "CopyRightService"
+    },
+    "dbp": {
+      "ip": "localhost",
+      "port": "",
+      "route": "DataBuriedPointService"
+    }
+  },
+  "allowStudentInClass": 1,
+  "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCqq4kultdcDBbBizA7Wi8R2LvukjVsbAu04zQ/2PLWaJlN5IK8IMwwARFMLBSsKUxBwUDbE8EqQVWpjaI6cCbKCg4seHrqEhecx27FElK/U+q7fh4Sh3VJYzyJZ+AlBueyimk0nw9YSCI0qoxBMjzGVdUZeOGPqhF+dilmFb4UfQIDAQAB"
+}

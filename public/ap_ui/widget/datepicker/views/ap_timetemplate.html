@@ -1,0 +1,36 @@
+<div class="m-select m-select-time">
+    <div class="dropdown" style="z-index: 85;">
+        <div v-on:click="inputClick">
+            <!-- <label style="width: 200px;" id="labelTime">
+                <span v-if="value==''">请选择</span>
+                <span v-else v-text="value"></span>
+            </label> -->
+            <div class="time-input">
+                <input class="Wdate" type="text" style="width: 150px;" v-model="value" :data-check="validate"
+                :data-checkmsg="checkmsg">
+                <i class="icon-shijian iconfont"></i>
+            </div>
+            <!-- <input class="u-timeinput Wdate" type="hidden" v-model="value" :data-check="validate"
+                :data-checkmsg="checkmsg" target="labelTime" /> -->
+            <!-- <span class="icntime"><i class="icon-shijianzhongbiao iconfont"></i></span> -->
+        </div>
+        <div class="timePart" v-if="popupDisplay">
+            <ul class="f-clear" style="position: relative;">
+                <li id="selHour" class="selhour border-right">
+                    <p>时</p>
+                    <ol>
+                        <li v-bind:class="{'cur':item==hour}" v-for="item in hourList" v-text="item"
+                            v-on:click="hourClick(item)"></li>
+                    </ol>
+                </li>
+                <li id="selMinute" class="selminute">
+                    <p>分</p>
+                    <ol>
+                        <li v-bind:class="{'cur':item==minute}" v-for="item in minuteList" v-text="item"
+                            v-on:click="minuteClick(item)"></li>
+                    </ol>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

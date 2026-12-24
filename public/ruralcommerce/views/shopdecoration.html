@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/shopdecoration.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">农产品电商运营
+                    <!-- <i class="iconfont icon-layer"></i>农产品电商运营 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce display-flex">
+                <div class="m-dsboxleft f-pd20">
+                    <div class="m-titlebox">
+                        <!-- <div class="u-title"><em class="driver"></em>主页装修</div> -->
+                        <div class="u-title">主页装修</div>
+                    </div>
+                    <div class="m-designbox">
+                        <div class="item" v-on:click="context.moduleClick(1);">
+                            <div class="m-dscon m-showbox showh150 f-mgt10" v-bind:class="context.moduleType==1?'cur':''">
+                                <div class="m-dssubtitle" v-show="!context.hasHeadComplete">设置店铺名称</div>
+                                <div class="header-shop" v-show="context.hasHeadComplete">
+                                    <div class="bg-shop"><img v-bind:src="context.imgurl+context.BackGroudImg.ImgUrl"
+                                            style="height: 150px;width: 449px;"></div>
+                                    <div class="info-header-shop display-flex">
+                                        <div class="logo-shop"><img v-bind:src="context.imgurl+context.LogoImg.ImgUrl"></div>
+                                        <div class="descr-shop f-mgl20">
+                                            <h3 v-text="context.shopInfo.ShopName"></h3>
+                                            <p class="f-mgt10" v-text="context.shopInfo.Introduction"></p>
+                                        </div>
+                                        <div class="right-header">
+                                            <a class="u-button default"><i class="iconfont icon-icon_tianjia"></i>关注</a>
+                                            <a class="u-button default"><i class="iconfont icon-kehufuwu"></i>客服</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" v-on:click="context.moduleClick(2);">
+                            <div class="m-dscon m-showbox showh150 f-mgt10" v-bind:class="context.moduleType==2?'cur':''">
+                                <div class="m-dssubtitle" v-show="!context.hasHeadComponentComplete">更多头部组件</div>
+                                <div class="head-component" v-show="context.hasHeadComponentComplete">
+                                    <div class="item-head-component" v-show="context.saveHeadSetEntity.VideoCoverUrl!=''">
+                                        <div class="m-titlebox" >
+                                            <h2 class="u-title2"><em class="driver"></em>视频模块</h2>
+                                        </div>
+                                        <ul class="video-list f-clear">
+                                            <li v-on:click.stop="context.videoPlay();"><img v-if="context.isNewUpload"
+                                                    id="videoCover1" name="coverPhoto" width="240" height="150px" class="f-left"
+                                                    v-on:error="context.refreshImg()" v-bind:src="context.videoUrl+context.saveHeadSetEntity.VideoCoverUrl"></li>
+                                        </ul>
+                                    </div>
+                                    <div class="item-head-component" v-show="context.saveHeadSetEntity.Notice!=''">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2 f-clear"><em class="driver"></em>店铺公告</h2>
+                                        </div>
+                                        <!-- <p>设置后显示，可用于店铺活动和重要事件的通知.</p> -->
+                                        <div><b>公告：</b><span class="f-mgl10" v-text="context.saveHeadSetEntity.Notice"></span></div>
+                                    </div>
+                                    <div class="item-head-component" v-show="context.saveHeadSetEntity.CouponInfo!=''">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>优惠信息</h2>
+                                        </div>
+                                        <div v-show="context.saveHeadSetEntity.CouponInfo!=''"><span class="red-box f-mgl10"
+                                                v-text="context.saveHeadSetEntity.CouponInfo"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" v-on:click="context.moduleClick(3);">
+                            <div class="m-dscon m-showbox showh150 f-mgt10" v-bind:class="context.moduleType==3?'cur':''">
+                                <div class="m-dssubtitle" v-show="!context.hasModuleComplete">添加模块</div>
+                                <div class="module-shop" v-show="context.hasModuleComplete">
+                                    <div class="item-module-shop">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>店铺海报</h2>
+                                        </div>
+                                        <div class="img-wrapper">
+                                            <img v-bind:src="context.imgurl+context.ShopPosterImg.ImgUrl" style="width:427px;height: 150px;">
+                                        </div>
+                                    </div>
+                                    <div class="item-module-shop">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>主推商品海报</h2>
+                                        </div>
+                                        <div class="img-wrapper">
+                                            <img v-bind:src="context.imgurl+context.MainPosterImg.ImgUrl">
+                                        </div>
+                                    </div>
+                                    <div class="item-module-shop">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>活动海报</h2>
+                                        </div>
+                                        <div class="img-wrapper">
+                                            <img v-bind:src="context.imgurl+context.AtivePosterImg.ImgUrl">
+                                        </div>
+                                    </div>
+                                    <div class="item-module-shop" v-show="context.saveModuleEntity.HotProduct==1">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>热卖商品</h2>
+                                        </div>
+                                        <ul class="product-list f-clear">
+                                            <li v-for="(item,index) in context.productList">
+                                                <img v-bind:src="context.imgurl+context.GetProductImg(item.ProductImg)">
+                                                <div class="name-product f-toe" v-text="item.ProductTitle"></div>
+                                                <div class="f-clear">
+                                                    <strong>{{'￥'+context.getPriceList(item.Specification)}}</strong>
+                                                    <a class="f-right f-cred">立即拼单<i class="iconfont icon-gonggong-youjiantou"></i></a>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="item-module-shop" v-show="context.saveModuleEntity.Promise==1">
+                                        <div class="m-titlebox">
+                                            <h2 class="u-title2"><em class="driver"></em>卖家承诺</h2>
+                                        </div>
+                                        <div><img src="../../upload/chengnuo.png" style="width:425px;height:255px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 右侧内容 -->
+                <div class="flex-con">
+                    <!-- 店铺设置 -->
+                    <div v-show="context.moduleType==1">
+                        <div class="m-dsboxright">
+                            <div class="m-titlebox">
+                                <!-- <div class="u-title"><em class="driver"></em>店铺设置</div> -->
+                                <div class="u-title">店铺设置</div>
+                            </div>
+                            <table class="ap-tableform" width="100%" id="tbShopSet">
+                                <tbody>
+                                    <tr>
+                                        <th width="100" class="label-text">店铺logo：</th>
+                                        <td>
+                                            <div class="f-clear upload-aligns">
+                                                <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:80px;height:80px;"
+                                                    id="divImgLogo">
+
+                                                    <img name="coverPhoto" v-if="context.LogoImg.ImgUrl!=''" class="f-left"
+                                                        v-bind:src="context.imgurl+context.LogoImg.ImgUrl">
+
+                                                    <div id="ImgLogo"></div>
+                                                    <input id="hidImgLogo" type="hidden" v-model="context.LogoImg.ImgUrl"
+                                                        data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                        target="divImgLogo" />
+                                                </div>
+                                                <small class="f-cgray f-left f-mgl10">图片要求：<br>
+                                                    1. 大小不超过1M；<br>
+                                                    2. 支持jpg、jpeg、png；<br>
+                                                    3. 建议尺寸：80px*80px。</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th width="100" class="label-text">店铺背景图：</th>
+                                        <td>
+                                            <div class="f-clear">
+                                                <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
+                                                    id="divImgBackGroudImg">
+                                                    <img name="coverPhoto" class="f-left" v-if="context.BackGroudImg.ImgUrl!=''"
+                                                        v-bind:src="context.imgurl+context.BackGroudImg.ImgUrl">
+                                                    <div id="ImgBackGroudImg"></div>
+                                                    <input id="hidImgBackGroudImg" type="hidden" v-model="context.BackGroudImg.ImgUrl"
+                                                        data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                        target="divImgBackGroudImg" />
+                                                </div>
+                                                <small class="f-cgray f-left f-mgl10">
+                                                    图片要求：<br>
+                                                    1. 大小不超过1M；<br>
+                                                    2. 支持jpg、jpeg、png；<br>
+                                                    3. 建议尺寸：750px*600px。</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="f-tac f-mgt20">
+                            <a class="u-button primary" v-on:click="context.btnShopSetSave();">确定</a>
+                        </div>
+                    </div>
+                    <!-- 更多头部组件 -->
+                    <div v-show="context.moduleType==2">
+                        <div class="m-dsboxright">
+                            <div class="m-titlebox">
+                                <div class="u-title"><em class="driver"></em>更多头部组件</div>
+                            </div>
+                            <table class="ap-tableform" width="100%" id="tbHeadSet">
+                                <tbody>
+                                    <tr>
+                                        <th width="100">头部组件：</th>
+                                        <td>
+                                            <div class="m-tag">
+                                                <a v-for="(item,index) in context.headComponentList" v-text="item.value"
+                                                    v-bind:class="{'cur':context.saveHeadSetEntity.HeadComponent.indexOf(item.key)>-1}"
+                                                    v-on:click="context.btnHeadComponent(item.key)"></a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr v-show="context.saveHeadSetEntity.HeadComponent.indexOf('1')>-1">
+                                        <th width="100">视频模块：</th>
+                                        <td>
+                                            <div class="f-clear display-flex uppicbox" style="position:relative;width:242px;height:162px;">
+                                                <div class="uppic uppic-b border" style="width:242px;height:162px;">
+                                                    <img v-if="context.isNewUpload&&context.saveHeadSetEntity.VideoCoverUrl!=''"
+                                                        id="videoCover" name="coverPhoto" style="width:240px;height:160px;"
+                                                        class="f-left" v-on:error="context.refreshImg()" v-bind:src="context.videoUrl+context.saveHeadSetEntity.VideoCoverUrl">
+
+                                                    <img v-show="!context.isNewUpload && context.uploadStatus==-1"
+                                                        style="width:240px;height:160px;" name="coverPhoto" class="f-left"
+                                                        src="../../images/common/upload.png">
+
+                                                    <img v-show="!context.isNewUpload && context.uploadStatus>-1" src="../../images/common/loading.gif"
+                                                        style="margin: -75px 110px;">
+                                                </div>
+                                                <div id="videoUpload" class=""></div>
+                                                <div class="f-mgl10 upload-btns" v-show="context.isNewUpload">
+                                                    <a class="u-button primary" v-on:click="context.reupload()" style="margin-top:125px;">重新上传</a>
+                                                </div>
+                                                <div class="play" v-show="context.isNewUpload" v-on:click.stop="context.videoPlay();"><a
+                                                        class="iconfont icon-play"></a></div>
+                                            </div>
+                                            <p><small class="f-cgray">本地视频支持mp4(H264)格式，最大支持20MB</small></p>
+                                            <input type="hidden" id="hidVideo" v-model="context.saveHeadSetEntity.VideoCoverUrl"
+                                                v-bind:data-check="context.saveHeadSetEntity.HeadComponent.indexOf('1')>-1?'required:true':false"
+                                                data-checkmsg="required:'请上传视频'" target="videoUpload" />
+                                        </td>
+                                    </tr>
+                                    <tr v-show="context.saveHeadSetEntity.HeadComponent.indexOf('2')>-1">
+                                        <th width="100">店铺公告：</th>
+                                        <td>
+                                            <div class="f-clear">
+                                                <textarea cols="1" v-model="context.saveHeadSetEntity.Notice"
+                                                    v-bind:data-check="context.saveHeadSetEntity.HeadComponent.indexOf('2')>-1?'required:true':null"
+                                                    maxlength="30" rows="2" style="width:85%;" placeholder="请输入内容"></textarea>
+                                                <small class="f-cgray"><em v-text="context.saveHeadSetEntity.Notice.length"
+                                                        style="font-style:normal;"></em>/30</small></small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr v-show="context.saveHeadSetEntity.HeadComponent.indexOf('3')>-1">
+                                        <th width="100">优惠信息：</th>
+                                        <td>
+                                            <div class="f-clear">
+                                                <textarea cols="1" rows="2" v-model="context.saveHeadSetEntity.CouponInfo"
+                                                    v-bind:data-check="context.saveHeadSetEntity.HeadComponent.indexOf('3')>-1?'required:true':null"
+                                                    maxlength="30" style="width:85%;" placeholder="请输入内容"></textarea>
+                                                <small class="f-cgray"><em v-text="context.saveHeadSetEntity.CouponInfo.length"
+                                                        style="font-style:normal;"></em>/30</small></small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="f-tac f-mgt20">
+                            <a class="u-button primary" v-on:click="context.btnHeadSetSave();">确定</a>
+                        </div>
+                    </div>
+                    <!-- 添加组件 -->
+                    <div v-show="context.moduleType==3">
+                        <div class="m-dsboxright" id="tbModule">
+                            <div class="m-titlebox">
+                                <div class="u-title"><em class="driver"></em>模块设置</div>
+                            </div>
+                            <div class="item-component">
+                                <table class="ap-tableform" width="100%" v-show="context.moduleType==3">
+                                    <tbody>
+                                        <tr>
+                                            <th width="100">店铺海报：</th>
+                                            <td>
+
+                                                <div class="f-clear upload-aligns">
+                                                    <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
+                                                        id="divShopPosterImg">
+                                                        <img name="coverPhoto" class="f-left" v-if="context.ShopPosterImg.ImgUrl!=''"
+                                                            v-bind:src="context.imgurl+context.ShopPosterImg.ImgUrl">
+                                                        <div id="ShopPosterImg"></div>
+                                                        <input id="hidShopPosterImg" type="hidden" v-model="context.ShopPosterImg.ImgUrl"
+                                                            data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                            target="divShopPosterImg" />
+                                                    </div>
+                                                    <small class="f-cgray f-left f-mgl10">
+                                                        图片要求：<br>
+                                                        1. 大小不超过1M；<br>
+                                                        2. 支持jpg、jpeg、png；<br>
+                                                        3. 建议尺寸：750px*600px。</small>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr style="z-index:5;position: relative;">
+                                            <th width="100">主推商品：</th>
+                                            <td>
+                                                <div class="f-clear">
+                                                    <ap-select id="selProduct" v-bind:itemcallback="context.btnProduct"
+                                                        swidth="140px" btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                                    <input id="hidProduct" type="hidden" v-model="context.productId"
+                                                        data-check="required:true" data-checkmsg="required:'请选择'"
+                                                        target="selProduct" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr style="z-index:2;position: relative;">
+                                            <th width="100">主推商品海报：</th>
+                                            <td>
+                                                <div class="f-clear upload-aligns">
+                                                    <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
+                                                        id="divMainPosterImg">
+                                                        <img name="coverPhoto" class="f-left" v-if="context.MainPosterImg.ImgUrl!=''"
+                                                            v-bind:src="context.imgurl+context.MainPosterImg.ImgUrl">
+                                                        <div id="MainPosterImg"></div>
+                                                        <input id="hidMainPosterImg" type="hidden" v-model="context.MainPosterImg.ImgUrl"
+                                                            data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                            target="divMainPosterImg" />
+                                                    </div>
+                                                    <small class="f-cgray f-left f-mgl10">
+                                                        图片要求：<br>
+                                                        1. 大小不超过1M；<br>
+                                                        2. 支持jpg、jpeg、png；<br>
+                                                        3. 建议尺寸：750px*600px。</small>
+                                                </div>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="100">活动海报：</th>
+                                            <td>
+
+                                                <div class="f-clear">
+                                                    <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
+                                                        id="divAtivePosterImg">
+                                                        <img name="coverPhoto" class="f-left" v-if="context.AtivePosterImg.ImgUrl!=''"
+                                                            v-bind:src="context.imgurl+context.AtivePosterImg.ImgUrl">
+                                                        <div id="AtivePosterImg"></div>
+                                                        <input id="hidAtivePosterImg" type="hidden" v-model="context.AtivePosterImg.ImgUrl"
+                                                            data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                            target="divAtivePosterImg" />
+                                                    </div>
+                                                    <small class="f-cgray f-left f-mgl10">
+                                                        图片要求：<br>
+                                                        1. 大小不超过1M；<br>
+                                                        2. 支持jpg、jpeg、png；<br>
+                                                        3. 建议尺寸：750px*600px。</small>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="100">热卖商品：</th>
+                                            <td>
+                                                <label class="u-switch" v-bind:class="context.saveModuleEntity.HotProduct==1?'on':''"
+                                                    v-on:click="context.btnChange('HotProduct');"><i></i></label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="100">卖家承诺：</th>
+                                            <td>
+                                                <label class="u-switch" v-bind:class="context.saveModuleEntity.Promise==1?'on':''"
+                                                    v-on:click="context.btnChange('Promise');"><i></i></label>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="f-tac f-mgt20">
+                            <a class="u-button primary" v-on:click="context.btnModuleSave();">确定</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

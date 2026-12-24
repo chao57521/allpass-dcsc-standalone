@@ -1,0 +1,22 @@
+﻿{
+    "AdminAPI":"api/admin/",
+    "LoginAPI":"api/login/",
+    "BaseAPI":"api/base/",
+    "JuryAPI":"api/jury/",
+    "TeacherAPI":"api/teacher/",
+    "ExperimentAPI":"api/experiment/",
+    "CommodityDescribeAPI":"api/commoditysescribe/",
+    "CustomerAPI":"api/customer/",
+    "LiveBroadcastAPI":"api/livebroadcast/",
+    "NewmediaAPI":"api/newmedia/",
+    "OnlinepromotionAPI":"api/onlinepromotion/",
+    "MarketPlanAPI":"api/marketplan/",
+    "SoftmarketAPI":"api/softmarket/",
+    "StoreplanAPI":"api/storeplan/",
+    "videoproductAPI":"api/videoproduct/",
+    "VideoAPI":"api/video/",
+    "RuralCommerceAPI":"api/ruralcommerce/",
+    "CrossStoreAPI":"api/crossstore/",
+    "LogisticsAPI":"api/logistics/",
+    "LiveAPI":"api/lb/"
+}

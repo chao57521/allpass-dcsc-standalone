@@ -1,0 +1,7 @@
+<div v-bind:id="obj.id">
+    <a href="javascript:void(0);" v-if="obj.showUploadBtn" class="u-button primary" v-on:click="_(obj.inputClick)">选择文件</a>
+    <img id="loadingImg" src="../../images/common/loading.png" style="display: none;margin-top: 10px;">
+    <input v-show="false" v-if="obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+    <input v-show="false" v-if="!obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+
+    </div>

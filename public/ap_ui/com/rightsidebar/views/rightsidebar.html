@@ -1,0 +1,54 @@
+<div>
+    <div class="f-right">
+        <a class="u-button default" v-on:click="btnReturnTask()"><i class="iconfont icon-chehui icon-chehui-with-border"></i>返回列表</a>
+        <a class="u-button primary" v-on:click="submitTask();"><i class="iconfont icon-tijiao"></i>提交任务</a>
+    </div>
+
+    <!--学生右侧操作-->
+    <div class="rightsidebar">
+        <ul class="rightoper">
+            <li class="taskpoint">
+                <div class="img-box">
+                    <img src="../../images/common/right-opener-icon.png" alt="">
+                </div>
+                <a v-on:click="showTask(1)">
+                    <span>任务要求</span>
+                </a>
+            </li>
+        </ul>
+        <div class="rightsidebg"></div>
+    </div>
+    <!--右侧展开内容-->
+
+    <div class="m-rightopen" v-bind:style="{'display':isShowTask==1?'block':'none'}">
+        <div class="m-shrinkbox" v-on:click="showTask(2)"><i class="icon-arrr"></i></div>
+        <div class="righttop f-clear">
+            <div class="m-righttab f-clear">
+                <a class="taskpointtab cur">任务要求</a>
+            </div>
+            <!--任务要求-->
+            <div class="rightcon m-right-body f-clear">
+                <div class="task-list-items" style="height: 100%;overflow: auto;">
+                    <div class="task-list-hd" style="line-height: 25px;">
+                        <span v-html="'任务'+taskInfo.TotalOrder" style="cursor: default;"></span>
+                        <span v-html="taskInfo.TaskName" style="cursor: default;"></span>
+                    </div>
+                    <div class="task-list-body" style="padding: 10px;">
+                        <h4 class="f-mgt10">任务背景</h4>
+                        <div v-html="taskInfo.TaskBackground"></div>
+                        <h4 class="f-mgt10">任务要求</h4>
+                        <div v-html="taskInfo.TaskRequirement"></div>
+                        <h4 class="f-mgt10" v-show="taskSourceList.length>0">任务资源</h4>
+                        <ul>
+                            <li v-for="(files,key) in taskSourceList">
+                                <div class="display-flex" style="cursor: pointer;" v-on:click="downloadfile(files.FileUrl,files.FileName)">
+                                    <i v-bind:class="bindFileType(files.FileName)"></i>
+                                    <span v-text="files.FileName" style="vertical-align: 5px; margin-left: 10px;"></span></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

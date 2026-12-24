@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link href="styles/core/base.css" type="text/css" rel="stylesheet" />
+    <link href="styles/login/login.css" type="text/css" rel="stylesheet" />
+    <link rel="icon shortcut bookmark" type="image/png" href="favicon.ico">
+
+    <!--UI框架-->
+    <script type="text/javascript" src="ap_core/ap_page.js"></script>
+    <script type="text/javascript" src="ap_core/ap_ui.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/vue2.0/vue.min.js"></script>
+    <script type="text/javascript" src="ap_ui/widget/input/viewmodels/ap_input.js"></script>
+    <script type="text/javascript" src="ap_ui/widget/button/viewmodels/ap_button.js"></script>
+    <script type="text/javascript" src="ap_ui/widget/radiobutton/viewmodels/ap_radiobutton.js"></script>
+    <script type="text/javascript" src="ap_ui/widget/select/viewmodels/ap_select.js"></script>
+
+    <!--基础js-->
+    <script type="text/javascript" src="ap_scripts/basic/signalr.min.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/jsencrypt.min.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/base64.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/Thread.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/lodash-min.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/axios.js"></script>
+    <script type="text/javascript" src="ap_scripts/basic/es6-promise.auto.js"></script>
+    <script type="text/javascript" src="ap_ui/widget/validate/viewmodels/ap_validate.js"></script>
+
+    <!--数据埋点和上传-->
+    <script type="text/javascript" src="ap_utility/db/ap_db.js"></script>
+    <script type="text/javascript" src="ap_utility/ajax/ap_ajax.js"></script>
+    <script type="text/javascript" src="ap_utility/ajax/ap_ajaxpackage.js"></script>
+    <script type="text/javascript" src="ap_utility/template/ap_template.js"></script>
+
+    <!--框架公共方法-->
+    <script type="text/javascript" src="ap_scripts/common/acbbcommon.js"></script>
+    <script type="text/javascript" src="ap_scripts/common/acbbconfig.js"></script>
+    <script type="text/javascript" src="ap_scripts/common/acbbenum.js"></script>
+    <script type="text/javascript" src="ap_scripts/common/loginentity.js"></script>
+
+    <!--弹出层-->
+    <script type="text/javascript" src="ap_scripts/basic/layer/layer.min.js"></script>
+    <script type="text/javascript" src="ap_scripts/dialog/jz.js"></script>
+    <script type="text/javascript" src="ap_scripts/dialog/jz.art.js"></script>
+    <script type="text/javascript" src="ap_scripts/dialog/ap_widget_dialog.js"></script>
+
+    <!--项目公共方法-->
+    <script type="text/javascript" src="js/commonfunction.js"></script>
+    <script type="text/javascript" src="js/commonenum.js"></script>
+    <script type="text/javascript" src="js/commonjson.js"></script>
+
+    <script type="text/javascript" src="js/crypto/crypto-js.js"></script>
+    <script type="text/javascript" src="js/crypto/aes.js"></script>
+
+    <script type="text/javascript" src="js/emailvalite.js"></script>
+    <script type="text/javascript" src="ap_module_login/viewmodels/login.js"></script>
+    <script type="text/javascript" src="ap_module_login/viewmodels/checkbrowser.js"></script>
+</head>
+
+<body>
+    <form>
+        <div>
+            <div class="m-main f-clear">
+                <div class="m-logo">
+                    <div class="logoimage">
+                        <img id="loginLogo" v-if="context.logo!=''" v-bind:src="context.logo">
+                        <!-- <img id="loginLogo" src="./images/login/co-logo.svg"> -->
+                    </div>
+                   <span class="softname" v-html="context.frontTitle"></span> 
+                    <!-- <img class="softname" src="./images/login/front-title.png" /> -->
+                </div>
+                <div class="m-loginbox f-right">
+                    <div class="m-innerlogin" v-bind:class="{'active': context.isLogin}">
+                        <div class="m-inputbox" id="loginform">
+                            <p class="title">欢迎登录</p>
+                            <div class="inputbox login">
+                                <!-- <p>账号：</p> -->
+                                <ap-input type="text" id="txtUsername" class="form-text" v-bind:placeholder="context.loginplaceholder"
+                                    validate="required:true" checkmsg="required:'不能为空'" maxlength="50" v-on:keyup.enter.native="context.enter"></ap-input>
+                            </div>
+                            <div class="inputbox password">
+                                <!-- <p>密码：</p> -->
+                                <ap-input type="password" id="txtPassword" class="form-text" placeholder="请输入密码" validate="required:true"
+                                    checkmsg="required:'不能为空'" maxlength="50" v-on:keyup.enter.native="context.enter"></ap-input>
+                            </div>
+                            <div class="inputbox checkcode">
+                                <!-- <p>验证码：</p> -->
+                                <div class="display-flex">
+                                    <input type="text" v-on:keyup.enter="context.enter" v-model="context.code"
+                                        maxlength="4" placeholder="请输入验证码" class="form-text allpass-input-regular" style="padding-left: 41px;"/>
+                                    <img v-show="context.codeBase!=''" v-bind:src="context.codeBase" style="height:35px; width: 90px; margin-top: 3px; margin-left: 10px;"
+                                        class="f-left" />
+                                    <a v-show="context.codeBase!=''" class="f-left" style="margin-left: 12px; margin-top: 10px;flex-shrink: 0;"
+                                        v-on:click="context.replaceImage()" id="txtCode">换一张</a>
+                                    <input type="hidden" v-model="context.code" style="width: 100px;" v-bind:data-check="'required:true'"
+                                        v-bind:target="'txtCode'" />
+                                </div>
+                            </div>
+                            <div class="btnLoginbg">
+                                <a id="btnLogin" v-on:click="context.loginClick">登录</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="g-bottom">
+                <div class="m-versiontip" v-show="context.browserTips==''?false:true">
+                    <p v-text="context.browserTips"></p>
+                </div>
+                <div class="m-browser">
+                    <a href="browser/chrome_installer.zip"><em class="u-chrome"></em>Download Chrome</a>
+                </div>
+                <div class="m-copyright">推荐分辨率 1440*900&nbsp;&nbsp;推荐浏览器：Chrome83及以上</div>
+                <div class="m-copyright"><span v-text="context.copyRightName"></span></div>
+                <!-- <div class="m-copyright"><span v-html="context.supportUnit"></span></div> -->
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

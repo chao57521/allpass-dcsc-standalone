@@ -1,0 +1,5 @@
+<div v-bind:id="obj.id">
+    <a href="javascript:void(0)" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)"><img src="../../images/common/normalFace.png" /></a>
+    <input v-show="false" v-if="obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+    <input v-show="false" v-if="!obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+</div>

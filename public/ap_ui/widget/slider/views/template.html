@@ -1,0 +1,15 @@
+<div>
+    <div class="js-slider" v-bind:style="slider" v-on:mouseup="mouseUp" v-on:mousemove="mouseMove" v-on:mouseleave="mouseLeave">
+        <!-- <em class="slider-value">0</em> -->
+        <div class="slider-bg" v-bind:style="sliderbar">
+            <span class="slider-sign" v-bind:id="0" v-on:mouseover="sliderhover" style="top:-28px;left:0;text-align:left;height:22px;">{{conputedshow(0)}}</span>
+            <span class="slider-sign" v-bind:id="0" v-on:mouseover="sliderhover" style="top:11px;left:0;text-align:left;height:22px;">{{showdescript(0)}}</span>
+            <div v-bind:class="{'slider-bar':true,'upsign':(isupsign&&index%2==0)}" v-bind:style="computestyle(index)" v-for="(item,index) in options" v-on:mousedown="mouseDown(index)" dragable="false">
+                <!-- <span class="slider-sign" v-bind:id="labelid(index)" v-on:mouseover="sliderhover(index)">{{showdescript(index)}}<em>{{conputedshow(index)}}</em></span> -->
+            </div>
+            <span class="slider-sign" v-bind:id="options.length-1" v-on:mouseover="sliderhover" style="top:-28px;height:22px;">{{conputedshow(options.length-1)}}</span>
+            <span class="slider-sign" v-bind:id="options.length-1" v-on:mouseover="sliderhover" style="top:11px;height:22px;">{{showdescript(options.length-1)}}</span>
+        </div>
+        <em class="slider-value" v-html="endvalue"></em>
+    </div>
+</div>

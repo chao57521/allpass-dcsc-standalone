@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/cooplogismanage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>电子商务物流
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20">
+                <div class="m-titlebox f-clear">
+                    <a class="f-right u-button default" onclick="window.location.href='logisticsmain.html'">
+                        <i class="iconfont icon-chehui">返回</i>
+                    </a>
+                </div>
+                <table class="ap-table table-border f-mgt20">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>物流公司</th>
+                            <th>快递费报价</th>
+                            <th>客户满意度（分）</th>
+                            <th>物流效率（分）</th>
+                            <th>包装完整率（%）</th>
+                            <th>物品完整率（%）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item,index) in context.logisticNameList">
+                            <td><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.logisticsCompanyIDs.indexOf(item.LogisticsCompanyID)>-1}"
+                                    v-on:click="context.btnCheck(item.LogisticsCompanyID);"></i></td>
+                            <td class="f-tal" v-text="item.CompanyName"></td>
+                            <td class="f-tal" v-text="item.ExpressFeeQuote"></td>
+                            <td class="f-tal" v-text="item.Satisfaction"></td>
+                            <td class="f-tal" v-text="item.Efficiency"></td>
+                            <td class="f-tal" v-text="item.PackageIntegrity"></td>
+                            <td class="f-tal" v-text="item.ItemIntegrity"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</body>
+
+</html>

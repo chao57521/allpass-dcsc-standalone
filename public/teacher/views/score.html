@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/admin/admin.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/table/viewmodels/ap_table.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/score.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <div class="div f-left">
+                                <i class="icon-map-b"></i>
+                                <span>成绩管理</span>
+                            </div>
+                            <a class="u-button default f-right" href="scoremanage.html"><i class="iconfont icon-chehui" style="margin-right: 10px;">返回</i></a>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="display-flex">
+                                <div class="innersiderbar">
+                                    <div class="sidertitle f-tac" style="color:#657296;">技能模块</div>
+                                    <ul class="classbar">
+                                        <li v-for="item in context.moduleList" v-on:click="context.changeModule(item.SkillsModule)"
+                                            v-bind:class="{'cur':item.SkillsModule==context.skillsModule}">
+                                            <a class="ap-sidernav-group-title" v-text="context.getModuleName(item.SkillsModule)">
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="rightinner">
+                                    <div class="m-titlebox f-clear">
+                                        <h2 class="u-title">
+                                            <em class="driver"></em>
+                                            <label v-text="context.getModuleName(context.skillsModule)"></label>
+                                            <small class="f-cgray">（评分完成后，请及时提交评分，提交后，老师将无法修改成绩）</small>
+                                        </h2>
+                                        <div class="f-right">
+                                            <a class="u-button default" v-if="context.examinerStatus==2" v-on:click="context.examineClick();">阅卷审核</a>
+                                            <a class="u-button default" v-if="context.examinerStatus==2" v-on:click="context.submit">提交评分</a>
+                                        </div>
+                                        <div class="m-searchbox f-left">
+                                            <div class="m-search m-hvcenter-row">
+                                                <span>状态：</span>
+                                                <ap-select id="selStatus" swidth="200px" btnstyle="z-index: 1500"
+                                                    v-bind:itemcallback="context.search"></ap-select>
+                                                <!-- <a class="icon-search f-mgl10" v-on:click="context.search"></a> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-contentbox">
+                                        <div class="m-tablebox">
+                                            <table class="ap-table table-border">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 300px;">姓名</th>
+                                                        <th style="width: 300px;">分数</th>
+                                                        <th style="width: 300px;">状态</th>
+                                                        <th>操作</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr v-for="(item,index) in context.list">
+                                                        <td class="f-tal"><span v-text="item.StudentName"></span></td>
+                                                        <td class="f-tal"><span v-text="item.IsScore==2?'--':item.ModelScore"></span></td>
+                                                        <td class="f-tal">
+                                                            <span v-if="item.IsScore==1" class="f-cgreen">已评分</span>
+                                                            <span v-if="item.IsScore==2&&item.IsEnter==1" class="f-cred">未评分</span>
+                                                            <span v-if="item.IsScore==2&&item.IsEnter==2">考试未参与</span>
+                                                        </td>
+                                                        <!-- 网店营销策划方案 -->
+                                                        <td class="f-tal">
+                                                            <a v-if="item.IsEnter==1" v-on:click="context.goToScore(item.IsScore==1,item.IsEnter,item.StudentID)"
+                                                                v-text="context.examinerStatus==2?'评分':'查看'"></a>
+                                                            <span v-if="item.IsEnter==2">--</span>
+                                                        </td>
+                                                    </tr>
+                                                    <template v-if="context.list.length == 0&&context.isRender">
+                                                        <tr>
+                                                            <td colspan="4">
+                                                                <div class="m-nodata">
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                            <div class="pager-result f-tac">
+                                                <div class="ap-pages">
+                                                    <ap-pager id="pager"></ap-pager>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

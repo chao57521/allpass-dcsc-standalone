@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/inventoryplanning.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>电子商务物流
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20" id="divform">
+                <div class="m-titlebox f-clear">
+                    <h2 class="u-title f-left">库存规划</h2>
+                    <a class="f-right u-button default" onclick="window.location.href='logisticsmain.html'">
+                        <i class="iconfont icon-chehui">返回</i>
+                    </a>
+                </div>
+                <!--库存商品数据统计 -->
+                <div class="m-titlebox f-clear f-mgt20 m-hvcenter-row">
+                    <h2 class="u-title2 f-left m-hvcenter-row"><em class="driver"></em>
+                        <span>库存商品数据统计</span>
+                    </h2>
+                    <small class="f-left f-mgl20">计算出商品的年平均销售额,年平均销售额占比，按年平均销售额降序计算年平均销售额占比累计。</small>
+                    <a class="f-right">
+                        <i class="iconfont icon-xiazai" v-on:click="context.btnDownLoad()">数据下载</i>
+                    </a>
+                </div>
+                <table class="ap-table table-border table-sort f-mgt10">
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>销售单价</th>
+                            <th>年平均销量</th>
+                            <th>年平均销售额<div class="sort"><a class="up" v-bind:class="context.orderBy=='up'?'cur':''" v-on:click="context.btnSort('up')"></a>
+                                <a class="down" v-bind:class="context.orderBy=='down'?'cur':''" v-on:click="context.btnSort('down')"></a></div>
+                            </th>
+                            <th>年平均销售额占比（%）</th>
+                            <th>年平均销售额占比累计（%）</th>
+                            <th>SKU数量</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item,index) in context.productList">
+                            <td v-text="item.ProductName" class="f-tal"></td>
+                            <td v-text="item.SalePrice"></td>
+                            <td v-text="item.YearSaleNum"></td>
+                            <td><input type="text" placeholder="请输入" v-model="item.YearSales" maxlength="8" data-check="required:true,intordouble:true"
+                                    style="width:100px;"></td>
+                            <td><input type="text" placeholder="请输入" v-model="item.YearSalesRate" maxlength="6"
+                                    data-check="required:true,intordouble:true,maxvalue:100" style="width:100px;"></td>
+                            <td><input type="text" placeholder="请输入" v-model="item.YearSalesTotal" maxlength="6"
+                                    data-check="required:true,intordouble:true,maxvalue:100" style="width:100px;"></td>
+                            <td v-text="item.SkuNum"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- 库存商品分类 -->
+                <div class="m-titlebox f-clear f-mgt10 m-hvcenter-row">
+                    <h2 class="u-title2 f-left m-hvcenter-row"><em class="driver"></em>库存商品分类</h2>
+                </div>
+                <div class="f-mgt10">
+                    <dl class="border f-pd20">
+                        <dt>A类商品<small class="f-mgl20">（最重要商品，一般指销售额较好且品种数（SKU）较少的商品，年平均销售额占比在前70%左右的商品都可划分为A类）</small></dt>
+                        <dd class="f-mgt10">
+                            <div class="f-clear">
+                                <input type="text" v-model="context.label" minlength="1" maxlength="8" placeholder="请输入商品名">
+                                <ap-input type="hidden" id="hidLabel" validate="required:true" checkmsg="required:'请至少添加1个商品'"
+                                    target="LabelTips"></ap-input>
+                                <a class="u-button primary small" v-on:click="context.btnAddProductTypeA" id="LabelTips">保存</a>
+                            </div>
+                            <div class="m-tag f-mgt10">
+                                <a v-for="(item,index) in context.labelList">{{item}}<i class="iconfotn icon-closel"
+                                        v-on:click="context.btnDelProductA(index)"></i></a>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl class="border f-pd20 f-mgt20">
+                        <dt>C类商品<small class="f-mgl20">（最不重要商品，一销售额较低且品种书（SKU）较多的商品，一般为年平均销售额占比后20%左右的商品）</small></dt>
+                        <dd class="f-mgt10">
+                            <div class="f-clear">
+                                <input type="text" v-model="context.label2" minlength="1" maxlength="8" placeholder="请输入商品名">
+                                <ap-input type="hidden" id="hidLabel2" validate="required:true" checkmsg="required:'请至少添加1个商品'"
+                                    target="LabelTips2"></ap-input>
+                                <a class="u-button primary small" v-on:click="context.btnAddProductTypeC" id="LabelTips2">保存</a>
+                            </div>
+                            <div class="m-tag f-mgt10">
+                                <a v-for="(item,index) in context.labelList2">{{item}}<i class="iconfotn icon-closel"
+                                        v-on:click="context.btnDelProductC(index)"></i></a>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl class="border f-pd20 f-mgt20">
+                        <dt>B类商品<small class="f-mgl20">（介于A类与C类之间的商品）</small></dt>
+                        <dd class="f-mgt10">
+                            <div class="f-clear">
+                                <input type="text" v-model="context.label1" minlength="1" maxlength="8" placeholder="请输入商品名">
+                                <ap-input type="hidden" id="hidLabel1" validate="required:true" checkmsg="required:'请至少添加1个商品'"
+                                    target="LabelTips1"></ap-input>
+                                <a class="u-button primary small" v-on:click="context.btnAddProductTypeB" id="LabelTips1">保存</a>
+                            </div>
+                            <div class="m-tag f-mgt10">
+                                <a v-for="(item,index) in context.labelList1">{{item}}<i class="iconfotn icon-closel"
+                                        v-on:click="context.btnDelProductB(index)"></i></a>
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+                <!-- 库位规划 -->
+                <div class="m-titlebox f-clear f-mgt10 m-hvcenter-row">
+                    <h2 class="u-title2 f-left m-hvcenter-row"><em class="driver"></em>库位规划</h2>
+                    <small class="f-left f-mgl20">按照A类商品更靠近出口，C类商品更远离出口的原则对商品进行库位摆放。</small>
+                </div>
+                <div class="display-flex f-mgt10">
+                    <div class="sketch-map border">
+                        <div class="tag-sketch">
+                            <span>入口</span>
+                            <small class="f-mgl10 f-cgray">左下斜角的货架距离出口距离相同，即FF3与GG2距离出口和入口相同，其他同理。</small>
+                        </div>
+                        <div class="iconfont icon-xiayimian f-mgl15"></div>
+                        <ul>
+                            <li v-for="(item,index) in context.allocationList">{{item}}</li>
+                        </ul>
+                        <div class="iconfont icon-xiayimian f-tar f-mgr15"></div>
+                        <div class="tag-sketch f-tar"><span>出口</span></div>
+                    </div>
+                    <table class="ap-table table-border w400 f-mgl20">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>商品名称</th>
+                                <th>库位</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.productAllocationList">
+                                <td>{{index+1}}</td>
+                                <td v-text="item.ProductName"></td>
+                                <td><input type="text" maxlength="3" v-model="item.StockLocation" data-check="required:true"
+                                        placeholder="例：AA1" style="width:150px;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave();">确定</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

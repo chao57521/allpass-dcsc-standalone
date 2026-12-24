@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/copyrightmanage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <i class="icon-map-b"></i>
+                            <span>系统设置</span>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="systemBox1">
+                                <p class="m-titlebox"><em class="driver"></em>版权信息设置</p>
+                                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="submitNameform">
+                                    <tbody>
+                                        <!-- <tr>
+                                            <th width="150">技术支持设置：</th>
+                                            <td>
+                                                <ap-input id="supportUnit" type="text" style="width: 450px" maxlength="30"
+                                                    validate="required:true"></ap-input>
+                                            </td>
+                                        </tr> -->
+                                        <tr>
+                                            <th width="150">版权信息设置：</th>
+                                            <td>
+                                                <ap-input id="copyRightName" type="text" style="width: 450px" maxlength="30"
+                                                    validate="required:true"></ap-input>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="150"></th>
+                                            <td>
+                                                <ap-button id="btnDefaultCopyright" class="u-button default"
+                                                    v-on:click.native="context.saveInfo(1,1)">恢复默认设置</ap-button>
+                                                <ap-button id="btnSaveCopyright" class="u-button primary"
+                                                    v-on:click.native="context.saveInfo(1,2)">保存</ap-button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="systemBox2">
+                                <p class="m-titlebox"><em class="driver"></em>页面标题设置</p>
+                                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="submitTitleform">
+                                    <tbody>
+                                        <tr>
+                                            <th width="150">登录标题设置：</th>
+                                            <td>
+                                                <ap-input id="frontTitle" type="text" style="width: 450px" maxlength="30"
+                                                    validate="required:true"></ap-input>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="150">内页标题设置：</th>
+                                            <td>
+                                                <ap-input id="backTitle" type="text" style="width: 450px" maxlength="30"
+                                                    validate="required:true"></ap-input>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="150"></th>
+                                            <td>
+                                                <ap-button id="btnDefaultTitle" class="u-button default"
+                                                    v-on:click.native="context.saveInfo(2,1)">恢复默认设置</ap-button>
+                                                <ap-button id="btnSaveTitle" class="u-button primary" v-on:click.native="context.saveInfo(2,2)">保存</ap-button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="systemBox3">
+                                <p class="m-titlebox"><em class="driver"></em>logo设置</p>
+                                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform">
+                                    <tbody>
+                                        <tr>
+                                            <th width="150">软件logo：</th>
+                                            <td class="display-flex">
+                                                <img id="LogoPath" style="background-color: #b1b1b1" width="70" height="60"
+                                                    v-show="(context.logoPath!=''&&context.logoPath)" v-bind:src="context.commonImagUrl+context.logoPath">
+                                                <div id="ImgUpload"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="150">
+
+                                            </th>
+                                            <td>
+                                                <ap-button id="btnDefaultLogo" type="button" class="u-button default"
+                                                    v-on:click.native="context.saveInfo(3,1)">恢复默认设置</ap-button>
+                                                <ap-button id="btnSaveLogo" type="button" class="u-button primary"
+                                                    v-on:click.native="context.saveInfo(3,2)">保存</ap-button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

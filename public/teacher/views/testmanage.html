@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/admin/admin.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+    <!--UI框架-->
+    <script type="text/javascript" src="../../ap_scripts/basic/vue2.0/vue.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/axios.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_page.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_ui.js"></script>
+    <script type="text/javascript" src="../../ap_ui/com/header/viewmodels/ap_backheader.js"></script>
+    <script type="text/javascript" src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js"></script>
+    <script type="text/javascript" src="../../ap_ui/com/toolbar/viewmodels/ap_toolbar.js"></script> 
+    <script type="text/javascript" src="../../ap_ui/widget/pager/viewmodels/ap_pager.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/select/viewmodels/ap_select.js"></script>
+
+    <!--基础js-->
+    <script type="text/javascript" src="../../ap_scripts/basic/signalr.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/jsencrypt.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/base64.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/Thread.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/lodash-min.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/scroll/viewmodels/ap_scroll.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/validate/viewmodels/ap_validate.js"></script>
+    <script type="text/javascript" src="../../ap_utility/template/ap_template.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/es6-promise.auto.js"></script>
+
+    <!--数据埋点和上传-->
+    <script type="text/javascript" src="../../ap_utility/db/ap_db.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajax.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajaxpackage.js"></script>
+    <script type="text/javascript" src="../../ap_utility/dbp/ap_dbp.js"></script>
+
+    <!--框架公共方法-->
+    <script type="text/javascript" src="../../ap_scripts/common/acbbcommon.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbconfig.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbenum.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/loginentity.js"></script>
+
+    <!--弹出层-->
+    <script type="text/javascript" src="../../ap_scripts/basic/layer/layer.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.art.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/ap_widget_dialog.js"></script>
+
+    <!--项目公共方法-->
+    <script type="text/javascript" src="../../js/commonfunction.js"></script>
+    <script type="text/javascript" src="../../js/commonenum.js"></script>
+    <script type="text/javascript" src="../../js/commonjson.js"></script>
+
+    <script type="text/javascript" src="../viewmodels/testmanage.js"></script>
+</head>
+<body>
+    <form>        
+        <!--头部开始-->
+        <ap-backheader id="backheader"></ap-backheader>
+        <ap-toolbar id="toolbar"></ap-toolbar>
+        <div class="g-wrap">
+            <div class="innercontent display-flex">     
+                <ap-backmenu id="backmenu"></ap-backmenu>             
+                <div class="rightinner">                       
+                    <div class="m-titlebox f-clear">
+                        <h3 class="titleh3 f-left">题库查看</h3>   
+                        <span class="m-tips f-left f-mgl20">注：教师仅有查看题库的权限，但可以对各个章节进行作业布置，若要新增或修改课程内容，请联系系统管理员。</span>                     
+                    </div>
+                    <div class="g-mainbox">
+                        <div class="m-tips">提醒：试题资源指系统中理论测评使用的资源，由管理员统一管理，教师权限仅能查看。</div>
+                           <div class="display-flex">
+                            <div class="innersiderbar f-mgt20">
+                                <div class="sideradd">试题类型</div>
+                                    <ul class="classbar">
+                                        <li class="cur">
+                                            <a href="javascript:void(0);">单选题</a><span>(20)</span>
+                                        </li> 
+                                        <li>
+                                            <a href="javascript:void(0);">多选题</a><span>(15)</span>                                          
+                                        </li>  
+                                        <li>
+                                            <a href="javascript:void(0);">场景题</a><span>(15)</span>                                          
+                                        </li>                          
+                                    </ul>
+                            </div>
+                            <div style="flex:1;">
+                                <div class="tabtop f-clear">
+                                    <div class="m-searchboxt f-left">
+                                        <ap-select id="selDegree" swidth="120px" btnstyle="z-index: 1001" class="f-left"></ap-select>
+                                        <ap-select id="selChapter" swidth="120px" btnstyle="z-index: 1001" class="f-left"></ap-select>
+                                        <div class="m-searchboxt f-left">                                        
+                                            <label class="m-searchlabel"><input type="text" placeholder="搜索试题名称" id="txtSearch" maxlength="50" /><i class="icon-search"></i></label>
+                                        </div>
+                                    </div>                                                                     
+                                </div>
+                                <div class="ap-tablebox">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="ap-table"  id="table">
+                                        <thead>
+                                            <tr>
+                                                <th class="check" style="width: 40px;"><i class="u-checkbox icon-checkbox"></i></th>
+                                                <th>试题名称</th>
+                                                <th>题型</th>
+                                                <th>难度系数</th>
+                                                <th>所属章</th>
+                                                <th>状态</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="(item,index) in context.testlist" v-if="context.testlist.length > 0">
+                                                <td><i class="u-checkbox icon-checkbox"></i></td>
+                                                <td class="f-tal"><span v-text="item.testName"></span></td>
+                                                <td nowrap="nowrap"><span v-text="item.testType"></span></td>
+                                                <td><span v-text="item.degree"></span></td>
+                                                <td class="f-tal"><span v-text="item.chapter"></span></td>
+                                                <td nowrap="nowrap">
+                                                    <span v-text="item.state==1?'未发布':'已发布'" v-bind:class="item.state==1?'f-cred':'f-cgreen'"></span>
+                                                </td>
+                                                <td nowrap="nowrap">
+                                                    <span v-show="item.state!=1"><a>编辑</a><a>发布</a><a>删除</a></span>                                                    
+                                                    <a>预览</a>
+                                                    <a>删除</a>
+                                                </td>
+                                            </tr>
+                                            <template v-if="context.testlist.length == 0">
+                                                <tr>
+                                                    <td colspan="11">
+                                                        <div class="m-nodata">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                    <div class="pager-result f-tac" v-show="context.testlist.length >= 1">
+                                        <div class="ap-pages">
+                                            <ap-pager id="pager"></ap-pager>   
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                       
+                           </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

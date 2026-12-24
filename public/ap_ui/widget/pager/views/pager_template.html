@@ -1,0 +1,20 @@
+<div class="pages" v-show="endindex > 1">
+    <span v-show="pageTotalNum>0">
+        {{"共"+pageTotalNum+"条记录"}}
+    </span>
+    <a class="first" v-bind:class="currentpage == 1 ? 'dis' : ''" v-on:click="prepage()">
+        <i class="iconfont icon-xiangzuojiantou"></i>
+    </a>
+
+    <a v-if="startindex > 1" v-on:click="preinterval()">...</a>
+
+    <a v-for="pageindex in pages" v-bind:class="pageindex == currentpage ? 'cur' : ''" v-on:click="gotopage(pageindex)">
+        {{ pageindex }}
+    </a>
+
+    <a v-if="endindex < pagecount" v-on:click="nextinterval()">...</a>
+
+    <a class="last" v-bind:class="currentpage == pagecount ? 'dis' : ''" v-on:click="nextpage()">
+        <i class="iconfont icon-xiangyoujiantou"></i>
+    </a>
+</div>

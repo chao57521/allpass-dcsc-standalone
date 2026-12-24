@@ -1,0 +1,29 @@
+<div class="ap-layout-sider" id="menu">
+    <div class="ap-layout-sider-children">
+
+        <div class="ap-sidernav">           
+            <ul class="ap-sidernav-group-list">
+                <li v-for="(item,index) in options">
+                    <div v-on:click="menuClick(index,item.href)" v-bind:class="{'cur':((index+1)==defaulMainoption)}" class="ap-sidernav-group-title"><i v-bind:class="item.classname"></i>{{item.text}}</div>
+                    <a v-for="(childitem,childindex) in item.childoptions" v-on:click="submenuClick(index,childitem.href)" v-bind:class="{'cur':((index+1)*10+(childindex+1)==defaultOption)}"><i v-bind:class="childitem.classname"></i>{{childitem.text}}</a>
+                </li>
+            </ul>           
+        </div>
+
+
+        <!-- <ul class="ap-sidernav">
+            <li>
+                <ul class="ap-sidernav-group-list">
+                    <li v-for="(item,index) in options">
+                        <div v-on:click="menuClick(index,item.href)" v-bind:class="{'cur':((index+1)==defaultSuboption)}" class="ap-sidernav-group-title"><i v-bind:class="item.classname"></i>{{item.text}}</div>
+                        <div class="dropdown-menu" v-for="(childitem,childindex) in item.childoptions">
+                            <a v-on:click="submenuClick(index,childitem.href)" v-bind:class="{'cur':((index+1)*10+(childindex+1)==defaultSuboption)}">{{childitem.text}}</a>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+        </ul> -->
+
+    </div>
+</div>
+

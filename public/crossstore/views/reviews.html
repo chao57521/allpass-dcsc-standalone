@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>') 
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/reviews.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">跨境店铺运营
+                    <!-- <i class="iconfont icon-layer"></i>跨境店铺运营 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20">
+                <div class="cross-promo f-clear">
+                    <div class="f-clear">
+                        <div class="m-titlebox f-mgb16">
+                            <!-- <h2 class="u-title"><em class="driver"></em>Reviews分析</h2> -->
+                            <h2 class="u-title">Reviews分析</h2>
+                        </div>
+                    </div>
+                    <div class="f-clear">
+                        <table class="ap-table table-border">
+                            <thead>
+                                <tr>
+                                    <th width="150">订单信息</th>
+                                    <th width="100">买家</th>
+                                    <th width="120">评价星级</th>
+                                    <th>评价内容</th>
+                                    <th width="92">评价状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item,index) in context.commentList">
+                                    <td v-html="item.OrderInfo" class="f-tal"></td>
+                                    <td v-text="item.Buyer" class="f-tal"></td>
+                                    <td class="f-tal">
+                                        <span v-for="(full,index) in item.StartNum" class="iconfont icon-xingxing1 stars-cross"></span>
+                                        <span v-for="(empty,index) in (5 - item.StartNum)" class="iconfont icon-xingxing stars-cross"></span>
+                                    </td>
+                                    <td class="f-tal">
+                                        <span v-text="item.EvaluateContent"></span>
+                                        <a class="iconfont icon-031-translate" title="翻译成中文" v-on:click="context.btnTranslate(index)"></a>
+                                        <div v-text="item.ContentChina" v-if="(item.IsShowTag==1)"></div>
+                                    </td>
+                                    <td class="f-tal">
+                                        <span v-text="item.EvaluateStatus"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="ap-tableform f-mgt20" id="tableform">
+                            <tbody>
+                                <tr>
+                                    <th width="120">好评最多的商品：</th>
+                                    <td>
+                                        <ap-select id="favorComment" v-bind:itemcallback="context.btnFavor" swidth="140px"
+                                            btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                        <input id="hidGoodOrderID" type="hidden" v-model="context.saveEntity.GoodOrderID"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="favorComment" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>好评原因：</th>
+                                    <td>
+                                        <input type="text" maxlength="50" v-model="context.saveEntity.GoodReason"
+                                            data-check="required:true" placeholder="请输入" style="width:100%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>差评最多的商品：</th>
+                                    <td>
+                                        <ap-select id="poorComment" v-bind:itemcallback="context.btnPoor" swidth="140px"
+                                            btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                        <input id="hidBadOrderID" type="hidden" v-model="context.saveEntity.BadOrderID"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="poorComment" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>差评原因：</th>
+                                    <td>
+                                        <input type="text" maxlength="50" v-model="context.saveEntity.BadReason"
+                                            data-check="required:true" placeholder="请输入" style="width:100%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>商品未来改进建议：</th>
+                                    <td>
+                                        <textarea cols="1" rows="3" maxlength="100" v-model="context.saveEntity.Suggestion"
+                                            data-check="required:true" style="width:100%;" placeholder="请输入"></textarea>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="f-tac f-mgt20">
+                            <a class="u-button primary" v-on:click="context.btnSave">确定</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+
+
+</body>
+
+</html>

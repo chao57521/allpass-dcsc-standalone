@@ -1,0 +1,397 @@
+﻿    /*公共包*/
+    .jzart {
+        position: fixed;
+        margin: 0;
+        padding: 0;
+        background-color: #f3f7fb;
+        -webkit-background-clip: content;
+        -webkit-animation-fill-mode: both;
+        animation-fill-mode: both;
+        -webkit-animation-duration: .3s;
+        animation-duration: .3s;
+        background-color: #f3f7fb;
+        -webkit-border-radius:4px;
+        -moz-border-radius:4px;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 10px 10px rgba(85,124,254,.3);
+        -moz-box-shadow: 0 10px 10px rgba(85,124,254,.3);
+        box-shadow: 0 10px 10px rgba(85,124,254,.3);
+    }
+
+    .jzart-bottom a, .jzart-dialog .jzart-ico, .jzart-setwin a {
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    /*confirm*/
+    .jzart-dialog{
+        min-width: 260px;
+        /* background: #ffecd3; */
+    }
+
+    .jzart-anim {
+        -webkit-animation-name: bounceIn;
+        animation-name: bounceIn;
+     }
+
+     /*msg*/
+     .jzart-msg {
+        min-width:180px;
+        border:1px solid #D3D4D3;
+        box-shadow:none
+    }
+
+    .jzart-border {
+        border:1px solid #B2B2B2;
+        border:1px solid rgba(0,0,0,.3);
+        box-shadow:1px 1px 5px rgba(0,0,0,.2)
+    }
+
+    .jzart-hui {
+    min-width:100px;
+        background-color:#000;
+        filter:alpha(opacity=60);
+        background-color:rgba(0,0,0,.6);
+        color:#fff;
+        border:none
+    }
+    .jzart-hui .jzart-content {
+        padding:12px 25px;
+        text-align:center
+    }
+
+    .jzart-dialog .jzart-content{
+        position: relative;
+        padding: 20px;
+        line-height: 24px;
+        word-break: break-all;
+        font-size: 14px;
+        overflow: auto;
+    }
+
+    .jzart-dialog .jzart-padding {
+        padding:30px 10px 30px 60px;
+        text-align:left;
+    }
+    .jzart-dialog .jzart-content .jzart-ico {
+        position: absolute;
+        left: 15px;
+        _left: -40px;
+        width: 30px;
+        height: 30px;
+    }
+
+    /*图标*/
+    .jzart-ico {
+        background: url(../skin/default/icon.png) no-repeat;
+    }
+    .jzart-ico1 {
+       background-position: -30px 0;
+    }
+    .jzart-ico2 {
+       background-position: -60px 0;
+    }
+
+    .jzart-ico3 {
+       background-position: -90px 0;
+    }
+    .jzart-ico4 {
+       background-position: -120px 0;
+    }
+    .jzart-ico5 {
+    background-position:-150px 0
+}
+    .jzart-ico6 {
+        background-position:-180px 0
+    }
+
+    /*头部*/
+    .jzart .jzart-top {
+        font-size: 16px;
+        color: #333;
+        padding: 8px 25px 8px 25px;
+        height: 32px;
+        min-width: 150px;
+        line-height: 1;
+        white-space: nowrap;
+        border-bottom: 1px solid #3a58e3;
+        background: #3a58e3;
+        box-sizing:content-box;
+        border-radius: 4px 4px 0 0 ;
+        -webkit-border-radius: 4px 4px 0 0 ;
+}
+
+    .jzart .jzart-top .jzart-top-title {
+        font-size: 14px;
+        font-weight: normal;
+        /* margin-right: 30px; */
+        white-space: nowrap;
+    
+        text-align: left;
+        line-height: 32px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff;
+}
+
+  .jzart .jzart-top .jzart-top-close {
+        border: medium none;
+        color: #B4B4B4;
+        cursor: pointer;
+        text-decoration: none;
+        vertical-align: middle;
+        position: absolute;
+        right: 0px;
+        top: 0px;
+        font-size:24px;
+        width: 45px;
+        height: 49px;
+        line-height:16px;
+        display: block;
+        border-radius: 0;    
+        background: url(../skin/default/close.png) no-repeat 2px 5px;
+}
+
+
+    .jzart .jzart-top .jzart-top-close:hover {
+        color: #333;
+        text-decoration: none;
+        background-color:#ff4141;
+    }
+
+    .jzart .jzart-top .jzart-top-close2 {
+        position: absolute;
+        right: -28px;
+        top: -15px;
+        width: 30px;
+        height: 30px;
+        margin-left: 0;
+        background-position: -150px -31px;
+        _display: none;
+   }
+    .jzart-top-close3{
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: #fff;
+      z-index: 999999;
+      display: inline-block;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      text-align: center;
+      background-position: -146px -31px;
+    }
+
+   .jzart-top .jzart-top-close2:hover {
+      background-position: -181px -31px;
+   }
+
+    /*内容*/
+    .jzart .jzart-content {
+       position: relative;
+    }
+
+
+    /*弹出对话框*/
+    .jzart .jzart-iframe {
+        /*margin: 20px;*/
+        width: 400px;
+        border: none;
+        height: 200px;
+    
+        background: #f3f7fb;
+        border-radius: 0;
+}
+
+    /*底部按钮包*/
+    .jzart-bottom {
+        text-align: center;
+        padding: 0 10px 30px;
+        pointer-events: auto;
+    }
+
+   .jzart-bottom a {
+        height: 32px;
+        line-height: 32px;
+        margin: 0 6px;
+        padding: 0 29px;
+        border: 1px solid #dedede;
+        background-color: #f1f1f1;
+        color: #333;
+        border-radius: 2px;
+        font-weight: 400;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 4px;
+        -webkit-border-radius: 4px;
+   }
+
+   .jzart-bottom a:hover {
+        opacity: .9;
+        text-decoration: none;
+   }
+
+    /*确定按钮*/
+    .jzart-bottom .art-ok {
+      border: 1px solid #3a58e3;
+      color: #fff;
+      background: #3a58e3;
+    }
+
+    /*取消按钮*/
+    .jzart-bottom .art-cancel {
+        color: #3a58e3;
+        border: 1px solid #3a58e3;
+        background: #fff;
+    }
+
+    /*tip*/
+    .jzart-tips {
+       background: 0 0;
+       box-shadow: none;
+       border: none;
+    }
+
+    .jzart-tips .jzart-content {
+        position: relative;
+        line-height: 22px;
+        min-width: 12px;
+        padding: 5px 10px;
+        font-size: 12px;
+        _float: left;
+        border-radius: 3px;
+        box-shadow: 1px 1px 3px rgba(0,0,0,.3);
+        background-color: #F90;
+        color: #fff;
+    }
+
+   .jzart-tips i.jzart-TipsG {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-width: 8px;
+        border-color: transparent;
+        border-style: dashed;
+    }
+
+    /*  小提示 三角符号*/
+    .jzart .tip-em {
+        width: 0;
+        height: 0;
+        font-size: 0;
+        line-height: 0;
+        border-width: 9px;
+        position: absolute;
+        border-style: dashed;
+        border-color: transparent;
+    }
+
+    /*上、下*/
+    .jzart-tips i.jzart-tips-bottom , .jzart-tips i.jzart-tips-top {
+        left: 5px;
+        border-right-style: solid;
+        border-right-color: #F90;
+    }
+
+    .jzart-tips i.jzart-tips-top {
+      bottom:-8px
+    }
+    .jzart-tips i.jzart-tips-bottom {
+        top:-8px
+    }
+
+    /*左、右*/
+    .jzart-tips i.jzart-tips-left,.jzart-tips i.jzart-tips-right {
+        top:1px;
+        border-bottom-style:solid;
+        border-bottom-color:#F90
+    }
+    .jzart-tips i.jzart-tips-right {
+        left:-8px
+    }
+    .jzart-tips i.jzart-tips-left {
+        right:-8px
+    }
+
+     /* 下 */
+    .jzart .em-bottom1 {
+        top: -18px;
+        left: 15px;
+        border-bottom-style: solid;
+        border-bottom-color: #F90;
+    }
+
+    .jzart .em-bottom2 {
+        top: -16px;
+        left: 15px;
+        border-bottom-color: #F90;
+        border-bottom-style: solid;
+    }
+
+    /* 上 */
+    .jzart .em-top1 {
+        left: 15px;
+        bottom: -18px;
+        border-top-style: solid;
+        border-top-color: #F90;
+    }
+
+    .jzart .em-top2 {
+        left: 15px;
+        bottom: -16px;
+        border-top-color: #F90;
+        border-top-style: solid;
+    }
+    /* 右 */
+    .jzart .em-right1 {
+        top: 6px;
+        left: -18px;
+        border-right-style: solid;
+        border-right-color: #F90;
+    }
+
+    .jzart .em-right2 {
+        top: 6px;
+        left: -16px;
+        border-right-color: #F90;
+        border-right-style: solid;
+    }
+    /* 左 */
+    .jzart .em-left1 {
+        top: 6px;
+        right: -18px;
+        border-left-style: solid;
+        border-left-color: #F90;
+    }
+
+    .jzart .em-left2 {
+        top: 6px;
+        right: -16px;
+        border-left-color: #F90;
+        border-left-style: solid;
+    }
+    /* 下 */
+    .jzart .em-bottom1 {
+        top: -18px;
+        left: 15px;
+        border-bottom-style: solid;
+        border-bottom-color: #F90;
+    }
+
+    .jzart .em-bottom2 {
+        top: -16px;
+        left: 15px;
+        border-bottom-color: #F90;
+        border-bottom-style: solid;
+    }
+
+    /*  遮罩层 */
+    .jzart-mask {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: fixed;
+        filter: alpha(opacity=40);
+    }

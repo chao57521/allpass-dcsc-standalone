@@ -1,0 +1,5 @@
+<div v-bind:id="obj.id">
+    <a v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)" class="u-button primary small">上传</a>
+    <input v-show="false" v-if="obj.multiple" type="file"  v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+    <input v-show="false" v-if="!obj.multiple" type="file"  v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+</div>

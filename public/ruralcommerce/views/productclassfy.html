@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>    
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="'+sessionStorage.version+'>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="'+sessionStorage.version+'>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="'+sessionStorage.version+'>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="'+sessionStorage.version+'>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="'+sessionStorage.version+'>')
+    </script>   
+
+   <!--UI框架-->
+   <script>
+    document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+<!--基础js-->
+<script>
+    document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+<!--数据埋点和上传-->
+<script>
+    document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+</script>
+
+<!--项目公共方法-->
+<script>
+    document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+
+<!--弹出层-->
+<script>
+    document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+
+<script>
+    document.write('<script src="../viewmodels/productclassfy.js?v="' + sessionStorage.version + '><\/script>')
+</script>
+   
+</head>
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header> 
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>农产品电商运营 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>     
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">   
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20">                 
+                <div class="m-titlebox">
+                    <!-- <div class="u-title"><em class="driver"></em>商品分类</div>                               -->
+                    <div class="u-title">商品分类</div>                              
+                </div> 
+                <div class="f-clear">
+                    <a class="f-right u-button primary" v-on:click="context.addClassfy">添加分类</a>
+                </div>
+                <table class="ap-table table-border f-mgt20">
+                    <thead>
+                        <tr>
+                            <th width="40">排序</th>
+                            <th width="100">分类</th>
+                            <th>子分类</th>
+                            <th width="120">调整排序</th>
+                            <th width="150" class="f-tal">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item,index) in context.list">
+                            <td v-text="index+1"></td>
+                            <td class="f-tal" v-text="item.ClassfyName"></td>
+                            <td class="f-tal">
+                                <div class="m-tag">
+                                    <a v-for="subitem in item.productSubClassfiys"><label v-text="subitem.SubClassfyName"></label><i class="iconfont icon-closel" v-on:click="context.removeSubClassfy(subitem.ProductSubClassfyID)"></i></a>
+                                </div>
+                            </td>
+                            <td class="f-tal">
+                                <a class="up" v-on:click="context.move(item.ProductClassfyID,index,1)"><i class="iconfont icon-shangyimian" ></i>上移</a>
+                                <a class="down f-mgl10" v-on:click="context.move(item.ProductClassfyID,index,2)"><i class="iconfont icon-xiayimian" ></i>下移</a>
+                            </td>
+                            <td class="f-tal">
+                                <a v-on:click="context.addsubClassfy(item.ProductClassfyID)">添加子分类</a>
+                                <a v-if="item.isUseClassfy!=1" v-on:click="context.removeClassfy(item.ProductClassfyID)">删除</a>
+                            </td>
+                        </tr>
+                        <tr v-if="context.isRender&&context.list.length<=0" style=""><td colspan="5"><div class="m-nodata "><div class="u-nodata"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>  
+        </div>
+    </form>
+  
+
+</body>
+</html>

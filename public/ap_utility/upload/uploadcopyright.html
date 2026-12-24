@@ -1,0 +1,8 @@
+<div v-bind:id="obj.id" class="display-flex flexbox-dir-column justify-around">
+    <!--<a href="javascript:void(0);" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)"><img id="upImage" src="../../Images/Student/img.png" alt="" /><em>上传</em></a>-->
+    <!--<a href="javascript:void(0);" id="upImage" v-on:click="_(obj.inputClick)" class="u-button btn-search">上传图片</a>-->
+    <span>支持gif、jpg、png格式的图片（不超过1M）</span>
+    <a  class="u-button btn-search" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)" id="a_click">上传图片</a>
+    <input v-show="false" v-if="obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+    <input v-show="false" v-if="!obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+</div>

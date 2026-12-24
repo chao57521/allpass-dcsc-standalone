@@ -1,0 +1,31 @@
+<div class="pages">
+    <span v-show="pageTotalNum>0">
+        {{"共"+pageTotalNum+"条记录"}}
+    </span>
+
+    <a class="first" v-bind:class="currentpage == 1 ? 'dis' : ''" v-on:click="prepage()">
+        <i class="iconfont icon-jiantou_liebiaoxiangzuo"></i>
+    </a>
+
+    <a v-if="startindex > 1" v-on:click="preinterval()">...</a>
+
+    <a v-for="pageindex in pages" v-bind:class="pageindex == currentpage ? 'cur' : ''" v-on:click="gotopage(pageindex)">
+        {{ pageindex }}
+    </a>
+
+    <a v-if="endindex < pagecount" v-on:click="nextinterval()">...</a>
+
+    <a class="last" v-bind:class="currentpage == pagecount ? 'dis' : ''" v-on:click="nextpage()">
+        <i class="iconfont icon-jiantou_liebiaoxiangyou"></i>
+    </a>
+    <select v-on:change="changePagesize">
+        <option value="10" selected>10条/页</option>
+        <option value="20">20条/页</option>
+        <option value="50">50条/页</option>
+        <option value="100">100条/页</option>
+    </select>
+    <!-- <span>跳至</span>
+    <input type="text" style="width:80px" >
+    <a v-on:click="goPage">跳转</a>
+    <span>页</span> -->
+</div>

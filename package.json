@@ -1,0 +1,14 @@
+{
+  "name": "allpass-dcsc-standalone",
+  "version": "1.0.0",
+  "description": "Independent AllPass DCSC training platform with built-in accounts, API and JSON storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "private": true
+}

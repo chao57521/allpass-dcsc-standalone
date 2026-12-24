@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/table/viewmodels/ap_table.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/testplan.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <i class="icon-map-b"></i>
+                            <span>实验管理</span>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="m-searchbox f-clear">
+                                <div class="m-search f-left">
+                                    <input type="text" maxlength="50" v-model="context.planName" placeholder="请输入实验名称">
+                                    <ap-select id="selStatus" swidth="150px" btnstyle="z-index: 1000" class="f-left"
+                                        v-bind:itemcallback="context.search"></ap-select>
+                                    <i class="icon-search f-mgl10" v-on:click="context.search"></i>
+                                </div>
+                                <div class="m-iconoper f-right">
+                                    <a href="javascript:void(0)" class="u-button delete" v-on:click="context.deleteAll(item)">删除</a>
+                                    <a v-on:click="context.add" class="u-button primary">添加</a>
+                                </div>
+                            </div>
+                            <div class="m-tablebox">
+                                <table border="1" width="100%" class="ap-table table-border" style="table-layout:fixed;">
+                                    <colgroup>
+                                        <col width="40">
+                                        <col width="100">
+                                        <col width="100">
+                                        <col width="60">
+                                        <!-- <col width="80"> -->
+                                        <col width="230">
+                                        <col width="150">
+                                        <col width="80">
+                                        <col width="150">
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th class="f-tac" style="width: 40px;"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckAll()}"
+                                                    v-on:click="context.checkAll"></i></th>
+                                            <th width="100">实验名称</th>
+                                            <th width="100">实验班级</th>
+                                            <th width="60">人数</th>
+                                            <!-- <th width="80">实验名称</th> -->
+                                            <th width="230">实验时间</th>
+                                            <th width="150">实验模块</th>
+                                            <th width="80">实验状态</th>
+                                            <th width="150">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(item,index) in context.list">
+                                            <td style="width: 40px;" v-if="index==0||item.PlanID!=context.list[index-1].PlanID"
+                                                v-bind:rowspan="context.getWorkFieldrowspan(item.PlanID)"><i
+                                                    v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckOne(item.PlanID),'unseldis':context.isDisOne(item.PlanID)}"
+                                                    v-on:click="context.checkOne(item.PlanID)"></i></td>
+                                            <td class="f-tal" v-if="index==0||item.PlanID!=context.list[index-1].PlanID"
+                                                v-bind:rowspan="context.getWorkFieldrowspan(item.PlanID)">
+                                                <div class="m-hvcenter-row">
+                                                    <span class="f-toe" v-bind:title="item.PlanName" v-text="item.PlanName" style="max-width:100px;">
+                                                    </span>
+                                                    <!-- <template v-if="item.PlanStatus==1">
+                                                        <a v-on:click="context.edit(item.PlanID);" class="iconfont icon-edit f-mgl10" title="编辑"></a>
+                                                        <a v-on:click="context.deleteOne(item.PlanID);" class="iconfont icon-shanchu f-mgl5" title="删除"></a>
+                                                    </template> -->
+                                                </div>
+                                            </td>
+                                            <td class="f-tal" v-if="index==0||item.PlanID!=context.list[index-1].PlanID"
+                                                v-bind:rowspan="context.getWorkFieldrowspan(item.PlanID)">
+                                                <span class="f-toe w100" v-bind:title="item.TestBatchName" v-text="item.TestBatchName"></span>
+                                            </td>
+                                            <td class="f-tal" v-if="index==0||item.PlanID!=context.list[index-1].PlanID"
+                                                v-bind:rowspan="context.getWorkFieldrowspan(item.PlanID)">
+                                                <span v-text="item.StudentCount"></span>
+                                            </td>
+                                            <!-- <td class="f-tal">
+                                                <span class="f-toe w80" v-bind:title="item.ExperimentName" v-text="item.ExperimentName"></span>
+                                            </td> -->
+
+                                            <td class="f-tal">
+                                                <span v-text="item.PlanTime"></span>
+                                            </td>
+                                            <td class="f-tal">
+                                                <span class="f-toe w150" v-bind:title="item.SkillsModulesName" v-text="item.SkillsModulesName"></span>
+                                            </td>
+                                            <td class="f-tal">
+                                                <span v-text="item.ExperimentStatus==3?'已结束':(item.ExperimentStatus==2?'进行中':'未开始')"
+                                                    v-bind:class="item.ExperimentStatus==3?'f-cred':(item.ExperimentStatus==2?'f-cgreen':'f-cgray')"></span>
+                                            </td>
+                                            <td  class="f-tal">
+                                                <div v-if="item.ExperimentStatus==1">
+                                                    <a v-on:click="context.view(item.ExperimentID);">查看</a>
+                                                    <!-- <a v-on:click="context.edit(item.ExperimentID);">编辑</a>
+                                                    <a v-on:click="context.deleteOne(item.ExperimentID);">删除</a> -->
+                                                    <a v-on:click="context.edit(item.PlanID);" >编辑</a>
+                                                    <a v-on:click="context.deleteOne(item.PlanID);">删除</a>
+                                                </div>
+                                                <div v-else>
+                                                    <a v-on:click="context.view(item.ExperimentID);">查看</a>
+                                                    <a v-on:click="context.timeClick(item.ExperimentID);">延长时间</a>
+                                                    <!-- <a v-on:click="context.vexamineeClick(item.ExperimentID);">考生监控</a> -->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <template v-if="context.list.length == 0&&context.isRender">
+                                            <tr>
+                                                <td colspan="8">
+                                                    <div class="m-nodata">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                                <div class="pager-result f-tac">
+                                    <div class="ap-pages">
+                                        <ap-pager id="pager"></ap-pager>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

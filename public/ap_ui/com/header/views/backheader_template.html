@@ -1,0 +1,19 @@
+<div class="ap-layout-header">
+    <div class="g-wrap f-clear">
+        <div class="lhead">
+            <div class="ap-logo ap-logo-tmp f-left">
+                <div class="f-left">
+                    <img v-bind:src="logoPath" class="logoimg">
+                </div>
+                <div class="f-left logotitle">
+                    <span class="chinese" v-text="title"></span>
+                    <em class="role re-role"  v-text="roleName+'端'"></em>
+                </div>
+            </div>
+        </div>
+        <div class="m-infohead f-right">
+            <div class="m-rhead"><span class="iconfont icon-user"></span> <a class="u-navli" v-on:click="logoutClick" style="color: rgba(71, 76, 85, 1);">退出</a></div>
+        </div>
+    </div>
+    <input type="text" style="display:none">
+</div>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/admin/admin.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/table/viewmodels/ap_table.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/grade.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <div class="div f-left">
+                                <i class="icon-map-b"></i>
+                                <span>评分</span>
+                            </div>
+                            <a class="u-button default f-right" v-on:click="context.goToBack"><i class="iconfont icon-chehui"></i>返回</a>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="display-flex">
+                                <div class="m-leftmenu">
+                                    <div class="m-titlebox f-clear">
+                                        <div class="f-clear" style="background-color: rgba(58,106,254,.1);">
+                                            <h2 class="u-title3 f-left">学生列表<span style="color:rgb(214 149 86);" class="f-mgl10">已评
+                                                    <strong v-text="context.studentScoreTotal+'/'+context.studentList.length"></strong></span></h2>
+                                            <a class="f-right f-mgr10 iconfont icon-jiugongge" v-on:click="context.foldClick();"></a>
+                                        </div>
+                                    </div>
+                                    <ul class="m-sidebar score">
+                                        <li v-for="item in context.studentList" v-bind:class="{'cur':context.currentStudentID==item.StudentID}"
+                                            v-on:click="context.checkStudentID(item.StudentID)">
+                                            <a><label v-text="item.StudentName"></label><span v-if="item.IsScore==1"
+                                                    class="f-right" v-text="item.ModelScore+'分'"></span><span v-if="item.IsScore==2"
+                                                    style="width:6px;height:6px;background-color: #f00;border-radius: 100%;position: absolute;top:18px;right:35px;"
+                                                    class="f-right"></span></a>
+
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <div class="rightinner">
+                                    <div class="display-flex">
+                                        <!-- 左 -->
+                                        <div class="left-preview border">
+                                            <div class="m-layertab f-clear">
+                                                <a class="layertab cur" v-text="context.getModuleName(context.skillsModule)"></a>
+                                            </div>
+                                            <!-- <iframe src="../../base/views/gradestardard.html" style="border:none;width:100%;height:100%;overflow: hidden;"></iframe> -->
+                                            <!--软文营销-->
+                                            <div class="f-pd20" v-if="context.skillsModule==2">
+                                                <table class="ap-tableform" v-if="context.studentWorks!=null">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th width="100">软文标题：</th>
+                                                            <td v-text="context.studentWorks.TitleContent"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th width="100" class="f-vt">软文正文：</th>
+                                                            <td v-html="context.studentWorks.ArticleWorkContent"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <!--直播营销-->
+                                            <div class="f-pd20" v-if="context.skillsModule==6">
+                                                <div class="m-titlebox">
+                                                    <h2 class="u-title"><em class="driver"></em>脚本策划</h2>
+                                                </div>
+                                                <table class="ap-tableform">
+                                                    <tbody>
+                                                        <tr v-if="context.studentWorks!=null" v-for="item in context.studentWorks">
+                                                            <th width="100" v-text="context.getScriptTypeName(item.ScriptType)+'：'"></th>
+                                                            <td v-html="item.WordsTechnique"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <!--新媒体营销-->
+                                            <div class="f-pd20" v-if="context.skillsModule==5">
+                                                <table class="ap-tableform">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th width="100" class="f-vt">拍摄作品：</th>
+                                                            <td>
+                                                                <div v-if="context.studentWorks!=null&&context.studentWorks.VideoUrl!=''"
+                                                                    class="uploader-box wbcover videocover" v-on:click="context.videoClick(context.studentWorks.VideoUrl);">
+                                                                    <img v-bind:src="context.getVideoImg(context.studentWorks.VideoUrl)">
+                                                                    <a class="iconfont icon-play"></a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <!---->
+                                            <div class="f-pd20" v-if="context.skillsModule==7">
+                                                <div class="m-titlebox">
+                                                    <!-- <h2 class="u-title f-tac" v-text="context.scenarioWritingTitle"></h2> -->
+                                                    <iframe v-if="context.scenarioWritingTitle!=''" v-bind:src="context.scenarioWritingTitle+'#toolbar=0'"
+                                                        style="width:100%;height:calc(80vh - 70px)"></iframe>
+
+                                                </div>
+                                                <div class="nofiletip" v-if="context.scenarioWritingTitle==''&&context.isRender"
+                                                    style="display: flex;
+                                                align-items: center;
+                                                justify-content: center;
+                                                flex-direction: column;
+                                                margin: 0 auto;">
+                                                    <img src="../../images/common/nofiletip.png">
+                                                    <span>未上传ppt</span>
+                                                </div>
+                                            </div>
+
+                                            <!--商品描述信息-->
+                                            <div class="f-pd20 left-preview-container" v-if="context.skillsModule==1">
+                                                <!-- 商品信息 -->
+                                                <div class="item">
+                                                    <div class="m-dstitle">商品信息</div>
+                                                    <div class="m-dscon m-showbox showh150 f-mgt10" v-show="context.isDesignCommdity">
+                                                        <div class="display-flex f-pd10" style="">
+                                                            <div class="img-wrapper b f-mgr20" style="width: 120px; height: 120px;">
+                                                                <img v-bind:src="context.imgurl+'commoditydescribe/'+context.commodityImageUrl"
+                                                                    class="m-hvcenter ">
+                                                            </div>
+                                                            <div class="m-proinfo">
+                                                                <div class="m-protitle f-toe" v-html="context.designTitle"></div>
+                                                                <div class="display-flex" v-for="(item,index) in context.designDescriptionList">
+                                                                    <span v-text="item.Key+'：'"></span>
+                                                                    <span v-text="item.KeyValue"></span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- 商品描述模板 -->
+                                                <div class="item f-mgt20">
+                                                    <div class="m-dstitle">商品描述模板</div>
+                                                    <!-- 1 -->
+                                                    <div class="m-dscon m-showbox showh150 f-mgt10">
+                                                        <div class="m-dssubtitle">商品促销模块</div>
+                                                        <div v-if="context.promotionImage!=''" class="m-showpic" style=""><img
+                                                                v-bind:src="context.imgurl+context.promotionImage"></div>
+                                                    </div>
+                                                    <!-- 2 -->
+                                                    <div class="m-dscon m-showbox showh150 f-mgt10">
+                                                        <div class="m-dssubtitle">详情展示模板</div>
+                                                        <div v-if="context.detailImage!=''" class="m-showpic" style=""><img
+                                                                v-bind:src="context.imgurl+context.detailImage"></div>
+                                                    </div>
+                                                    <!-- 3 -->
+                                                    <div class="m-showbox m-dscon f-mgt10 f-border showh250" v-for="item in context.digitalShowInfoList">
+                                                        <div class="m-dssubtitle">细节展示模块</div>
+                                                        <div class="m-showpic" style=""><img v-show="item.DigitalShowImage!=''"
+                                                                v-bind:src="context.imgurl+item.DigitalShowImage"></div>
+                                                    </div>
+                                                    <!-- 4 -->
+                                                    <div class="m-dscon m-showbox showh150 f-mgt10">
+                                                        <div class="m-dssubtitle">购物辅助模块</div>
+                                                        <div v-if="context.auxiliaryImage!=''" class="m-showpic" style=""><img
+                                                                v-bind:src="context.imgurl+context.auxiliaryImage"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!--短视频营销-->
+                                            <div class="f-pd20 left-preview-container" v-if="context.skillsModule==8">
+                                                <div class="item">
+                                                    <table class="ap-tableform">
+                                                        <tbody>
+                                                            <tr>
+                                                                <th width="100" class="f-vt">拍摄作品：</th>
+                                                                <td>
+                                                                    <div class="uploader-box wbcover videocover" v-if="context.videoUrl!=null&&context.coverUrl!=''"
+                                                                        v-on:click="context.videoPlay(context.videoUrl);">
+                                                                        <img v-bind:src="context.coverUrl">
+                                                                        <a class="iconfont icon-play"></a>
+                                                                    </div>
+                                                                    <div v-else class="m-nodata"></div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <!--直播营销-->
+                                            <div class="f-pd20" v-if="context.skillsModule==12">
+                                                <div class="m-titlebox">
+                                                    <h2 class="u-title"><em class="driver"></em>直播回放<!--<label v-text="context.liveType==1?'直播录制':'直播回放'"></label>--></h2>
+                                                </div>
+                                                <video  id="videoid"  width="300" height="450" controls>
+                                                    <source type="video/mp4">
+                                                  </video>
+                                                  <audio v-show="false" id="audioid" controls>
+                                                    <source type="audio/mpeg">
+                                                  </audio>
+                                            </div>
+                                        </div>
+                                        <!-- 右 -->
+                                        <div class="right-container border f-mgl20">
+                                            <div class="m-titlebox" style="background-color: rgba(58,106,254,.1);">
+                                                <h2 class="u-title3">评分指标</h2>
+                                            </div>
+                                            <div class="teacscore">
+                                                <div class="m-scorecont f-pd20">
+                                                    <div v-for="(item,index) in context.currentTeacherScoreList" class="scorebar">
+                                                        <div class="f-clear">
+                                                            <h4 class="f-left" v-text="(index+1)+'、'+item.ScoreTitle+'（'+item.Score+'分）'"></h4>
+                                                            <div class="f-right" v-if="context.examinerStatus==2"><input
+                                                                    type="text" style="width:60px;" v-model="item.StudentScore"
+                                                                    v-bind:data-check="'required:true,int:true,maxvalue:'+item.Score"
+                                                                    data-checkmsg="required:'不能为空'" maxlength="5"
+                                                                    v-bind:placeholder="'0~'+item.Score" class="f-tac"
+                                                                    v-on:blur="context.getTotalScore()">分</div>
+                                                            <div class="f-right" v-if="context.examinerStatus==1"><span
+                                                                    v-text="item.StudentScore+'分'"></span></div>
+                                                        </div>
+                                                        <div class="bg-lightblue f-pd10 f-mgt10" v-html="item.ScoreDetail.replaceAll('\n','</br>')">
+                                                        </div>
+                                                    </div>
+                                                    <div class="f-clear"><strong> 总得分：<span class="f-cred" v-text="context.totalScore+'分'"></span></strong></div>
+                                                </div>
+                                                <div class="scorebar-bottom f-tac" v-if="context.examinerStatus==2">
+                                                    <a class="u-button default" v-on:click="context.save(2)">确定</a>
+                                                    <a class="u-button primary" v-on:click="context.save(1)">确定去评下一个</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<div>
+    <div class="ap-layout-header">
+        <div class="g-wrap">
+            <div class="lhead">
+                <div class="ap-logo ap-logo-tmp f-left">
+                    <div class="f-left">
+                        <!-- <img v-bind:src="logoPath" class="logoimg"> -->
+                        <!-- <img src="../../images/login/co-logo.svg" class="logoimg"> -->
+                        <img src="../../images/login/co-logo.svg" class="logoimg">
+                    </div>
+                    <div class="f-left logotitle">
+                        <span class="chinese" v-text="title"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="f-right testbtns" v-if="experimentType==2">
+                <span class="m-time"><i class="icon-shijian iconfont"></i><em v-text="minutes+'分'+second+'秒'"></em></span>
+            </div>
+            
+
+            <div class="ap-toplink f-right">
+                <div class="ap-userphoto">
+                    <img src="../../images/common/normalFace.png" class="m-hvcenter">
+                </div>
+                <h3><span v-text="realName"></span></h3>
+                <ul class="headnav">
+                    <li><a v-on:click="logoutClick">退出</a></li>
+                </ul>
+            </div>
+
+            <!-- <div class="feedback" v-on:click="feedback"><i class="iconfont icon-huodongcehua consult-icon"></i><a>问题反馈</a></div> -->
+
+            <div class="f-right nav-header">
+                <a v-bind:class="{'active':step == 2}" v-on:click="btnPractice">练习</a>
+                <a v-bind:class="{'active':step == 1}" v-on:click="btnTest">实验</a>
+                <!-- <a v-bind:class="{'active':step == 3}" v-on:click="btnproblem">常见问题</a> -->
+                <!-- <a v-bind:class="{'active':step == 3}" v-on:click="btnReport">报告</a> -->
+            </div>
+        </div>
+        <input type="text" style="display:none">
+
+
+    </div>
+    <div class="m-maskbox" v-show='experimentStatus==3'>
+        <div class="m-tipbox">
+            <i class="icon-gou iconfont"></i>
+            <p>实验已结束</p>
+             <a class="u-button primary" style="margin-top: 10px;" v-on:click="endProject">返回</a>
+        </div>
+        <div class="m-mask"></div>
+    </div>
+</div>
