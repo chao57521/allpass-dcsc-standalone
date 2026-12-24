@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/stu/stu.css">
+    <style>
+        .testbtns {
+            display: none;
+        }
+    </style>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/stuexperimentlist.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <!--头部结束-->
+        <div class="ap-layout-content re-gcontent">
+            <div class="m-testlistbox w-1200">
+                <!-- <div class="m-titlebox">
+                    <h2 class="u-title"></h2>
+                </div> -->
+                <template v-for="(item,index) in context.list">
+                    <!-- <div class="f-clear m-testtitle"> -->
+                    <!-- <div class="f-clear m-testtitle m-titlebox f-mgt16 f-pdb12">
+                        <h3 class="f-left re-u-title " v-text="item.PlanName"></h3>
+                    </div> -->
+                    <div class="display-flex space-between plan-testlist f-pdt16" style="gap:20px;">
+                        <div class="m-testypebox" v-for="(row,count) in item.ExperimentList">
+                            <div class="item" id="card">
+                                <!-- <div class="testtag tag1"></div> -->
+                                <div v-bind:class="{'teststate':true,'state1':row.ExperimentStatus==1,'state2':row.ExperimentStatus==2,'state3':row.ExperimentStatus==3}"></div>
+                                <p class="test-name">{{'实验名称：'+row.ExperimentName}}</p>
+                                <ul class="timelist" style="margin-top: 26px;">
+                                    <li class="res-text f-mgb16"><i class="iconsquare"></i>实验时间：<span class="" v-text="row.ExperimentTime"></span></li>
+                                    <li class="res-text f-mgb16"><i class="iconsquare"></i>实验时长：<span class="" v-text="row.Durationtime"></span>分钟</li>
+                                    <li class="res-text f-mgb16"><i class="iconsquare"></i>实验模块：<span class="" v-text="context.bindSkillModuleMulti(row.SkillsModules)"></span></li>
+    
+                                </ul>
+                            <div class="f-tac">
+                                    <a v-if="item.PlanStatus==3&&item.ScoreStatus==1&&item.IsSynchronizeScore==1" class="u-button primary f-mg0 testbtn"
+                                    v-on:click="context.btnDetail(item.PlanID)">成绩详情<img src="../../images/common/arrow-right.png " style="margin-left: 7px;"></a>
+                                    <a v-if="row.ExperimentStatus==2" class="u-button primary f-mg0 testbtn" v-on:click="context.enterExamClick(row.ExperimentID,row.ExperimentStatus,row.StartTime,row.EndTime)">进入实验<img src="../../images/common/arrow-right.png " style="margin-left: 7px;"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template v-if="context.list.length == 0&&context.isRender">
+                    <div class="m-nodata">
+                    </div>
+                </template>
+            </div>
+        </div>
+        </div>
+    </form>
+</body>
+
+</html>

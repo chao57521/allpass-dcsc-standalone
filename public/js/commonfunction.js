@@ -28,6 +28,7 @@ var ap;
                                 { href: '../../admin/views/taskmanage.html', text: '任务管理', enumvalue: 2 },
                                 { href: '../../admin/views/copyrightmanage.html', text: '系统设置', enumvalue: 3 },
                                 { href: '../../admin/views/accountmanage.html', text: '账号管理', enumvalue: 4 },
+                                { href: '../../admin/views/practicerecords.html', text: '学习记录', enumvalue: 7 },
                             ];
                         }
                         else {
@@ -35,7 +36,8 @@ var ap;
                                 { href: '../../admin/views/usermanage.html', text: '用户管理', enumvalue: 1 },
                                 //{ href: '../../admin/views/taskmanage.html', text: '任务查看', enumvalue: 2 },
                                 { href: '../../admin/views/copyrightmanage.html', text: '系统设置', enumvalue: 3 },
-                                { href: '../../admin/views/accountmanage.html', text: '账号管理', enumvalue: 4 }
+                                { href: '../../admin/views/accountmanage.html', text: '账号管理', enumvalue: 4 },
+                                { href: '../../admin/views/practicerecords.html', text: '学习记录', enumvalue: 7 }
                             ];
                         }
                     }
@@ -48,7 +50,8 @@ var ap;
                                 { href: '../../teacher/views/scoremanage.html', text: '成绩管理', enumvalue: 3 },
                                 //  { href: '../../teacher/views/skillreportlist.html', text: '技能报告', enumvalue: 4 },
                                 { href: '../../teacher/views/taskmanage.html', text: '任务查看', enumvalue: 5 },
-                                { href: '../../teacher/views/accountmanage.html', text: '账号管理', enumvalue: 6 }
+                                { href: '../../teacher/views/accountmanage.html', text: '账号管理', enumvalue: 6 },
+                                { href: '../../admin/views/practicerecords.html', text: '学习记录', enumvalue: 7 }
                             ];
                         }
                         else
@@ -58,7 +61,8 @@ var ap;
                                 { href: '../../teacher/views/scoremanage.html', text: '成绩管理', enumvalue: 3 },
                                 // { href: '../../teacher/views/skillreportlist.html', text: '技能报告', enumvalue: 4 },
                                 //{ href: '../../teacher/views/taskmanage.html', text: '任务查看', enumvalue: 5 },
-                                { href: '../../teacher/views/accountmanage.html', text: '账号管理', enumvalue: 6 }
+                                { href: '../../teacher/views/accountmanage.html', text: '账号管理', enumvalue: 6 },
+                                { href: '../../admin/views/practicerecords.html', text: '学习记录', enumvalue: 7 }
                             ];
                         // options = [
                         //     { href: '../../teacher/views/testmanage.html', text: '考试管理'},

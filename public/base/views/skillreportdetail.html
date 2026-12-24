@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/swiper.css?v="' + sessionStorage.version + '>')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/china.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts-liquidfill.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/swiper.min.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/html2canvas.js?v="' + sessionStorage.version + '><\/script>')
+        // document.write('<script src="../../js/canvas2image.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/FileSaver.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/skillreportdetail.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout">
+            <div class="ap-layout-header" id="backheader">
+                <div class="g-wrap f-clear">
+                    <div class="lhead">
+                        <div class="ap-logo ap-logo-tmp f-left">
+                            <div class="f-left logotitle"><i class="iconfont icon-baogao"></i><span class="chinese f-mgl10">查看报告</span></div>
+                        </div>
+                    </div>
+                </div> <input type="text" style="display: none;">
+            </div>
+            <div class="f-clear button-close-download">
+                <a class="f-right u-fs14 u-button default" v-on:click="context.btnClose()">关闭</a>
+                <a class="f-right u-fs14 u-button primary" v-on:click="context.btnDowload()">下载报告</a>
+            </div>
+            <div class="ap-layout g-wrap" id="m-posterb">
+                <div class="ap-layout-content">
+                    <div class="ap-bread f-clear">
+
+                    </div>
+                    <div class="reportBox">
+                        <div class="f-pd20">
+                            <div class="stuInfoBox">
+                                <h1>电子商务岗位技能分析报告</h1>
+                               
+                                <div class="stuInfo">
+                                    <ul class="display-flex flex-wrap">
+                                        <li>
+                                            姓名: <span v-text="context.studentInfo.RealName"></span>
+                                        </li>
+                                        <li>
+                                            学号：<span v-text="context.studentInfo.StudentNumber"></span>
+                                        </li>
+                                        <li>
+                                            所属班级： <span v-text="context.studentInfo.ClassName"></span>
+                                        </li>
+                                        <li>
+                                            考试次数：<span v-text="context.studentInfo.RowNumber+'次'"></span>
+                                        </li>
+                                        <li>
+                                            最高成绩：<span v-text="context.studentInfo.MaxScore+'   (满分230)'"></span>
+                                        </li>
+                                        <li>
+                                            平均成绩等级：<span class="f-cblue" v-text="context.studentLevel.LevelName"></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reportBox">
+                        <div class="f-pd20">
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em>技能总体水平</h2>
+                            </div>
+                            <div class="display-flex f-mgt10">
+                                <div class="" style="width: 100%;">
+                                    <div class="display-flex">
+                                        <div class="examOverview flex-con">
+                                            <div class="echart-item-hd">平均成绩总体水平</div>
+                                            <div id="echartA" style="height:350px;width:100%;margin:0 auto;"></div>
+                                        </div>
+
+                                        <div class="examOverview flex-con">
+                                            <div class="echart-item-hd">历次平均成绩趋势</div>
+                                            <div id="echartB" style="height:350px;width:100%;margin:0 auto;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="examInfo f-mgl20">
+                                        <p v-html="context.studentLevel.LevelTips" class="f-cgray"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reportBox">
+                        <div class="f-pd20">
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em>技能领域分析</h2>
+                            </div>
+                            <div class="display-flex f-mgt10">
+                                <div class="" style="width: 100%;">
+                                    <div class="display-flex">
+                                        <div class="examOverview flex-con">
+                                            <div class="echart-item-hd">技能领域优势分析</div>
+                                            <div id="echartE" style="height:300px;width:100%;margin:0 auto;"></div>
+                                        </div>
+                                        <div class="examOverview flex-con">
+                                            <div class="echart-item-hd">技能领域竞争力分析</div>
+                                            <div id="divAdvantage" style="height:300px;width:100%;margin:0 auto;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+
+                    </div>
+
+                    <div class="reportBox" v-for="(item,index) in context.skillModuleList">
+                        <div class="f-pd20">
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em> {{item.SkillModuleName+"_技能分析"}}</h2>
+                            </div>
+                            <div class="display-flex f-mgt10">
+                                <div class="examOverview flex-con">
+                                    <div class="echart-item-hd">技能综合评价</div>
+                                    <div v-bind:id="'echart_dimension_'+index" style="height:220px;width:100%;margin:0 auto;"></div>
+                                </div>
+                                <div class="examOverview flex-con">
+                                    <div class="echart-item-hd">技能优势分析</div>
+                                    <div v-bind:id="'echart_skill_'+index" style="height:200px;width:80%;margin:0 auto;"></div>
+                                </div>
+                                <div class="examOverview flex-con process-list">
+                                    <div class="echart-item-hd">技能竞争力分析</div>
+                                    <div v-bind:id="'echart_Cons_'+index" i style="height:220px;width:80%;margin:0 auto;"></div>
+                                </div>
+                            </div>
+                            <div class="areaAnalysis">
+                                <p v-text="item.LabelConclusion"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reportBox">
+                        <div class="f-pd20">
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em>技能图谱分析</h2>
+                            </div>
+                            <div class="display-flex">
+                                <div id="echartH" style="height:250px;width:100%;margin:0 auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

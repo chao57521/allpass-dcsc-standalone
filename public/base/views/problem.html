@@ -1,0 +1,154 @@
+<!Doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version +
+            '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage
+            .version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version +
+            '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version +
+            '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version +
+            '"><\/script>')
+
+        document.write('<script src="../../ap_scripts/basic/kindeditor/kindeditor-all.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/kindeditor/lang/zh-CN.js?v=' + sessionStorage.version +
+            '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/kindeditor/plugins/code/prettify.js?v=' + sessionStorage
+            .version + '"><\/script>')
+
+        document.write('<script src="../viewmodels/problem.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div id="header">
+            <div class="ap-layout-header">
+                <div class="g-wrap">
+                    <div class="lhead">
+                        <div class="ap-logo ap-logo-tmp ">
+                            <div class="logotitle"><span class="chinese">常见问题</span></div>
+                        </div>
+                    </div>
+                   
+                </div> 
+            </div>
+        </div>
+        <div class="g-content" style="margin-top:80px;height:calc(100vh - 100px)">
+            <div class="display-flex f-pd20" style="width:100%;">
+                <div class="note-side" >
+                    <div class="note-list f-mgt10" style="height:auto">
+                        <div v-for="item in context.list" v-on:click="context.chooseFeed(item);"
+                            v-bind:class="{'active':item.CommonProblemID==context.currentCommonProblemID}">
+                            <time v-text="item.AddDateStr"></time>
+                            <dl>
+                                <dt v-text="item.Title"></dt>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="pager-result f-tac">
+                        <div class="ap-pages">
+                            <ap-pager id="pager"></ap-pager>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgl20">
+                    <div v-show="context.currentCommonProblemID!=''" class="answer-container"
+                        style="flex:1;width:900px;height:auto;">
+                        <p><time v-text="context.currentAddDateStr"></time></p>
+                        <dl>
+                            <dt class="f-toe" style="max-width:900px;" v-bind:title="context.currentTitle"
+                                v-text="context.currentTitle"></dt>
+                            <dd>
+                                <div class="m-titlebox">
+                                    <h2 class="u-title"><em class="driver"></em>描述</h2>
+                                </div>
+                                <div class="answer-content f-pd10" v-html="context.currentProblemContent">
+                                </div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>
