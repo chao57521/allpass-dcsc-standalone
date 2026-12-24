@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+    <!--编辑器-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/kindeditor/kindeditor-all.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/kindeditor/lang/zh-CN.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/kindeditor/plugins/code/prettify.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/tasklist.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear display-flex" style="line-height: 45px">
+                            <p v-text="context.moduleName"></p>
+                            <!-- <div class="m-layertab taskTitle">
+                                <a class="layertab cur taskName f-pdl30 f-pdt30" v-on:click="context.btnGotoUrl(1)">任务书管理</a>
+                                <a class="layertab taskName" v-on:click="context.btnGotoUrl(2)">评分管理</a>
+                            </div> -->
+                            <a href="taskmanage.html" class="f-right u-fs14 taskReturn"><i class="icon-chehui"></i>返回</a>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="display-flex">
+                                <div class="innersiderbar" style="width: 200px">
+                                    <div class="sidebar-title">
+                                        任务书名称
+                                    </div>
+                                    <ul class="classbar">
+                                        <li v-for="(item,index) in context.taskMainList" v-bind:class="context.taskMainIndex==index?'active':''">
+                                            <a v-on:click="context.btnTaskMain(index)" style="width:100%;">{{item.TaskMainName+'（'+item.TaskDataCount+'）'}}</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="task-data flex-con">
+                                    <div class="m-layertab">
+                                        <a v-bind:class="context.taskDataIndex==index?'layertab cur':'layertab'"
+                                            v-on:click="context.btnTaskData(index)" v-for="(item,index) in context.taskDataList">{{item.ExaminationName}}</a>
+                                    </div>
+                                    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform f-mgt20">
+                                        <tbody>
+                                            <tr>
+                                                <th>实验内容：</th>
+                                                <td class="">
+                                                    <div class="f-pdlr10">
+                                                        <p style="color: #3a58e3;">
+                                                            子任务模块与系统前台对应，请认真填写各个子任务的任务背景与要求。
+                                                        </p>
+                                                        <div v-for="(item,index) in context.taskList">
+                                                            <div class="examinationTitle display-flex justify-between f-mgt10">
+                                                                <h2>{{ '任务'+(index+1)+'：'+item.TaskName }}</h2>
+                                                                <!-- <button type="button" class="u-button primary"
+                                                                    v-on:click="context.btnEditTask(item.TaskID,index)">编辑任务</button> -->
+                                                            </div>
+                                                            <div class="mission-details">
+                                                                <table cellpadding="0" cellspacing="0" border="0" width="100%"
+                                                                    class="ap-tableform">
+                                                                    <tr>
+                                                                        <th>
+                                                                            任务背景：
+                                                                        </th>
+                                                                        <td class="long-text" v-html="item.TaskBackground">
+
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>
+                                                                            任务要求：
+                                                                        </th>
+                                                                        <td v-html="item.TaskRequirement">
+
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>
+                                                                            任务资源：
+                                                                        </th>
+                                                                        <td>
+                                                                            <div class="radio-checkbox-box flex-con">
+                                                                                <ul class="display-flex">
+                                                                                    <li v-for="(row,key) in context.taskSourceTypeList"><i
+                                                                                            class="u-radio" v-bind:class="item.TaskSourceType==row.key?'dis':'unseldis'"></i>{{row.value}}</li>
+                                                                                </ul>
+                                                                            </div>
+                                                                            <div v-show="item.TaskSourceType === 1">
+                                                                                <!-- <div > -->
+                                                                                <!-- <img src="../../images/student/rar.png"
+                                                                                        style="width:24px;" />
+                                                                                    <span style="vertical-align:5px; margin-left: 10px;">
+                                                                                        {{ files.FileName }}
+                                                                                        <a v-on:click="context.downloadfile(files.FileUrl,files.FileName)">下载</a>
+                                                                                        <a class="f-mgl10" v-on:click="context.btnDel(index,key)">删除</a>
+                                                                                    </span> -->
+                                                                                <!-- </div> -->
+                                                                                <ul class="f-pdtb5">
+                                                                                    <!-- icon-ppt icon-fileexcel icon-fileword icon-zip icon-pdf icon-rar-->
+                                                                                    <li v-for="(files,key) in  context.bindFileUrl(item.SourceUrl)"><i
+                                                                                            v-bind:class="context.bindFileType(files.FileName)"></i><span
+                                                                                            v-text="files.FileName"
+                                                                                            class="f-mgl10"></span>
+                                                                                        <a v-on:click="context.downloadfile(files.FileUrl,files.FileName)">下载</a>
+                                                                                        <!-- <a class="f-mgl10" v-on:click="context.btnDel(index,key)">删除</a> -->
+                                                                                    </li>
+                                                                                </ul>
+                                                                                <!-- <div class="f-clear">
+                                                                                    <div class="f-left">
+                                                                                        <div v-bind:id="'fileUpload'+index"
+                                                                                            class=""></div>
+                                                                                    </div>
+                                                                                    <small class="f-left f-mgl10 f-cgray"><i
+                                                                                            class="iconfont icon-tishi"></i>
+                                                                                        文档大小1M,支持.pdf;*.ppt;*.pptx;*.doc;*.docx;*.rar;*.zip;*.xls;*.xlsx格式</small>
+                                                                                </div> -->
+                                                                            </div>
+                                                                            <div v-if="item.TaskSourceType== 2">
+                                                                                <textarea rows="3" v-model="item.SourceInfo"
+                                                                                    style="width: 85%;" maxlength="200"></textarea>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <!-- <div class="m-bottom-pop f-tac">
+                                <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">确定</ap-button>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>
