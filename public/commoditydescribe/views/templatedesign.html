@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')  
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/templatedesign.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>商品描述模板设计 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">商品描述模板设计
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content re-gcontent">
+            <div class="display-flex">
+                <div class="m-dsboxleft">
+                    <div class="m-designbox f-pd16">
+                        <div class="item">
+                            <div class="m-dstitle">商品信息</div>
+                            <div class="m-dscon m-showbox f-pd12" v-on:click="context.btnDesign(1,0)"
+                                v-bind:class="context.designType==1?'cur':''">
+                                <div :class="['m-showbox-bg', context.isDesignCommdity? 'm-showbox-no-bg': '']">
+                                    <p class="m-hvcenter m-showbox-bg-tip"  v-show="!context.isDesignCommdity"><span>商品信息管理</span><a class="u-button default">请编辑</a></p>
+                                    <div class="display-flex f-pd12" v-show="context.isDesignCommdity">
+                                        <div class="img-wrapper b f-mgr10" style="width:74px; height: 74px;"><img
+                                                v-bind:src="context.imgurl+'commoditydescribe/'+context.commodityImageUrl"
+                                                class="m-hvcenter " /></div>
+                                        <div class="m-proinfo" style="width: calc(100% - 84px);" v-show="context.isDesignCommdity">
+                                            <div class="m-protitle f-toe re-m-protitle" style="width: 100%;" v-html="context.designTitle"></div>
+    
+                                            <div class="display-flex label-text" v-for="(item,index) in context.designDescriptionList">
+                                                <span class="flex-noshrink" v-text="item.Key+'：'"></span>
+                                                <span v-text="item.KeyValue"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item f-mgt20">
+                            <div class="m-dstitle">商品描述模板</div>
+
+                            <div class="m-dscon m-showbox  f-pd12" v-on:click="context.btnDesign(2,0)"
+                                v-bind:class="context.designType==2?'cur':''">
+                                <div class="m-dssubtitle" style="top: 12px;">商品促销模块</div>
+                                <div :class="['m-showbox-bg', context.promotionImage==''? '':'m-showbox-no-bg']" data-subTitle="2">
+                                    <p class="m-hvcenter m-showbox-bg-tip" v-show="context.promotionImage==''"><span>商品促销模块管理</span><a class="u-button default">请编辑</a></p>
+                                    <div v-show="context.promotionImage!=''" class="m-showpic">
+                                        <img v-bind:src="context.imgurl+context.promotionImage" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-dscon m-showbox  f-pd12 f-pdt0" v-on:click="context.btnDesign(3,0)"
+                                v-bind:class="context.designType==3?'cur':''">
+                                <div class="m-dssubtitle">详情展示模块</div>
+                                <div :class="['m-showbox-bg', context.detailImage==''? '':'m-showbox-no-bg']" data-subTitle="3">
+                                    <p class="m-hvcenter m-showbox-bg-tip" v-show="context.detailImage==''"><span>详情展示模块管理</span><a class="u-button default">请编辑</a></p>
+                                    <div v-show="context.detailImage!=''" class="m-showpic">
+                                        <img v-bind:src="context.imgurl+context.detailImage" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="m-showbox m-dscon f-pd12 f-pdt0 f-border " v-bind:key="index" v-for="(item,index) in context.digitalShowInfoList"
+                                    v-on:click="context.btnDesign(4,index)" v-bind:class="(context.designType==4&&context.subDesignType==index)?'cur':''">
+                                    <div class="m-dssubtitle">细节展示模块</div>
+                                    <div :class="['m-showbox-bg', item.DigitalShowImage==''? '': 'm-showbox-no-bg']"  data-subTitle="4">
+                                        <p class="m-hvcenter m-showbox-bg-tip" v-show="item.DigitalShowImage==''"><span>细节展示模块管理</span><a class="u-button default">请编辑</a></p>
+                                        <div class="m-showoperate">
+                                            <i class="icon-shangyi" v-show="index!=0" v-on:click=context.btnMoveUp(index)></i>
+                                            <i class="icon-xiayi" v-show="index<context.digitalShowInfoList.length-1"
+                                                v-on:click=context.btnMoveDown(index)></i>
+                                            <i class="icon-shanchu" v-if="index>3" v-on:click="context.btnDel(index)"></i>
+                                        </div>
+                                        <div v-show="item.DigitalShowImage!=''" class="m-showpic">
+                                            <img v-bind:src=context.imgurl+item.DigitalShowImage />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="f-pd10" v-show="context.digitalShowInfoList.length<6"><i class="icon-tishi"></i>添加新的细节展示图请点击→<a
+                                        class="u-button primary small" v-on:click="context.btnNewDigital"><i class="icon-jiahao"></i></a></div> -->
+                                <div class="f-pd0 f-mgl12" style="color: rgba(58, 88, 227, 1)" v-show="context.digitalShowInfoList.length<6">
+                                    <i class="icon-icon_tianjia"  v-on:click="context.btnNewDigital" style="margin-right: 8px;cursor: pointer;"></i>添加新的细节展示图</div>
+                            </div>
+
+                            <div class="m-dscon m-showbox f-mgt10  f-pd12 f-pdt0" v-on:click="context.btnDesign(5,0)"
+                                v-bind:class="context.designType==5?'cur':''">
+                                <div class="m-dssubtitle">购物辅助模块</div>
+                                 <div class="m-showbox-bg" data-subTitle="5">
+                                     <p class="m-hvcenter  m-showbox-bg-tip" v-show="context.auxiliaryImage==''"><span>购物辅助模块管理</span><a class="u-button default">请编辑</a></p>
+                                     <div v-show="context.auxiliaryImage!=''" class="m-showpic">
+                                         <img v-bind:src="context.imgurl+context.auxiliaryImage" />
+                                     </div>
+                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-dsboxright flex-con f-bgwhite">
+                    <div class="template-preview f-tar" onclick="Dialog.Iframe('预览',470,600,'previewdesign.html');">
+                        <a href="javascript:void(0);" class="u-button default">
+                            <i class="iconfont icon-yulan"></i>
+                            <span>模板预览</span>
+                        </a>
+                    </div>
+                    <div class="m-dsboxright-box">
+                        <!-- 商品信息管理 -->
+                        <div v-if="context.designType==1" id="Commodity" class="laybox label-text">
+                            <div class="m-titlebox f-mgb16">
+                                <div class="re-u-title">商品信息管理</div>
+                            </div>
+                            <div class="m-designbox">
+                                <div class="m-showitem ">
+                                    <div class="m-titlebox f-mgb12">
+                                        <!-- <h2 class="u-title3"><em class="driver"></em>商品信息</h2> -->
+                                        <h2 class="u-title">商品信息</h2>
+                                    </div>
+                                    <div class="display-flex">
+                                        <div class="img-wrapper b f-mgr12" style="width:172px; height: 172px;"><img
+                                                v-show="context.commodityImageUrl!=''" v-bind:src="context.imgurl+'commoditydescribe/'+context.commodityImageUrl"
+                                                class="m-hvcenter " /></div>
+                                        <div class="m-proinfo display-flex">
+                                            <div class="item display-flex" v-for="(list,key) in context.commodityDescriptionList">
+                                                <span v-text="list.Key+'：'"></span>
+                                                <span class="flex-con" v-text="list.KeyValue"></span>
+                                                <!-- <span>名称：</span>
+                                            <span class="flex-con">佳农红富士苹果</span> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-showitem">
+                                    <div class="m-titlebox">
+                                        <!-- <h2 class="u-title3"><em class="driver"></em>标题撰写</h2> -->
+                                        <h2 class="u-title">标题撰写</h2>
+                                    </div>
+                                    <div class="m-proinfo f-mgt10">
+                                        <div class="display-flex">
+                                            <span class="protitle">商品标题：</span>
+                                            <div class="flex-con display-flex">
+                                                <div style="position: relative;"><input type="text" v-model="context.goodsTitle" placeholder="请输入商品标题"
+                                                        style="width:400px;padding-right: 40px;" data-check="required:true" v-on:keyup="context.bindgoodsTitle();" maxlength="60" />
+                                                        <small style="position: absolute;right: 16px;bottom: 3px;"><em v-text="context.getBlength(context.goodsTitle)" style="font-style:normal;"></em>/60</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="f-mgt20 f-tac">
+                                <a class="u-button primary" v-on:click="context.btnCommodity()">保存并下一模块</a>
+                            </div> -->
+                            </div>
+                        </div>
+                        <!-- 促销活动模块管理 -->
+                        <div v-if="context.designType==2" id="CommodityPromotion" class="laybox" style="z-index:1;">
+                            <div class="m-titlebox">
+                                <!-- <div class="u-title">商品促销模块管理</div> -->
+                                <div class="re-u-title">商品促销模块管理</div>
+                            </div>
+                            <div class="m-designbox">
+                                <div class="m-showitem">
+                                    <table border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="120" class="label-text">促销活动类别：</th>
+                                                <td>
+                                                    <div class="radio-checkbox-box col3 flex-con">
+                                                        <ul class="display-flex">
+                                                            <li v-bind:id="'PromotionType'+index" v-for="(item,index) in context.promotionTypeList"><i
+                                                                    v-on:click="context.btnPromotionType(item.key)"
+                                                                    v-bind:class="{'u-radio':true,'icon-radiosel':item.key==context.promotionType}"></i>
+                                                                <span v-text="item.value"></span></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div v-show="context.promotionType==1">
+                                    <div class="m-showitem ">
+                                        <div class="m-titlebox">
+                                            <!-- <h2 class="u-title3"><em class="driver"></em>展示样式</h2> -->
+                                            <h2 class="u-title">展示样式</h2>
+                                        </div>
+                                        <div class="m-proinfo">
+                                            <table border="0" width="100%" class="ap-tableform">
+                                                <tbody>
+                                                    <tr>
+                                                        <th width="120"  class="label-text">优惠券样式：</th>
+                                                        <td>
+                                                            <div class="radio-checkbox-box col3 flex-con">
+                                                                <ul class="display-flex">
+                                                                    <li>
+                                                                        <p><i v-bind:class="{'u-radio':true,'icon-radiosel':1==context.couponStyle}"
+                                                                                v-on:click="context.btnCouponStyle(1)"></i>一行一图</p>
+                                                                        <img src="../../images/student/picnavs1.png"
+                                                                            class="m-picshow" />
+                                                                    </li>
+                                                                    <li>
+                                                                        <p><i v-bind:class="{'u-radio':true,'icon-radiosel':2==context.couponStyle}"
+                                                                                v-on:click="context.btnCouponStyle(2)"></i>一行两图</p>
+                                                                        <img src="../../images/student/picnavs2.png"
+                                                                            class="m-picshow" />
+                                                                    </li>
+                                                                    <li>
+                                                                        <p><i v-bind:class="{'u-radio':true,'icon-radiosel':3==context.couponStyle}"
+                                                                                v-on:click="context.btnCouponStyle(3)"></i>一行三图</p>
+                                                                        <img src="../../images/student/picnavs3.png"
+                                                                            class="m-picshow" />
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="m-showitem ">
+                                        <div class="m-titlebox">
+                                            <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                            <h2 class="u-title">内容设置</h2>
+                                        </div>
+                                        <div class="m-proinfo">
+                                            <table border="0" width="100%" class="ap-tableform">
+                                                <tbody>
+                                                    <tr>
+                                                        <th width="120"  class="label-text">优惠券金额：</th>
+                                                        <td><input type="text" v-model="context.couponAmount"
+                                                                v-bind:data-check="context.promotionType==1?'required:true,pint:true':null"
+                                                                style="width: 80px;" maxlength="10" /> 元</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th  class="label-text">使用条件：</th>
+                                                        <td>
+                                                            <div class="radio-checkbox-box col3 flex-con">
+                                                                <ul class="display-flex">
+                                                                    <li>
+                                                                        <i v-bind:class="{'u-radio':true,'icon-radiosel':1==context.coponUseType}"
+                                                                            v-on:click="context.btnDiscountCondition(1)"></i>不限制
+                                                                    </li>
+                                                                    <li id="discountCondition" style="width:40%;">
+                                                                        <i v-bind:class="{'u-radio':true,'icon-radiosel':2==context.coponUseType}"
+                                                                            v-on:click="context.btnDiscountCondition(2)"></i>满<input
+                                                                            id="txtCoponFull" type="text"
+                                                                            v-bind:disabled="(context.promotionType==1&&2!=context.coponUseType)"
+                                                                            v-bind:data-check="(context.promotionType==1&&2==context.coponUseType)?'required:true,pint:true':null"
+                                                                            style="width: 80px;" v-model="context.fullAmount"
+                                                                            maxlength="10" style="width: 50px;" class="f-mglr5" />元可使用
+                                                                    </li>
+                                                                    <input id="hidCategory" type="hidden" v-model="context.coponUseType"
+                                                                        v-bind:data-check="context.promotionType==1?'required:true':null"
+                                                                        maxlength="6" data-checkmsg="required:'请选择使用条件'"
+                                                                        target="discountCondition" />
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th  class="label-text">有效期：</th>
+                                                        <td>
+                                                            <template>
+                                                                <div class="block">
+                                                                    <el-date-picker v-model="context.couponTime" type="daterange"
+                                                                        range-separator="至" start-placeholder="开始日期"
+                                                                        end-placeholder="结束日期">
+                                                                    </el-date-picker>
+                                                                </div>
+                                                            </template>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div v-show="context.promotionType==2">
+                                    <div class="m-showitem ">
+                                        <div class="m-titlebox">
+                                            <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                            <h2 class="u-title">内容设置</h2>
+                                        </div>
+                                        <div class="m-proinfo f-mgt10">
+                                            <table border="0" width="100%" class="ap-tableform">
+                                                <tbody>
+                                                    <tr>
+                                                        <th width="120">折扣金额：</th>
+                                                        <td>
+                                                            <select style="min-width: 60px;width: 60px;" id="select"
+                                                                v-model="context.discountCondition" v-on:change="context.btnDiscount($event)">
+                                                                <option value="1" v-bind:selected="context.discountCondition==1">打</option>
+                                                                <option value="2" v-bind:selected="context.discountCondition==2">减</option>
+                                                            </select>
+                                                            <input type="text" style="width:50px;" v-model="context.discount"
+                                                                v-bind:data-check="context.promotionType==2?'required:true,pint:true':null"
+                                                                class="f-mglr5" maxlength="10" /><em v-text="context.discountUnit"
+                                                                class="em-style-normal"></em>
+                                                            <!-- 注意：如果选满时，折改成元 -->
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>使用条件：</th>
+                                                        <td>
+                                                            <div class="radio-checkbox-box col3">
+                                                                <ul class="display-flex">
+                                                                    <li>
+                                                                        <i class="u-radio" v-bind:class="{'u-radio':true,'icon-radiosel':1==context.disCountUseType }"
+                                                                            v-on:click="context.btnDiscountCondition(1)"></i>不限制
+                                                                    </li>
+                                                                    <li class="" id="divCondtion" style="width:45%;">
+                                                                        <i class="u-radio" v-bind:class="{'u-radio':true,'icon-radiosel':2==context.disCountUseType}"
+                                                                            v-on:click="context.btnDiscountCondition(2)"></i>单人限购
+                                                                        <input v-model="context.limitNum" type="text"
+                                                                            style="width: 120px;" id="txtLimitNum"
+                                                                            placeholder="请输入限制件数" maxlength="10"
+                                                                            v-bind:disabled="(context.promotionType==2&&2!=context.disCountUseType)"
+                                                                            v-bind:data-check="context.promotionType==2&&2==context.disCountUseType?'required:true,pint:true':null"
+                                                                            class="f-mglr5" />件
+                                                                    </li>
+                                                                    <input id="hidCondtion" type="hidden" v-model="context.disCountUseType"
+                                                                        v-bind:data-check="context.promotionType==2?'required:true':null"
+                                                                        maxlength="6" data-checkmsg="required:'请选择使用条件'"
+                                                                        target="divCondtion" />
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>有效期：</th>
+                                                        <td>
+                                                            <template>
+                                                                <div class="block">
+                                                                    <el-date-picker v-model="context.disCountTime" type="daterange"
+                                                                        range-separator="至" start-placeholder="开始日期"
+                                                                        end-placeholder="结束日期">
+                                                                    </el-date-picker>
+                                                                </div>
+                                                            </template>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div v-show="context.promotionType==3">
+                                    <div class="m-titlebox">
+                                        <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                        <h2 class="u-title">内容设置</h2>
+                                    </div>
+                                    <div class="m-proinfo f-mgt10">
+                                        <table border="0" width="100%" class="ap-tableform">
+                                            <tbody>
+                                                <tr>
+                                                    <th width="120">使用条件：</th>
+                                                    <td>
+                                                        <div id="divReduceFull" class="radio-checkbox-box nofloat">
+                                                            <ul class="display-flex">
+                                                                <li class="f-pdtb10">
+                                                                    <i class="u-radio" v-bind:class="{'u-radio':true,'icon-radiosel':1==context.fullCondition}"
+                                                                        v-on:click="context.btnDiscountCondition(1)"></i>满
+                                                                    <input type="text" v-model="context.discountCouponAmount"
+                                                                        v-bind:disabled="context.fullCondition!=1"
+                                                                        maxlength="10" style="width: 120px;"
+                                                                        placeholder="请输入满减件数" class="f-mglr5" maxlength="6"
+                                                                        v-bind:data-check="(context.promotionType==3&&context.fullCondition==1)?'required:true,pint:true':null" />件，打
+                                                                    <input type="text" v-model="context.discountDiscountAmount"
+                                                                        v-bind:disabled="context.fullCondition!=1"
+                                                                        maxlength="10" style="width: 120px;"
+                                                                        v-bind:data-check="(context.promotionType==3&&context.fullCondition==1)?'required:true,pint:true':null"
+                                                                        placeholder="请输入优惠折扣" class="f-mglr5" />折
+                                                                </li>
+                                                                <li class="f-pdtb10">
+                                                                    <i v-bind:class="{'u-radio':true,'icon-radiosel':2==context.fullCondition}"
+                                                                        v-on:click="context.btnDiscountCondition(2)"></i>满
+                                                                    <input type="text" v-model="context.reduceCouponAmount"
+                                                                        v-bind:disabled="context.fullCondition!=2"
+                                                                        maxlength="10" style="width: 120px;"
+                                                                        placeholder="请输入满减金额" class="f-mglr5"
+                                                                        v-bind:data-check="(context.promotionType==3&&context.fullCondition==2)?'required:true,pint:true':null" />元，减
+                                                                    <input type="text" v-model="context.reduceDiscountAmount"
+                                                                        v-bind:disabled="context.fullCondition!=2"
+                                                                        maxlength="10" style="width: 120px;"
+                                                                        placeholder="请输入满减金额" class="f-mglr5"
+                                                                        v-bind:data-check="(context.promotionType==3&&context.fullCondition==2)?'required:true,pint:true':null" />元
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th>有效期：</th>
+                                                    <td>
+                                                        <template>
+                                                            <div class="block">
+                                                                <el-date-picker v-model="context.reduceFullTime" type="daterange"
+                                                                    range-separator="至" start-placeholder="开始日期"
+                                                                    end-placeholder="结束日期">
+                                                                </el-date-picker>
+                                                            </div>
+                                                        </template>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 详情展示模块管理 -->
+                        <div v-if="context.designType==3" id="CommodityShow" class="laybox">
+                            <div class="m-titlebox f-mgb16">
+                                <!-- <div class="u-title f-tac">详情展示模块管理</div> -->
+                                <div class="re-u-title">详情展示模块管理</div>
+                            </div>
+                            <!-- <div class="m-showitem ">
+                            <div class="m-titlebox">
+                                <h2 class="u-title3"><em class="driver"></em>尺寸选择</h2>
+                            </div>
+                            <div class="m-proinfo f-mgt10">
+                                <table border="0" width="100%" class="ap-tableform">
+                                    <tbody>
+                                        <tr>
+                                            <th width="120">详情尺寸：</th>
+                                            <td>
+                                                <div class="radio-checkbox-box col3 flex-con">
+                                                    <ul class="display-flex">
+                                                        <li>
+                                                            <p><i v-bind:class="{'u-radio':true,'icon-radiosel':1==context.sizeType}"
+                                                                    v-on:click="context.btnSizeType(1)"></i>750px*950px</p>
+                                                            <img src="../../images/student/example1.png" class="m-picshow" />
+                                                        </li>
+                                                        <li id="liSizeType">
+                                                            <p><i v-bind:class="{'u-radio':true,'icon-radiosel':2==context.sizeType}"
+                                                                    v-on:click="context.btnSizeType(2)"></i>1920px*700px</p>
+                                                            <img src="../../images/student/example2.png" class="m-picshow" />
+                                                        </li>
+                                                        <input id="hidSzieType" type="hidden" v-model="context.sizeType"
+                                                            data-check="required:true" data-checkmsg="required:'请选择'"
+                                                            target="liSizeType" />
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div> -->
+                            <div class="m-showitem ">
+                                <div class="m-titlebox">
+                                    <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                    <h2 class="u-title">内容设置</h2>
+                                </div>
+                                <div class="m-proinfo">
+                                    <table border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="120" class="label-text">品牌名称：</th>
+                                                <td>
+                                                    <input type="text" v-model="context.brandName" data-check="required:true"
+                                                        maxlength="20" /><small><em v-text="context.brandName.length"
+                                                            style="font-style:normal;"></em>/20</small>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th class="label-text">商品名称：</th>
+                                                <td>
+                                                    <input type="text" v-model="context.goodsName" data-check="required:true"
+                                                        maxlength="20" /><small><em v-text="context.goodsName.length"
+                                                            style="font-style:normal;"></em>/20</small>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 细节展示模块管理 -->
+                        <div v-if="context.designType==4" id="CommodityDetail" class="laybox">
+                            <div class="m-titlebox f-mgb16">
+                                <!-- <div class="u-title f-tac">细节展示模块管理</div> -->
+                                <div class="re-u-title">细节展示模块管理</div>
+                            </div>
+                            <div class="m-showitem ">
+                                <div class="m-titlebox">
+                                    <!-- <h2 class="u-title3"><em class="driver"></em>样式选择</h2> -->
+                                    <h2 class="u-title">样式选择</h2>
+                                </div>
+                                <div class="m-proinfo">
+                                    <table border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="120" class="label-text">展示样式：</th>
+                                                <td>
+                                                    <div class="radio-checkbox-box col5 flex-con">
+                                                        <ul class="display-flex">
+                                                            <li>
+                                                                <p><i v-bind:class="{'u-radio':true,'icon-radiosel':1==context.digitalShowInfoList[context.digitalIndex].StyleType}"
+                                                                        v-on:click="context.btnStyleType(1)"></i>图片展示</p>
+                                                                <img src="../../images/student/showpic0.png" class="m-picshow" />
+                                                            </li>
+                                                            <li>
+                                                                <p><i v-bind:class="{'u-radio':true,'icon-radiosel':2==context.digitalShowInfoList[context.digitalIndex].StyleType}"
+                                                                        v-on:click="context.btnStyleType(2)"></i>上图下文</p>
+                                                                <img src="../../images/student/showpic1.png" class="m-picshow" />
+                                                            </li>
+                                                            <li>
+                                                                <p><i v-bind:class="{'u-radio':true,'icon-radiosel':3==context.digitalShowInfoList[context.digitalIndex].StyleType}"
+                                                                        v-on:click="context.btnStyleType(3)"></i>上文下图</p>
+                                                                <img src="../../images/student/showpic2.png" class="m-picshow" />
+                                                            </li>
+                                                            <li>
+                                                                <p><i v-bind:class="{'u-radio':true,'icon-radiosel':4==context.digitalShowInfoList[context.digitalIndex].StyleType}"
+                                                                        v-on:click="context.btnStyleType(4)"></i>左文右图</p>
+                                                                <img src="../../images/student/showpic3.png" class="m-picshow" />
+                                                            </li>
+                                                            <li>
+                                                                <p><i v-bind:class="{'u-radio':true,'icon-radiosel':5==context.digitalShowInfoList[context.digitalIndex].StyleType}"
+                                                                        v-on:click="context.btnStyleType(5)"></i>左图右文</p>
+                                                                <img src="../../images/student/showpic4.png" class="m-picshow" />
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="m-showitem ">
+                                <div class="m-titlebox">
+                                    <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                    <h2 class="u-title">内容设置</h2>
+                                </div>
+                                <div class="m-proinfo">
+                                    <table border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="120" class="label-text">展示策略：</th>
+                                                <td>
+                                                    <select id="selectShowStrategy" v-on:change="context.btnShowStrategy($event)">
+                                                        <option v-bind:value="option.value" v-bind:selected="context.digitalShowInfoList[context.digitalIndex].DisplayStrategy==option.value"
+                                                            v-for="(option,key) in context.showStrategyList">{{option.text}}</option>
+                                                    </select>
+                                                    <input id="hidShowStrategy" type="hidden" v-model="context.displayStrategy"
+                                                        data-check="required:true" data-checkmsg="required:'请选择'"
+                                                        target="selectShowStrategy" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th class="label-text">展示文案：</th>
+                                                <td>
+                                                    <textarea rows="4" style="width: 80%;" v-model="context.digitalShowInfoList[context.digitalIndex].ShowContent"
+                                                        data-check="required:true" maxlength="50"></textarea> <small><em
+                                                            v-text="context.digitalShowInfoList[context.digitalIndex].ShowContent.length"
+                                                            style="font-style:normal;"></em>/50</small>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 购物辅助模块管理 -->
+                        <div v-if="context.designType==5" id="CommodityAuxiliary" class="laybox">
+                            <div class="m-titlebox f-mgb16">
+                                <!-- <div class="u-title f-tac">购物辅助模块管理</div> -->
+                                <div class="re-u-title">购物辅助模块管理</div>
+                            </div>
+                            <div class="m-showitem ">
+                                <div class="m-titlebox">
+                                    <!-- <h2 class="u-title3"><em class="driver"></em>内容设置</h2> -->
+                                    <h2 class="u-title">内容设置</h2>
+                                </div>
+                                <div class="m-proinfo">
+                                    <table border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="120" class="label-text">辅助内容：</th>
+                                                <td>
+                                                    <div class="radio-checkbox-box col3 flex-con">
+                                                        <ul class="display-flex">
+                                                            <li v-for="(item,index) in context.auxiliaryContentList"
+                                                                v-bind:id="'AuxiliaryContent'+index">
+                                                                <i v-on:click="context.btnAuxiliaryContent(item.value)"
+                                                                    v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.auxiliaryContent.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                                            <input id="hidAuxiliaryContent" type="hidden" v-model="context.auxiliaryContent"
+                                                                data-check="required:true" data-checkmsg="required:'请选择辅助内容'"
+                                                                target="AuxiliaryContent9" />
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="m-showitem" id="divImage" v-show="context.designType!=1">
+                            <div class="m-titlebox">
+                                <!-- <h2 class="u-title3"><em class="driver"></em>图片设计</h2> -->
+                                <h2 class="u-title">图片设计</h2>
+                            </div>
+                            <div class="m-proinfo f-mgl40">
+                                <table border="0" width="100%" class="ap-tableform">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="f-clear display-flex uppicbox f-left" style="position:relative;width:242px;height:162px;">
+                                                    <div class="uppic uppic-b border" style="width:242px;height:162px;"
+                                                        id="divCover">
+                                                        <img name="coverPhoto" width="240" height="160px" class="f-left"
+                                                            v-bind:src="context.imageUploadFile==''?'../../images/common/upload.png':context.imgurl+context.imageUploadFile">
+                                                    </div>
+                                                    <div id="ImgCommodity"></div>
+                                                    <input id="hidCommodityAuxiliary" type="hidden" v-model="context.imageUploadFile"
+                                                        data-check="required:true" data-checkmsg="required:'请上传图片'"
+                                                        target="ImgCommodity" />
+                                                </div>
+                                                <p class="f-left f-mgl20 f-cgray">
+                                                    <small>图片要求：<br>
+                                                        1. 每张大小不超过1M；<br>
+                                                        2. 宽度为750px，高度适中；<br>
+                                                        3. 最多可添加1张图片；<br>
+                                                        4. 图片格式支持jpg、jpeg、png。</small>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="f-mgt20 f-tac">
+                            <a class="u-button primary" v-on:click="context.btnSave" v-text="context.btnSaveName"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

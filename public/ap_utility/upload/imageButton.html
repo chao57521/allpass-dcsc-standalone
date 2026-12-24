@@ -1,0 +1,12 @@
+<div class="u-select" v-bind:id="obj.id">
+   <a v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)" class="u-picupbtn">
+      <i class="icon-camera"></i><span>重新上传</span></a>
+   <div class="loadingbox" v-if="!obj.showUploadBtn">
+      <img id="loadingImg" src="../../images/common/loading.gif" style="margin: -10px;">
+   </div>
+   <input v-show="false" v-if="obj.multiple" type="file" v-bind:accept="obj.filter"
+      v-on:change="_(obj.getFiles($event))" multiple>
+   <input v-show="false" v-if="!obj.multiple" type="file" v-bind:accept="obj.filter"
+      v-on:change="_(obj.getFiles($event))">
+
+</div>

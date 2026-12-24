@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/contentplan.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">短视频营销
+                    <!-- <i class="iconfont icon-layer"></i>短视频营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a class="cur"><span>内容策划</span></a>
+                <a><span>短视频制作</span></a>
+                <a><span>短视频发布</span></a>
+                <a><span>效果分析</span></a>
+            </div>
+            <!-- 选题策划 -->
+            <div class="m-stuconbox" id="tableform">
+                <div class="m-titlebox">
+                    <div class="u-title">选题策划</div>
+                    <!-- <div class="u-title"><em class="driver"></em>选题策划</div> -->
+                </div>
+                <table class="ap-tableform" width="100%" id="tbChoosePlan">
+                    <tbody>
+                        <tr>
+                            <th width="100">视频类型：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul class="f-clear">
+                                        <li v-for="(item,index) in context.videoTypeList" v-on:click="context.btnVideoType(item.key)">
+                                            <i class="u-radio" v-bind:class="context.saveEntity.VideoType==item.key?'icon-radiosel':''"></i><span
+                                                v-bind:id="'videoType'+index" v-text="item.value"></span>
+                                        </li>
+                                        <li id="videoType4">
+                                            <i class="u-radio" v-on:click="context.btnVideoType(5)" v-bind:class="context.saveEntity.VideoType==5?'icon-radiosel':''"></i>其他
+                                            <input type="text" id="txtVideoType" placeholder="请输入内容" style="width:85px;"
+                                                class="f-mgl5" v-show="context.saveEntity.VideoType==5" v-model="context.saveEntity.VideoOther"
+                                                maxlength="5" v-bind:data-check="context.saveEntity.VideoType==5?'required:true':null" /><small
+                                                class="f-cgray" v-show="context.saveEntity.VideoType==5"><em v-text="context.saveEntity.VideoOther.length"
+                                                    style="font-style:normal;"></em>/5</small>
+                                        </li>
+                                        <input type="hidden" v-model="context.saveEntity.VideoType==0?'':context.saveEntity.VideoType"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" id="hidshopType"
+                                            v-bind:target="'videoType'+(context.videoTypeList.length)">
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">选题方向：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul class="f-clear">
+                                        <li v-bind:id="'direction'+index" v-for="(item,index) in context.directionList"
+                                            v-on:click="context.btnDirection(item.value)">
+                                            <i class="u-radio" v-bind:class="context.saveEntity.Direction==item.value?'icon-radiosel':''"></i><span
+                                                v-text="item.value"></span>
+
+                                            <input v-if="index==context.directionList.length-1" type="text" id="txtDirection"
+                                                placeholder="请输入内容" style="width: 100px;" v-show="context.saveEntity.Direction=='其他'"
+                                                v-model="context.saveEntity.DirectionOhter" maxlength="8"
+                                                v-bind:data-check="context.saveEntity.Direction=='其他'?'required:true':null" /><small
+                                                class="f-cgray" v-show="context.saveEntity.Direction=='其他'" v-if="index==context.directionList.length-1"><em
+                                                    v-text="context.saveEntity.DirectionOhter.length" style="font-style:normal;"></em>/8</small></li>
+                                        </li>
+                                        <input type="hidden" v-model="context.saveEntity.Direction==0?'':context.saveEntity.Direction"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" id="hidDirection"
+                                            v-bind:target="'direction'+(context.directionList.length-1)">
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- 视频元素 -->
+                <div class="m-titlebox">
+                    <div class="u-title">视频元素</div>
+                    <!-- <div class="u-title"><em class="driver"></em>视频元素</div> -->
+                </div>
+                <table class="ap-tableform" width="100%" id="tbVideoEle">
+                    <tbody>
+                        <tr>
+                            <th width="100">视频背景：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.backGroudList" v-on:click="context.btnBackGroud(item.key)">
+                                            <i class="u-radio" v-bind:class="context.saveEntity.BackGroud==item.key?'icon-radiosel':''"></i><span
+                                                v-bind:id="'backGroud'+index" v-text="item.value"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.saveEntity.BackGroud==0?'':context.saveEntity.BackGroud"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" id="hidBackGroud"
+                                        v-bind:target="'backGroud'+(context.backGroudList.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">拍摄对象：</th>
+                            <td><input type="text" v-model="context.saveEntity.ShootSubject" data-check="required:true"
+                                    placeholder="请输入对象名称与简要描述" maxlength="15"> <small class="f-cgray"><em v-text="context.saveEntity.ShootSubject.length"
+                                        style="font-style:normal;"></em>/15</small></td>
+                        </tr>
+                        <tr>
+                            <th width="100">对象特征：</th>
+                            <td>
+                                <p><small class="f-cgray">请针对拍摄对象提炼1-5条将在短视频中体现的相关标签，每条标签字数不超过6个字</small></p>
+                                <div class="f-mgt10">
+                                    <input type="text" v-model="context.label" minlength="1" maxlength="6">
+                                    <ap-input type="hidden" id="hidLabel" validate="required:true" checkmsg="required:'请至少添加1个标签'"
+                                        target="LabelTips"></ap-input>
+                                    <!-- <small class="f-cgray"><em v-text="context.label.length"
+                                                        style="font-style:normal;"></em>/6</small> -->
+                                    <a class="u-button primary s" v-on:click="context.btnAddLabel" id="LabelTips">保存</a>
+                                </div>
+                                <div class="m-tag f-mgt10">
+                                    <a v-for="(item,index) in context.labellist">{{item}}<i class="iconfont icon-closel"
+                                            v-on:click="context.btnDelLabel(index)"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">视频道具：</th>
+                            <td><input type="text" v-model="context.saveEntity.Prop" data-check="required:true"
+                                    placeholder="请输入所需道具及用途" maxlength="20"><small class="f-cgray"><em v-text="context.saveEntity.Prop.length"
+                                        style="font-style:normal;"></em>/20</small></td>
+                        </tr>
+                        <tr>
+                            <th width="100">视频人物：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul class="f-clear">
+                                        <li v-on:click="context.btnCharacterType(1)">
+                                            <i  class="u-radio" v-bind:class="context.saveEntity.CharacterType==1?'icon-radiosel':''"></i><span
+                                                id="characterType1">单人出境</span>
+                                        </li>
+                                        <li id="liCharacterType" v-on:click="context.btnCharacterType(2)"> <i  class="u-radio"
+                                                v-bind:class="context.saveEntity.CharacterType==2?'icon-radiosel':''"></i><span
+                                                id="characterType2">多人出镜</span>
+                                        </li>
+                                    </ul>
+                                    <div>
+                                        <div class="f-mgt10" v-show="context.saveEntity.CharacterType>0">
+                                            <input type="text" id="txtSignal" v-model="context.saveEntity.CharacterContent"
+                                                v-bind:data-check="context.saveEntity.CharacterType>0?'required:true':null"
+                                                placeholder="请输入人物分工" maxlength="20"> <small class="f-cgray"><em v-text="context.saveEntity.CharacterContent.length"
+                                                    style="font-style:normal;"></em>/20</small>
+                                        </div>
+                                        <!-- <div class="f-mgt10" v-show="context.saveEntity.CharacterType==2">
+                                            <input type="text" v-bind:disabled="context.saveEntity.CharacterType!=2" id="txtMulti"
+                                                v-model="context.characterMulti" v-bind:data-check="context.saveEntity.CharacterType==2?'required:true':null"
+                                                placeholder="请输入人物分工" maxlength="20"> <small class="f-cgray"><em v-text="context.characterMulti.length"
+                                                style="font-style:normal;"></em>/20</small>
+                                        </div> -->
+                                    </div>
+
+                                    <input type="hidden" v-model="context.saveEntity.CharacterType==0?'':context.saveEntity.CharacterType"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" id="hidCharacterContent"
+                                        v-bind:target="'liCharacterType'">
+                                </div>
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- 脚本构建 -->
+                <div class="m-titlebox">
+                    <div class="u-title">脚本构建</div>
+                    <!-- <div class="u-title"><em class="driver"></em>脚本构建</div> -->
+                </div>
+                <table class="ap-tableform" width="100%" id="tbScirpt">
+                    <tbody>
+                        <tr>
+                            <!-- <th width="100">脚本大纲：</th> -->
+                            <td>
+                                <div class="scriptbox">
+                                    <div class="scriptbox-hd display-flex">
+                                        <div class="w80">镜头序号</div>
+                                        <div class="w300">内容主题</div>
+                                        <div class="flex1">详细内容</div>
+                                        <div class="w100">建议时长</div>
+                                        <div class="w80">操作</div>
+                                    </div>
+                                    <div class="scriptbox-bd">
+                                        <div class="item-scriptbox-bd display-flex" v-for="(item,index) in context.scenList">
+                                            <div class="w80">{{'镜头'+(index+1)}}</div>
+                                            <div class="w300"><input type="text" style="width:100%;" v-model="item.ContentTopic"
+                                                    data-check="required:true" maxlength="10" laydire=3>
+                                            </div>
+                                            <div class="flex1">
+                                                <textarea cols="1" rows="2" style="width:100%;" maxlength="30"
+                                                    data-check="required:true" v-model="item.DetailContent" placeholder="请填写具体的镜头内容与应用的拍摄、剪辑手法"
+                                                    laydire=3></textarea>
+                                            </div>
+                                            <div class="w100"><input type="text" v-on:keyup="context.bindDuration()"
+                                                    v-model.number="item.duration" laydire=3 data-check="{required:true,type:'pint'}"
+                                                    style="width:60px;" maxlength="8">s</div>
+
+                                            <div v-if="index==0" class="w80"><span>--</span></div>
+                                            <div v-if="index!=0" class="w80"><a v-on:click="context.btnDel(index)">删除</a></div>
+                                            <div class="line" data-title="添加镜头" v-on:click="context.btnAdd(index)"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="f-mgt10"><small class="f-cgray">总镜头数：{{context.scenList.length}}，总时长：{{context.totalDurtime==0?'--':context.totalDurtime+'s'}}</small></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave">确定并下一步</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

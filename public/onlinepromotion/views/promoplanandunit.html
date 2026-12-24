@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <script>
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/promoplanandunit.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i> 网店推广 / 推广计划与推广单元设置 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店推广 / 推广计划与推广单元设置
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-stuconbox">
+                <!-- 推广计划基础设置 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox">
+                        <h2 class="u-title">推广计划基础设置</h2>
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <td width="120">计划名称：</td>
+                                <td>
+                                    商品推广计划
+                                    <!-- <input type="text" placeholder="请输入" maxlength="30" data-check="required:true"
+                                        data-checkmsg="required:'不能为空'" v-model="context.saveEntity.PlanName" style="width:450px;">
+                                    <small class="f-cgray">{{context.saveEntity.PlanName.length}}/30</small> -->
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="120">是否有日限额</td>
+                                <td>
+                                    <a v-show="context.hideStatu" class="u-button default setting-btn" onclick="Dialog.Iframe('日限额', 600, 200, 'adddailylimit.html')">
+                                        <span v-text="!context.udpStatus.limitstatus?'设置':'修改设置'"></span></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="120">投放平台</td>
+                                <td><a v-show="context.hideStatu" class="u-button default setting-btn" onclick="Dialog.Iframe('投放平台', 1200, 600, 'setplat.html')">
+                                        <span v-text="!context.udpStatus.platstatus?'设置':'修改设置'"></span></a></td>
+                            </tr>
+                            <tr>
+                                <td width="120">投放地域</td>
+                                <td><a v-show="context.hideStatu" class="u-button default setting-btn" onclick="Dialog.Iframe('投放地域', 1200, 600, 'setlauncharea.html')">
+                                        <span v-text="!context.udpStatus.regionstatus?'设置':'修改设置'"></span></a></td>
+                            </tr>
+                            <tr>
+                                <td width="120">投放时间</td>
+                                <td><a v-show="context.hideStatu" class="u-button default setting-btn" onclick="Dialog.Iframe('投放时间', 1200, 600, 'setlaunchtime.html')">
+                                        <span v-text="!context.udpStatus.timestatus?'设置':'修改设置'"></span></a></td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                    <!-- <div class="f-tac">
+                        <a class="u-button primary" v-on:click="context.save">确定</a>
+                    </div> -->
+                </div>
+                <!-- 推广单元设置 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox  f-mgt12 f-mgb16 display-flex align-center">
+                        <h2 class="u-title">推广单元设置</h2>
+                        <a class="u-button" v-on:click="context.addpromogoods"><i class="iconfont icon-jiahao with-border"></i>新建推广单元</a>
+                    </div>
+                    <table class="ap-table content-left">
+                        <thead>
+                            <tr>
+                                <th>推广单元</th>
+                                <th style="width:170px;">展现量</th>
+                                <th style="width:150px;">点击率（%）</th>
+                                <th style="width:150px;">转化率（%）</th>
+                                <th style="width:150px;">花费（元）</th>
+                                <th style="width:150px;">成交金额（元）</th>
+                                <th style="width:150px;">投入产出比（%）</th>
+                                <th style="width:150px;">状态</th>
+                                <th style="width:230px;">关键词/人群/创意</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.promoplanInfoList" v-if="item.PromotionUnitsID.length>0">
+                                <td class="f-tal">
+                                    <dl class="display-flex promotodl">
+                                        <dt><img v-bind:src="context.imgurl + item.Image" v-show="item.Image.length>0">
+                                        </dt>
+                                        <dd>
+                                            <div class="w250" v-bind:title="item.Title" v-text="item.Title"></div>
+                                            <p><strong class="u-price" v-if="item.Price!=0"><span v-text="item.Price"></span>
+                                                    元</strong>
+                                            </p>
+                                        </dd>
+                                    </dl>
+                                </td>
+                                <td v-text="item.ZxIndex"></td>
+                                <td v-text="item.ClickRate"></td>
+                                <td v-text="item.InvertRate"></td>
+                                <td v-text="item.Spend"></td>
+                                <td v-text="item.Amount"></td>
+                                <td v-text="item.Output"></td>
+                                <td v-text="item.Status"></td>
+                                <td>
+                                    <a v-on:click="context.promomanage(item.Type,item.PromotionUnitsID)">管理</a>
+                                    <a v-if="item.Type==2" v-on:click="context.btnDelPromotionUnit(item.PromotionUnitsID,item.ProductID)">删除</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- <div class="f-tac f-mgt20">
+                        <a class="u-button primary" v-on:click="context.addpromogoods"><i class="iconfont icon-jiahao"></i>新建推广单元</a>
+                    </div> -->
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+
+
+
+</body>
+
+</html>

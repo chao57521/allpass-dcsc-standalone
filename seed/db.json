@@ -1,5 +1,5 @@
 {
- "_version": 2,
+ "_version": 3,
  "users": [
   {
    "UserID": "00000000-0000-0000-0000-000000000001",
@@ -10553,5 +10553,257 @@
    "StudentCount": "22"
   }
  ],
- "collections": {}
+ "collections": {},
+ "studentPractice": {
+  "8ebb1adb-87bd-45c8-b478-9b350a14d432": [
+   {
+    "SkillsModule": 1,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "黄金蜜桃",
+    "TaskList": [
+     {
+      "TaskID": "f062de59-5396-4c22-bfc7-83a51f60f175",
+      "TaskMainID": "547582b4-fa89-41b6-931d-251ae32ae71e",
+      "TaskDataID": "43a3eac4-7443-4195-8292-53b277c312fa",
+      "TaskName": "商品描述模板设计",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   }
+  ],
+  "82B8BB0C-0D80-41A5-82B0-12E7649816E7": [
+   {
+    "SkillsModule": 9,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":\"3\",\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "水果",
+    "TaskList": [
+     {
+      "TaskID": "7f19c79d-efcb-4bc3-8c68-a2fc0ab0a03c",
+      "TaskMainID": "61902b5a-1484-4bf8-9d26-739fc9fe47aa",
+      "TaskDataID": "d6635a17-55d0-4def-a7a8-6b55cdfff27f",
+      "TaskName": "农产品选品      ",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "3bc840e0-9448-42af-846d-ba95650a6be5",
+      "TaskMainID": "61902b5a-1484-4bf8-9d26-739fc9fe47aa",
+      "TaskDataID": "d6635a17-55d0-4def-a7a8-6b55cdfff27f",
+      "TaskName": "农产品店铺运营  ",
+      "TotalOrder": 2,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "3b3a4232-1996-4b1a-9c12-af7cba3f747a",
+      "TaskMainID": "61902b5a-1484-4bf8-9d26-739fc9fe47aa",
+      "TaskDataID": "d6635a17-55d0-4def-a7a8-6b55cdfff27f",
+      "TaskName": "农产品新媒体营销",
+      "TotalOrder": 3,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 10,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":\"3\",\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "服装时尚",
+    "TaskList": [
+     {
+      "TaskID": "f9766549-d1a6-41d0-b165-64f47abaa93d",
+      "TaskMainID": "070fe7aa-c316-4414-a2b9-aaf9f1187694",
+      "TaskDataID": "83e56985-f619-4655-9f9f-9ca2e8ab7c34",
+      "TaskName": "跨境店铺选品",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "0179419f-d9a8-4515-9a59-6c631b63913b",
+      "TaskMainID": "070fe7aa-c316-4414-a2b9-aaf9f1187694",
+      "TaskDataID": "83e56985-f619-4655-9f9f-9ca2e8ab7c34",
+      "TaskName": "跨境店铺运营",
+      "TotalOrder": 2,
+      "IsComplete": 2
+     }
+    ]
+   }
+  ],
+  "7E9EB945-894A-4613-A34F-1C504B2CB068": [
+   {
+    "SkillsModule": 3,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "虎皮凤爪",
+    "TaskList": [
+     {
+      "TaskID": "30cc1ce9-1581-4dc4-b211-2643d5d56b9d",
+      "TaskMainID": "c784c959-7ebd-44ab-bdb2-23fc589d5fa3",
+      "TaskDataID": "3a46528d-eda1-4685-87b4-7a293ab7d2f9",
+      "TaskName": "商品标题优化",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "85f75520-067c-4655-a34b-532b26d8aa5d",
+      "TaskMainID": "c784c959-7ebd-44ab-bdb2-23fc589d5fa3",
+      "TaskDataID": "3a46528d-eda1-4685-87b4-7a293ab7d2f9",
+      "TaskName": "推广计划与推广单元设置",
+      "TotalOrder": 2,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 7,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":\"68f9b5c0-941b-4368-8aba-8061581c50ef,744ff6da-54b2-466d-883c-12746612604a,3315c964-42cf-41d5-be4b-d8715c435153,a2aed524-9160-4203-b376-009b82be663c\",\"PromotionGuaranteeIDs\":\"ad9c984e-1125-47a9-91e4-f4b035ad273c,041f8425-5d44-4a19-bcab-3a63db92ae40,41922a82-0746-4dc2-946d-c5d8b98a4dda,39b06a91-45cd-41fa-b435-d47664802fb7\"}",
+    "ExaminationName": "食品饮料",
+    "TaskList": [
+     {
+      "TaskID": "d279ac88-70b1-4b98-9508-148f88857665",
+      "TaskMainID": "d7b5b5dd-eab9-4ae2-b01b-74accf4b4379",
+      "TaskDataID": "f7218f41-db9c-46f9-b7fb-6731f340a7f8",
+      "TaskName": "网店营销策划方案",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   }
+  ],
+  "6E3BD455-3177-4653-B12F-A9593819BF62": [
+   {
+    "SkillsModule": 2,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "麻辣王子辣条",
+    "TaskList": [
+     {
+      "TaskID": "7f4d8614-d0c7-4ddf-a8b0-2a4d7babf312",
+      "TaskMainID": "fb0a8657-cbae-4460-9698-6fbdb891e29e",
+      "TaskDataID": "e3ac9769-eb6a-4010-bdf2-a8d662d3dc26",
+      "TaskName": "软文营销",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 5,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":\"3\",\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "百香果",
+    "TaskList": [
+     {
+      "TaskID": "27fce0e4-3436-43ea-b97c-4ca82dcae718",
+      "TaskMainID": "a71dc4a4-75f8-4ccb-a156-eeee69ca32e8",
+      "TaskDataID": "3f4df44f-1407-4490-8154-05588486d1d7",
+      "TaskName": "新媒体营销",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 6,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":\"8aabff98-06e0-4ea5-a7e5-72818a765cdb,e6c3bea1-cc74-4f6f-b737-5c37eafaab38,d6288f1b-fe6f-45d2-a81d-4dd0deb623b6,c1820d32-684f-4d81-851b-97852ab818de\",\"BlockWordIDs\":\"e5b37329-84e6-4c98-9c1a-5518cdc9f3cd,c8feb86f-4762-4747-90dd-38184d89a5e8,6c7171bd-aecf-4f1c-99d5-49f4e13d7172,a7d02eca-5d79-49ed-974e-05f7057f6e94,c5a1277b-91c9-4fbb-be67-d8c0365b9441,e43a3f4c-f869-4be5-96bd-83491c3b95a2,9c4dfe75-86a0-44c6-aee0-daea7c2e9641,dd932d13-3c4f-4fb4-9482-fd91b3f62f9a,594f6339-a522-42f0-b877-7d4b17c50e34,537a38f6-bb7d-4b1a-80e1-caee6594ae28,0b9a2cf9-dc4c-418a-944a-6fee30fcc04d,d8945f88-be13-4895-b6b7-6d6348a6767a,525bb220-6408-4ad4-8054-041ac4bb5925,46c0aef9-8967-4636-a1b8-b7e1c2db5c02,eaeeaa2a-8693-4d2c-8260-1b7fa52ca185,c1ea9cc5-9800-45bc-8ae5-0ffd2179377c,e3f03611-9355-4c6d-b2f7-b81f6593b86d,3eb63723-46f5-4daf-a295-209a9e5030b1,017d666b-91cb-457d-8f78-2d5cfe477d71,e02ba46f-67b9-4031-928d-e684d840b623\",\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "黄金蜜桃",
+    "TaskList": [
+     {
+      "TaskID": "238c04e9-09f9-400b-a1ea-c2fb5e21916c",
+      "TaskMainID": "139ab990-d8a3-49e6-a6a0-ced4d22233f9",
+      "TaskDataID": "de6bdc9a-f249-48ed-9dfe-c8831306bff6",
+      "TaskName": "直播营销",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 8,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":\"3\",\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "美食",
+    "TaskList": [
+     {
+      "TaskID": "afc5eaf1-7b9e-4806-a296-8b99ee37b529",
+      "TaskMainID": "8247f280-0154-46e0-8c65-81313e216198",
+      "TaskDataID": "62e135ba-86f1-43a8-bd0c-cbd3140d94d4",
+      "TaskName": "短视频营销",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 12,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":null,\"QuestionSetIDs\":null,\"OrderIDs\":null,\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null,\"Warehouse\":0,\"ExpectedDay\":0,\"CollectionInfo\":null}",
+    "ExaminationName": "黄金蜜桃",
+    "TaskList": [
+     {
+      "TaskID": "072a1c03-657f-4e71-ae1a-5ecfc68f5558",
+      "TaskMainID": "229ab990-d8a3-49e6-a6a0-ced4d22233f9",
+      "TaskDataID": "1e6bdc9a-f249-48ed-9dfe-c8831306bff6",
+      "TaskName": "直播销售",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   }
+  ],
+  "B7D971D7-9044-44A8-BCC1-533546E3C9A1": [
+   {
+    "SkillsModule": 4,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"AutoReplaySetIDs\":\"06932bf8-9c55-4fc3-b08d-1ca9eb6091a9,e7290d91-0989-40ec-88a8-64794b474418,99bd6528-8645-45ea-b22a-1bc7218cffec,430a3147-0367-43a3-abdf-0c61387c833b,28859fa5-ffcc-4908-a76a-d79e1ac1e7f6,b67028d0-ab25-47f5-b0bb-b5ee955076b9,ebbedc6f-777b-4a59-b906-b92b749867d5\",\"QuestionSetIDs\":\"be6f3566-9b71-4665-8875-39a4cf14b758,b2276826-3d9f-4e12-8067-c333365eb5ba,cc051e7a-c150-45e0-8b84-640b6813ac76,9652b38a-361a-4242-a0a5-6305af97018c,4b7d3606-7b88-4a61-b694-694d03094e15,64d3d61d-b694-42e2-a2d0-23272505b8e2,ebf43db2-6506-41a7-8be7-40904e7b5741,34df7be2-6dd9-40cf-9457-9a4814f7501c,a5ec625a-6817-474c-aa22-1c4acbed2ce3,5ba3b9bc-7e9e-4351-9cfa-8e3bf1655e60,485445a0-1510-4ddb-92da-04bba861031f,9689eb6e-43cc-4775-8938-358c5063b115,2ac72a5f-9cf6-4b62-87f7-020591e65ef6,69c83e51-d863-4d61-ae59-6579558ca7c5,00d42765-bf5e-492a-acb3-971255848c45,48dcbe3a-e7d4-4ec1-b792-192bdecd101c,bf6a3b58-c03f-4bcc-b451-0be9700ca209,27ac53a2-313d-4525-b6fb-043ad7992f8d,e169e7af-33db-4a06-b520-2c8e90b7bc7b,8fa6dcb3-e299-4ffb-92a5-1337d1e36d7a,d5dd038a-b7c0-4b67-b1e1-0658cc15c370,338c15ac-aeee-4f05-9016-4ae980d0c49d,9d230036-db5a-4d88-b141-d8e48c45a5ae,2f7d0540-f8dd-4dba-9e3c-15d303f150e1,c703ac2f-cb7d-4351-95e5-a7b43bef6a71\",\"OrderIDs\":\"b55bd51d-a124-4714-b2c6-36a4fbb6ac2b,305e875a-5300-4b5b-a5ab-1d945db3f755,22f33b0d-72ef-4513-b07c-8f6a11ae9c69,cd8c4e3d-c271-4b17-b1e8-4cf842cb6942,6498bc1e-f8ad-44c0-a8d0-3d40b1cf48b0,44070c4e-02c7-4d17-8f69-7d9fb05ff084,7c3799ce-2480-494f-a8aa-df48e8b1afae,e790fd1f-12e2-4e15-a2d6-697dca316688,7285b8cc-efb8-41c0-b371-b46be6695adb,47e59136-8164-4e00-94d4-f11a859a2803,2814084a-3622-47c7-b698-870a99e5fb63,756a5a8c-3b27-4249-96b8-152f97d50e79\",\"BarrageIDs\":null,\"BlockWordIDs\":null,\"MarketingEventsID\":null,\"PromotionMethodIDs\":null,\"PromotionGuaranteeIDs\":null}",
+    "ExaminationName": "考题1",
+    "TaskList": [
+     {
+      "TaskID": "083fc0e9-10da-4362-8608-18cc3bf087e7",
+      "TaskMainID": "05458bf1-27f8-47f8-b878-1960d2975f23",
+      "TaskDataID": "9e7068a2-f438-4f74-8fe3-b5aefbc9c166",
+      "TaskName": "客户分类与沟通话术选择",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "4dab4bd8-185f-46b4-97c1-9801226ff7f4",
+      "TaskMainID": "05458bf1-27f8-47f8-b878-1960d2975f23",
+      "TaskDataID": "9e7068a2-f438-4f74-8fe3-b5aefbc9c166",
+      "TaskName": "客户咨询回复",
+      "TotalOrder": 2,
+      "IsComplete": 2
+     },
+     {
+      "TaskID": "b266becf-72e4-4eec-a9b6-cb0bfaf18ae2",
+      "TaskMainID": "05458bf1-27f8-47f8-b878-1960d2975f23",
+      "TaskDataID": "9e7068a2-f438-4f74-8fe3-b5aefbc9c166",
+      "TaskName": "订单处理",
+      "TotalOrder": 3,
+      "IsComplete": 2
+     }
+    ]
+   },
+   {
+    "SkillsModule": 11,
+    "ModuleScore": 100.0,
+    "BaseData": "{\"Warehouse\":2,\"ExpectedDay\":5,\"CollectionInfo\":\"在派送站将当天快递总包封装,装车运往目的地,核对运输车辆及人员身份,根据面单核对快件总包并交接,按照快件流向进行分拣、打包,出库扫描并登记,拆解总包并逐件验视、检查,检查无误后逐件入库扫描并登记,将总包从车辆卸出并按序码放,将封装好的总包运输到集散中心\"}",
+    "ExaminationName": "食品饮料",
+    "TaskList": [
+     {
+      "TaskID": "66978ab3-f261-4308-933c-85f38130ac9c",
+      "TaskMainID": "4e6010f1-f00f-4e32-a785-69256f673fc2",
+      "TaskDataID": "37355c9c-8d8d-47eb-a545-573d352d0969",
+      "TaskName": "电子商务物流",
+      "TotalOrder": 1,
+      "IsComplete": 2
+     }
+    ]
+   }
+  ]
+ }
 }

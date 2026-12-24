@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')  
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+            
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/dealorder.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i> 客户服务与管理 / 订单处理 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">客户服务与管理 / 订单处理
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content chatservice re-chatservice-content">
+            <div class="m-stuconbox">
+                <!-- 订单处理 -->
+                <div class="item-livepp">
+                    <div class="display-flex chatbox f-mgt10">
+                        <!-- chatmenu start -->
+                        <div class="chatmenu menusider">
+                            <div class="menusider-wrapper">
+                                <!--customer start-->
+                                <img class="cus-girl" src="../../images/common/customer-girl.png" alt="">
+                                <div class="customer f-mgb16">
+                                    <!-- <div class="cus-wrapper"><img v-bind:src="context.imgurl+'customer/cusomer.jpg'" /></div> -->
+                                    <div class="cus-wrapper"><img src="../../images/common/customer.png" /></div>
+                                    <div class="customer-name f-pdtb10">客服</div>
+                                </div>
+                                <!--chatlist start-->
+                                <div class="chatlsit tabs">
+                                    <!--tabs start-->
+                                    <div class="tabs-header">
+                                        <span class="active">当前会话</span>
+                                    </div>
+                                    <!--tabs-body start  v-text="item.OrderProcessID!='00000000-0000-0000-0000-000000000000'?'已处理':'未处理'" -->
+                                    <div class="tabs-body chat-body f-mgt12">
+                                        <ul>
+                                            <li v-for="(item,index) of context.customerList" v-bind:class="{'active':context.currentUserIndex == index}"
+                                                v-on:click="context.btnSwithCustomer(index);">
+                                                <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+item.CustomerImg" /></span>
+                                                <span class="customername f-toe w100" v-bind:title="item.CustomerName">{{item.CustomerName}}</span>
+                                                <span class="duration" v-text="context.customerIds.indexOf(item.CustomerID)>-1?'已处理':'未处理'"
+                                                    v-bind:class="context.customerIds.indexOf(item.CustomerID)>-1?'':'f-cred'"></span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 当前聊天面板  -->
+                        <div class="rcontent">
+                            <div class="chat-container">
+                                <div class="rcontent-title">
+                                    <!-- <span v-text="context.userName"></span> -->
+                                    <span v-text="context.curCustomerInfo.CustomerName"></span>
+
+                                </div>
+                                <div class="chat-panel">
+                                    <!-- history -->
+                                    <div class="chat-history" style="height:685px;">
+                                        <!-- 对话框--用户 -->
+                                        <div class="m-qasession qa">
+                                            <div class="img-wrapper"><img v-show="context.curCustomerInfo.CustomerImg!=''"
+                                                    v-bind:src="context.imgurl+'customer/'+context.curCustomerInfo.CustomerImg" style="width: 36px;height: 36px;" /></div>
+                                            <div class="chat-info">
+                                                <div class="customer-name" v-text="context.curCustomerInfo.CustomerName"><span
+                                                        class="sendtime f-mgl20">2021-04-26　12:15:55</span></div>
+                                                <div class="chat-box" v-text="context.curCustomerInfo.CustomerMessage"></div>
+                                            </div>
+                                        </div>
+                                        <!-- 对话框--回答 -->
+                                        <div class="m-qasession reply" v-show="context.curCustomerInfo.ProcessResult.length>0">
+                                            <!-- <div class="img-wrapper"><img v-bind:src="context.imgurl+'customer/cusomer.jpg'" /></div> -->
+                                            <div class="img-wrapper"><img src="../../images//common/customer.png" style="width: 36px;height: 36px;" /></div>
+                                            <div class="chat-info">
+                                                <div class="customer-name">客服</div>
+                                                <template v-if="context.orderShouldHandleStatus != 2" v-show="context.curCustomerInfo.ProcessResult.length>0">
+                                                    <div v-for="(item,index) in context.curCustomerInfo.ProcessResult"
+                                                        class="f-clear">
+                                                        <div class="chat-box" v-text="item"></div>
+                                                    </div>
+                                                </template>
+                                                <template v-if="context.orderShouldHandleStatus==2">
+                                                    <div class="chat-box pd0 re-chat-box">
+                                                        <div class="list-products">
+                                                            <div>亲，请您核对订单信息</div>
+                                                            <dl>
+                                                                <dt><a><img v-show="context.productInfo.ProductImg!=''"
+                                                                            v-bind:src="context.imgurl+'taskmain/'+context.productInfo.ProductImg"
+                                                                            alt="商品小图"></a></dt>
+                                                                <dd>
+                                                                    <div class="product-name"><a v-bind:title="context.productInfo.ProductName"
+                                                                            v-text="context.productInfo.ProductName"></a></div>
+                                                                    <div class="product-price" v-text="'共'+context.productInfo.ProductNumber+'件商品，合计'+context.productInfo.ProductPrice+'元'"></div>
+                                                                </dd>
+                                                            </dl>
+                                                            <div v-for="(item,index) in context.confirmOrderMessage">{{item.key+"："+item.keyValue}}</div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rightbar rightbar-abs  laybox order-rightbar">
+                                <div class="tabs-header tabs-title">
+                                    <span v-for="(item,index) in context.statusList" v-bind:style="context.isSave?'cursor:default':'cursor:pointer'"
+                                        v-on:click="context.btnProcessedStatus(item.key)" v-bind:class="{'active':context.tobeProcessedStatus==item.key}">{{item.value}}</span>
+                                </div>
+                                <!--右侧商品信息 -->
+                               
+                                <div class="list-products re-list-products f-mgt12 f-mgb16">
+                                    <dl class="display-flex justify-between ">
+                                        <dt class="product-img"><a><img v-show="context.productInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+context.productInfo.ProductImg"
+                                                    alt="商品小图"></a></dt>
+                                        <dd class="pro-info">
+                                            <div class="product-name"><a v-bind:title="context.productInfo.ProductName"
+                                                    v-text="context.productInfo.ProductName"></a></div>
+                                            <div class="product-price">共{{context.productInfo.ProductNumber}}件商品，合计<span>{{context.productInfo.ProductPrice}}</span>元</div>
+                                        </dd>
+                                    </dl>
+                                    <div class="display-flex justify-between f-mgb12">
+                                        <span class="info-label">订单编号：</span>
+                                        <span class="info-res">{{context.curCustomerInfo.OrderNumber}}</span>
+                                    </div>
+                                    <div class="display-flex justify-between f-mgb12">
+                                        <span class="info-label">下单时间：</span>
+                                        <span class="info-res">{{context.curCustomerInfo.OrderTime}}</span>
+                                    </div>
+                                    <div class="display-flex justify-between f-mgb12">
+                                        <span class="info-label">付款时间：</span>
+                                        <span class="info-res">{{context.tobeProcessedStatus==1?'--':context.curCustomerInfo.PayTime}}</span>
+                                    </div>
+                                </div>
+                                <!-- 待付款  -->
+                                <div class="subtabs" v-show="context.tobeProcessedStatus==1">
+                                    <div class="tabs-header tabs-title no-border-bottom">
+                                        <span class="active ask-for-payment">催付款</span>
+                                    </div>
+                                    <!-- 催付话术-->
+                                    <div v-show="context.shouldHandleStatus==1" class="f-pd20 subtabs-body" id="divPushPayMent">
+                                        <dl >
+                                            <dt class="label-text" style="margin-bottom: 12px;">催付话术：</dt>
+                                            <dd style="position: relative;">
+                                                <textarea cols="1" rows="1" maxlength="80" data-check="required:true"
+                                                    placeholder="请输入内容" v-model="context.paymentWords" style="height:100px;width:100%;"></textarea><small
+                                                    class="f-cgray f-mgl10 text-num"><em v-text="context.paymentWords.length"
+                                                        style="font-style:normal;"></em>/80</small>
+                                            </dd>
+                                        </dl>
+                                        <div class="dealorder-tip" style="position: relative;left: 22px;width: fit-content;">
+                                            <small class=" warning" style="font-size: 12px;"><i class="iconfont icon-tishi"></i> 注：该客户的订单处理保存后不可更改</small>
+                                        </div>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 待发货 -->
+                                <div class="subtabs" v-show="context.tobeProcessedStatus==2" id="divWaitForSend">
+                                    <div class="tabs-header tabs-title">
+                                        <span v-on:click="context.btnSwithGoodsSend(2)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==2}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">核对订单</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(3)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==3}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">添加备注</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(4)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==4}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">取消订单审核</span>
+                                    </div>
+                                    <div class="tabs-header tabs-title">
+                                        <span v-on:click="context.btnSwithGoodsSend(5)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==5}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">发货</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(6)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==6}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">修改地址</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(7)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==7}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">开具发票</span>
+                                    </div>
+                                    <!--核对订单-->
+                                    <div v-show="context.shouldHandleStatus==2" class="f-pd20 subtabs-body" id="divConfirmOrder">
+                                        <dl class="f-mgt20 display-flex">
+                                            <dt class="label-text">订单处理：</dt>
+                                            <dd id="ddOrderHandle" class="label-text"><i v-on:click="context.btnOrderHandle" v-bind:class="{'u-radio':true,'icon-radiosel':context.orderHandle==1}"></i>订单信息确认</dd>
+                                            <input id="hidCategory" type="hidden" v-model="context.orderHandle"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" target="ddOrderHandle" />
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 添加备注 -->
+                                    <div v-show="context.shouldHandleStatus==3" class="f-pd20 subtabs-body" id="divRemark">
+                                        <dl>
+                                            <dt id="dtRemark" class="label-text">备注类型:</dt>
+                                            <dd>
+                                                <div v-for="(item,index) in context.reMarkTypeList" class="label-text">
+                                                    <i v-bind:class="{'u-radio':true,'icon-radiosel':context.reMarkType==item.value}"
+                                                        v-on:click="context.btnMarkType(item.value)"></i>{{item.value}}</div>
+                                            </dd>
+                                            <input id="hidRemark" type="hidden" v-model="context.reMarkType" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" target="dtRemark" />
+
+                                        </dl>
+                                        <dl class="f-mgt10">
+                                            <dt class="label-text">备注详情：</dt>
+                                            <dd>
+                                                <input type="text" v-model="context.reMarkKeywords" placeholder="请按照用户诉求填写"
+                                                    maxlength="80" style="width:80%;" data-check="required:true">
+                                                <small class="f-cgray f-mgl10"><em v-text="context.reMarkKeywords.length"
+                                                        style="font-style:normal;"></em>/80</small>
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!--取消订单审核  -->
+                                    <div v-show="context.shouldHandleStatus==4" class="f-pd20 subtabs-body" id="divCancelOrderAudit">
+                                        <div class="tips-sys" v-show="context.cancelOrderMessage!=''">
+                                            <strong v-text="context.cancelOrderMessage"></strong>
+                                            <div><small class="f-cgray" v-text="context.cancelOrderReasonMessage"></small></div>
+                                        </div>
+                                        <dl class="f-mgt10">
+                                            <dt id="dtSupplyType" class="label-text">申请处理:</dt>
+                                            <dd>
+                                                <div class="label-text"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.supplyType=='同意'}"
+                                                        v-on:click="context.btnSupplyType('同意')"></i>同意</div>
+                                                <div id="divSupplyResult" class="label-text">
+                                                    <i v-bind:class="{'u-radio':true,'icon-radiosel':context.supplyType=='拒绝'}"
+                                                        v-on:click="context.btnSupplyType('拒绝')"></i>拒绝
+                                                    <ap-select disabled="disabled" v-show="context.supplyType=='拒绝'" id="selRefuseReason"
+                                                        swidth="160px" class="f-mgl10" v-bind:itemcallback="context.btnSupplyResult"
+                                                        style="position: relative;top:10px;"></ap-select>
+                                                    <input id="hidRefuseReason" type="hidden" v-model="context.supplyResult"
+                                                        v-bind:data-check="context.supplyType=='拒绝'?'required:true':null"
+                                                        data-checkmsg="required:'请选择'" target="selRefuseReason" />
+                                                    <input id="hidSupplyType" type="hidden" v-model="context.supplyType"
+                                                        data-check="required:true" data-checkmsg="required:'请选择'"
+                                                        target="dtSupplyType" />
+                                                </div>
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 发货 -->
+                                    <div v-show="context.shouldHandleStatus==5" class="f-pd20 subtabs-body">
+                                        <dl class="display-flex" id="divDeliver">
+                                            <dt class="label-text">发货快递：</dt>
+                                            <dd>
+                                                <ap-select id="selDelvierLogis" swidth="160px" v-bind:itemcallback="context.btnDelivery"></ap-select>
+                                                <input id="hidDelvierLogis" type="hidden" v-model="context.deliveryNameType"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="selDelvierLogis" />
+                                            </dd>
+                                        </dl>
+                                        <dl class="display-flex f-mgt10" v-show="context.deliveryNameType=='其他'" id="divDeliverName">
+                                            <dt class="label-text">快递名称：</dt>
+                                            <dd>
+                                                <input type="text" id="inputDeliverName" v-model="context.deliveryName"
+                                                    v-bind:data-check="context.deliveryNameType=='其他'?'required:true':null"
+                                                    placeholder="请输入内容" maxlength="8" style="width:170px;">
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 修改地址 -->
+                                    <div v-show="context.shouldHandleStatus==6" class="f-pd20 subtabs-body" id="divAddress">
+                                        <dl class="f-mgt10">
+                                            <dt class="label-text">新地址：</dt>
+                                            <dd><textarea cols="1" rows="1" v-model="context.address" data-check="required:true"
+                                                    maxlength="60" style="width:80%;height:80px;" placeholder="请输入地址"></textarea><small
+                                                    class="f-cgray f-mgl10"><em v-text="context.address.length" style="font-style:normal;"></em>/60</small></dd>
+                                        </dl>
+                                        <dl class="f-mgt10">
+                                            <dt class="label-text">收货人姓名：</dt>
+                                            <dd><input type="text" v-model="context.reciveUseName" data-check="required:true"
+                                                    maxlength="10" placeholder="请输入姓名" style="width: 80%;"><small class="f-cgray f-mgl10"><em
+                                                        v-text="context.reciveUseName.length" style="font-style:normal;"></em>/10</small></dd>
+                                        </dl>
+                                        <dl class="f-mgt10">
+                                            <dt class="label-text">收货人电话：</dt>
+                                            <dd><input type="text" v-model="context.recivePhoneNumber" data-check="required:true"
+                                                    maxlength="11" placeholder="请输入电话" style="width: 80%;"><small class="f-cgray f-mgl10"><em
+                                                        v-text="context.recivePhoneNumber.length" style="font-style:normal;"></em>/11</small></dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 开具发票 -->
+                                    <div v-show="context.shouldHandleStatus==7" class="f-pd20 subtabs-body" id="divInvoice">
+                                        <dl class="f-mgt10" id="dlEmail">
+                                            <dt class="label-text">发送邮箱：</dt>
+                                            <dd><input type="text" v-model="context.email" data-check="required:true"
+                                                    style="width:80%;" maxlength="40" placeholder="请输入正确的邮箱"><small
+                                                    class="f-cgray f-mgl10"><em v-text="context.email.length" style="font-style:normal;"></em>/40</small></dd>
+                                        </dl>
+                                        <dl class="f-mgt20 display-flex" id="dlInvoiceType">
+                                            <dt class="label-text">发票类型：</dt>
+                                            <dd class="label-text">
+                                                <span><i class="u-radio" v-on:click="context.btnInvoiceType('个人发票')"
+                                                        v-bind:class="{'icon-radiosel':context.invoiceType=='个人发票'}"></i>个人发票</span>
+                                                <span class="f-mgl10" id="spanInvoiceType"><i class="u-radio"
+                                                        v-on:click="context.btnInvoiceType('企业发票')" v-bind:class="{'icon-radiosel':context.invoiceType=='企业发票'}"></i>企业发票</span>
+                                                <input id="hidInvoiceType" type="hidden" v-model="context.invoiceType"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="spanInvoiceType" />
+                                            </dd>
+                                        </dl>
+                                        <dl class="f-mgt10" id="dlInvoiceTitle">
+                                            <dt class="label-text">发票抬头：</dt>
+                                            <dd><input type="text" v-model="context.invoiceTitle" data-check="required:true"
+                                                    style="width:80%;" maxlength="30" placeholder="请填写发票抬头"><small
+                                                    class="f-cgray f-mgl10"><em v-text="context.invoiceTitle.length"
+                                                        style="font-style:normal;"></em>/30</small></dd>
+                                        </dl>
+                                        <dl class="f-mgt10" v-show="context.invoiceType=='企业发票'" id="dlTaxNumber">
+                                            <dt class="label-text">税号：</dt>
+                                            <dd><input type="text" id="inputTax" v-model="context.taxNumber"
+                                                    v-bind:data-check="context.invoiceType=='企业发票'?'required:true':null"
+                                                    style="width:80%;" maxlength="20" placeholder="请填写税号"><small class="f-cgray f-mgl10"><em
+                                                        v-text="context.taxNumber.length" style="font-style:normal;"></em>/20</small></dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 待收货 -->
+                                <div class="subtabs" v-show="context.tobeProcessedStatus==3" id="divWaitForReceive">
+                                    <div class="tabs-header tabs-title">
+                                        <span v-on:click="context.btnSwithGoodsSend(6)" class="sele-div" v-bind:class="{'active':context.tobeProcessedStatus==3&&context.shouldHandleStatus==6}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">修改地址</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(8)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==8}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">审核申请</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(9)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==9}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">查询物流</span>
+                                        <span v-on:click="context.btnSwithGoodsSend(10)" class="sele-div" v-bind:class="{'active':context.shouldHandleStatus==10}"
+                                            v-bind:style="context.isSave?'cursor:default':'cursor:pointer'">内部核实</span>
+                                    </div>
+                                    <!--  修改地址-->
+                                    <div v-show="context.tobeProcessedStatus==3&&context.shouldHandleStatus==6" class="f-pd20 subtabs-body">
+                                        <dl class="display-flex f-mgt10" id="dlDealWay">
+                                            <dt class="label-text">处理方式：</dt>
+                                            <dd>
+                                                <div class="label-text"><i class="u-radio" v-on:click="context.btnDealWay('联系买家拒收，重新下单')"
+                                                        v-bind:class="{'icon-radiosel':context.dealWay=='联系买家拒收，重新下单'}"></i>联系买家拒收，重新下单</div>
+                                                <div id="divDealWay" class="label-text"><i class="u-radio" v-on:click="context.btnDealWay('联系物流公司修改地址')"
+                                                        v-bind:class="{'icon-radiosel':context.dealWay=='联系物流公司修改地址'}"></i>联系物流公司修改地址</div>
+                                                <input id="hidDealWay" type="hidden" v-model="context.dealWay"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="divDealWay" />
+                                            </dd>
+                                        </dl>
+                                        <div v-show="context.dealWay=='联系物流公司修改地址'" id="divNewAddress">
+                                            <dl class="f-mgt10">
+                                                <dt class="label-text">新地址：</dt>
+                                                <dd><textarea cols="1" rows="1" v-model="context.newAddress" data-check="required:true"
+                                                        maxlength="60" style="width:84%;height:80px;" placeholder="请输入地址"></textarea><small
+                                                        class="f-cgray f-mgl10"><em v-text="context.newAddress.length"
+                                                            style="font-style:normal;"></em>/60</small></dd>
+                                            </dl>
+                                            <dl class="f-mgt10">
+                                                <dt class="label-text">收货人姓名：</dt>
+                                                <dd><input type="text" v-model="context.newReciveUseName" data-check="required:true"
+                                                        maxlength="10" placeholder="请输入姓名" style="width: 84%;"><small
+                                                        class="f-cgray f-mgl10"><em v-text="context.newReciveUseName.length"
+                                                            style="font-style:normal;"></em>/10</small></dd>
+                                            </dl>
+                                            <dl class="f-mgt10">
+                                                <dt class="label-text">收货人电话：</dt>
+                                                <dd><input type="text" v-model="context.newRecivePhoneNumber"
+                                                        data-check="required:true" maxlength="11" placeholder="请输入电话"
+                                                        style="width: 84%;"><small class="f-cgray f-mgl10"><em v-text="context.newRecivePhoneNumber.length"
+                                                            style="font-style:normal;"></em>/11</small></dd>
+                                            </dl>
+                                        </div>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!--  审核申请-->
+                                    <div v-show="context.shouldHandleStatus==8" class="f-pd20 subtabs-body">
+                                        <div class="tips-sys" v-show="context.auditMessage!=''">
+                                            <strong v-text="context.auditMessage"></strong>
+                                            <div>
+                                                <small class="f-gray" v-text="context.auditReasonMessage"></small><br>
+                                                <small class="f-gray" v-text="context.auditStutasMessage"></small>
+                                            </div>
+                                        </div>
+                                        <dl class="display-flex f-mgt20" id="divSupplyMode">
+                                            <dt class="label-text">申请类型：</dt>
+                                            <dd class="label-text">
+                                                <div v-for="(item,index) in context.supplyModeList" v-bind:id="'divSupplyModel'+index"><i
+                                                        v-on:click="context.btnSupplyMode(item.value)" v-bind:class="{'u-radio':true,'icon-radiosel':context.supplyMode==item.value}"></i>{{item.value}}</div>
+                                                <input id="hidSupplyMode" type="hidden" v-model="context.supplyMode"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="divSupplyModel2" />
+                                            </dd>
+                                        </dl>
+                                        <dl class="display-flex f-mgt10" id="divAuditProcess">
+                                            <dt class="label-text">申请处理：</dt>
+                                            <dd class="label-text">
+                                                <div>
+                                                    <div><i class="u-radio" v-on:click="context.btnAuditProcess('同意')"
+                                                            v-bind:class="{'icon-radiosel':context.auditProcess=='同意'}"></i>同意</div>
+                                                    <div id="divAuditProcess1"><i class="u-radio" v-on:click="context.btnAuditProcess('拒绝')"
+                                                            v-bind:class="{'icon-radiosel':context.auditProcess=='拒绝'}"></i>拒绝
+                                                        <input id="hidAuditProcess" type="hidden" v-model="context.auditProcess"
+                                                            data-check="required:true" data-checkmsg="required:'请选择'"
+                                                            target="divAuditProcess1" />
+                                                    </div>
+                                                </div>
+                                                <div id="divAuditProcessResult">
+                                                    <ap-select id="selAuditProcessResult" swidth="140px" class="f-mgl10"
+                                                        v-bind:itemcallback="context.btnAuditProcessResult" style="position: relative;top:10px;"
+                                                        v-show="context.auditProcess=='拒绝'"></ap-select>
+                                                    <input id="hidAuditProcessResult" type="hidden" v-model="context.auditProcessResult"
+                                                        v-bind:data-check="context.auditProcess=='拒绝'?'required:true':null"
+                                                        data-checkmsg="required:'请选择'" target="selAuditProcessResult" />
+                                                </div>
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 查询物流 -->
+                                    <div v-show="context.shouldHandleStatus==9" class="f-pd20 subtabs-body">
+                                        <dl class="display-flex f-mgt10" id="dlDeliverCompany">
+                                            <dt class="label-text">快递公司：</dt>
+                                            <dd class="label-text">
+                                                <ap-select id="selDeliverCompany" swidth="180px" v-bind:itemcallback="context.btnDeliverCompany"></ap-select>
+                                                <input id="hidDeliverCompany" type="hidden" v-model="context.deliverCompany"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="selDeliverCompany" />
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20"><a class="u-button" v-bind:class="context.deliverCompany==''||context.isSave||context.isSendLogisticMessage?'gray':'primary'"
+                                                v-on:click="context.btnViewLogis();">联系物流公司</a></div>
+                                        <div class="logis-result f-mgt20">
+                                            <dl>
+                                                <dt class="label-text">问题件查询结果：</dt>
+                                                <dd class="label-text" v-text="context.logisticMessage">
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                        <!-- <div class="f-tac f-mgt20"><a class="u-button" v-bind:class="context.logisticMessage==''||context.isSendLogisticMessage?'gray':'primary'"
+                                                v-on:click="context.btnSendLogistic()">发送物流信息</a></div>
+                                        <div style="color: #999; font-size: 12px;">
+                                            <i class="iconfont icon-tishi"></i>
+                                            注意：发送物流信息后，不可修改。
+                                        </div> -->
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                    <!-- 内部核实 -->
+                                    <div v-show="context.shouldHandleStatus==10" class="f-pd20 subtabs-body">
+                                        <dl class="display-flex f-mgt10">
+                                            <dt class="label-text">联系部门：</dt>
+                                            <dd class="label-text">仓储部</dd>
+                                        </dl>
+                                        <dl class="display-flex f-mgt10">
+                                            <dt class="label-text">核实内容：</dt>
+                                            <dd id="ddVerify">
+                                                <ap-select id="selVerifyContent" swidth="160px" v-bind:itemcallback="context.btnVertify"></ap-select>
+                                                <div v-show="context.verifyContent=='其他'">
+                                                    <input id="hidVerifyContent" type="hidden" v-model="context.verifyContent"
+                                                        data-check="required:true" data-checkmsg="required:'请选择'"
+                                                        target="selVerifyContent" />
+                                                    <input id="txtVertify" type="text" v-model="context.verifyOther"
+                                                        v-bind:data-check="context.verifyContent=='其他'?'required:true':null"
+                                                        maxlength="40" placeholder="请输入内容" style="width:170px;" class="f-mgt10"><small
+                                                        class="f-cgray f-mgl10"><em v-text="context.verifyOther.length"
+                                                            style="font-style:normal;"></em>/40</small>
+                                                </div>
+                                            </dd>
+                                        </dl>
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 已评价 -->
+                                <div class="subtabs" v-show="context.tobeProcessedStatus==4" id="divEvaluatExcept">
+                                    <div class="tabs-header tabs-title">
+                                        <span class="active sele-div">异常处理</span>
+                                    </div>
+                                    <div class="f-pd20 subtabs-body">
+                                        <dl class="display-flex f-mgt10">
+                                            <dt class="label-text">反馈内容：</dt>
+                                            <dd>
+                                                <p v-text="context.exceptionMessage"></p>
+                                            </dd>
+                                        </dl>
+                                        <dl class="display-flex f-mgt10" id="dlExceptionType">
+                                            <dt class="label-text">异常类型：</dt>
+                                            <dd>
+                                                <ap-select id="selExceptionType" swidth="100" v-bind:itemcallback="context.btnExceptionType"></ap-select>
+                                                <input id="hidExceptionType" type="hidden" v-model="context.exceptionType"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="selExceptionType" />
+                                            </dd>
+                                        </dl>
+                                        <dl class="f-mgt20 display-flex" id="dlAbnormalCoping">
+                                            <dt style="width:70px;">对应处理：</dt>
+                                            <dd style="width:100;">
+                                                <div v-for="(item,index) in context.abnormalCopingList" v-bind:id="'AbnormalCoping'+index">
+                                                    <i class="u-radio" v-on:click="context.btnAbnormalCoping(item.value)"
+                                                        v-bind:class="{'icon-radiosel':context.abnormalCoping==item.value}"></i>{{item.value}}</div>
+                                                <input id="hidAbnormalCoping" type="hidden" v-model="context.abnormalCoping"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="AbnormalCoping2" />
+                                            </dd>
+                                        </dl>
+
+                                        <div class="f-tac f-mgt20">
+                                            <a class="u-button primary ask-for-payment-save-btn" v-bind:class="context.isSave?'gray':'primary'"
+                                                v-on:click="context.btnSave()">保存</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/datepicker/viewmodels/ap_time.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_utility/upload/ap_upload.js"' + sessionStorage.version + '><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_utility/upload/ap_uploadpackage.js"' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/prodrelease.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">新媒体营销
+                    <!-- <i class="iconfont icon-layer"></i>新媒体营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear  re-steptab">
+                <a class="cur"><span>短视频制作与发布</span></a>
+                <a><span>营销方案设计</span></a>
+                <!-- <a><span>营销活动方案</span></a> -->
+            </div>
+            <div class="m-stuconbox">
+                <!--  -->
+                <div class="item-nmedia">
+                    <div class="m-titlebox">
+                        <h2 class="u-title">短视频制作</h2>
+                        <!-- <h2 class="u-title"><em class="driver"></em>短视频制作</h2> -->
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform" style="table-layout: fixed;">
+                        <colgroup>
+                            <col width="120">
+                            <col width="1040">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th width="120" >内容要素：</th>
+                                <td>
+                                    <p><small class="f-cgray">请根据任务给出的信息，选择短视频中需要的内容元素并填写具体内容</small></p>
+                                    <dl class="display-flex f-mgt10">
+                                        <dt><span class="u-button default" style="width:102px;" v-text="context.conIdName[0]"></span></dt>
+                                        <dd class="f-mgl10">
+                                            <input type="text" placeholder="请输入" v-model="context.saveEntity.CommoditySpecification"
+                                                data-check="required:true" data-checkmsg="required:'不能为空'" maxlength="20"
+                                                target="small1">
+                                            <small id="small1" class="f-cgray">{{context.saveEntity.CommoditySpecification.length}}/20</small>
+
+                                        </dd>
+                                    </dl>
+                                    <dl class="display-flex f-mgt10">
+                                        <dt><span class="u-button default" style="width:102px;" v-text="context.conIdName[1]"></span></dt>
+                                        <dd class="f-mgl10">
+                                            <input type="text" placeholder="请输入" data-check="required:true"
+                                                data-checkmsg="required:'不能为空'" v-model="context.saveEntity.CommodityFeature"
+                                                maxlength="20" v-bind:target="context.newElements.length==0?'small3':'small2'">
+                                            <small id="small2" class="f-cgray">{{context.saveEntity.CommodityFeature.length}}/20</small>
+                                            <a id="small3" class="f-mgl10" v-show="context.newElements.length==0"
+                                                v-on:click="context.addConEle();">添加</a>
+                                        </dd>
+                                    </dl>
+                                    <dl class="display-flex f-mgt10" v-for="(item,index) in context.newElements">
+                                        <dt><span class="u-button default" v-text="item.name" style="width:102px;"></span>
+                                        </dt>
+                                        <dd class="f-mgl10">
+                                            <input type="text" placeholder="请输入" v-model="item.content" maxlength="20"
+                                                v-bind:id="'cont'+index" data-check="required:true" data-checkmsg="required:'不能为空'"
+                                                v-bind:target="'shanchu'+index">
+                                            <small class="f-cgray">{{item.content.length}}/20</small>
+                                            <a class="f-mgl10" v-show="index==context.newElements.length-1" v-on:click="context.addConEle();">添加</a>
+                                            <a v-bind:id="'shanchu'+index" class="f-mgl10" v-on:click="context.delConEle(item,index);">删除</a>
+                                        </dd>
+                                    </dl>
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                                <th>画面比例：</th>
+                                <td>
+                                    <div class="radio-checkbox-box m laybox" style="position:relative;">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.VideoScale"
+                                                v-on:click="context.selLabel(index);"><i class="u-radio"
+                                                    v-bind:class="context.saveEntity.PictureScale==index?'icon-radiosel':''"></i>
+                                                <span v-bind:id="'Video'+index" v-text="item"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hideVideo==-1?'':context.hideVideo"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" id="hideVideo"
+                                                v-bind:target="'Video'+(context.VideoScale.length-1)">
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>视频时长：</th>
+                                <td>
+                                    <input type="text" style="width:80px;" class="f-tac"
+                                        data-check="required:true,numberall:true,int:true,minvalue:1,maxvalue:100"
+                                        data-checkmsg="required:'不能为空'" v-model="context.saveEntity.VideoDuration">秒
+                                </td>
+                            </tr> -->
+                            <tr>
+                                <th >视频上传：</th>
+                                <td>
+                                    <p><small class="f-cgray">请使用指定平台，根据提供的素材制作视频并上传</small></p>
+                                    <div class="f-clear f-mgt10">
+                                        <div class="uploader-box wbcover upimg f-left">
+
+                                            <div class="uppic uppic-b border" style="width:242px;height:162px;" id="VideoCover">
+                                                <img name="coverPhoto" width="240" height="160px" class="f-left" v-if="context.isUploadSucc"
+                                                    v-bind:src="context.videoImg">
+
+                                            </div>
+                                            <div id="VideoUpload"></div>
+                                        </div>
+                                        <div class="f-left f-mgl20" v-show="context.isUploadSucc">
+                                            <div><a class="u-button primary" v-on:click="context.previewClick();">预览</a>
+                                            </div>
+                                            <div class="f-mgt10"><a class="u-button delete" v-on:click="context.delVideo">删除</a></div>
+                                        </div>
+                                    </div>
+                                    <p><small class="f-cgray">本地视频支持mp4(H264)格式，最大支持30MB</small></p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="item-nmedia">
+                    <div class="m-titlebox">
+                        <h2 class="u-title">短视频发布</h2>
+                        <!-- <h2 class="u-title"><em class="driver"></em>短视频发布</h2> -->
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform" style="table-layout: fixed;">
+                        <colgroup>
+                            <col width="120">
+                            <col width="1040">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th width="120">平台选择：</th>
+                                <td>
+                                    <div class="radio-checkbox-box">
+                                        <ul class="display-flex plat-list-select">
+                                            <li v-for="(item, index) in context.plats" :key="index">
+                                                <i class="u-checkbox icon-checkbox" v-bind:class="context.isSelected(item.Title)?'icon-checkboxsel':''"
+                                                    v-on:click="context.selectMuilt(item.Title)"></i>
+                                                <img v-bind:id="'Plat'+index" v-bind:src="item.imgSrc" :style="item.Title === '头条号'? 'width: 60px;vertical-align: middle;':'vertical-align: middle; width: 30px;'"></a>
+                                            </li>
+                                            <input type="hidden" v-model="context.hidePlat" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hidePlat" v-bind:target="'Plat'+(context.plats.length-1)">
+                                        </ul>
+                                    </div>
+                                    <div class="flex-con echart-item" style="margin-top: 20px;width: auto;">
+                                        <div class="echart-item-hd">各平台月活跃用户</div>
+                                        <div id="echartPlat" style="height:300px;width:1000px;margin:0 auto;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>发布设置：</th>
+                                <td>
+                                    <p><small class="f-cgray">请根据任务给出的信息完成标题、视频简介、标签、定时发布设置</small></p>
+                                    <div class="display-flex f-mgt10">
+                                        <div style="width:80px;">标题：</div>
+                                        <div class="radio-checkbox-box m flex1">
+                                            <input type="text" placeholder="" v-model="context.saveEntity.ReleaseTitle"
+                                                maxlength="15" data-check="required:true" data-checkmsg="required:'不能为空'">
+                                            <small class="f-cgray">{{context.saveEntity.ReleaseTitle.length}}/15</small>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex f-mgt10">
+                                        <div style="width:80px;">视频简介：</div>
+                                        <div class="radio-checkbox-box m flex1">
+                                            <textarea cols="1" rows="1" placeholder="合适的简介能让更多的人看到~" style="width:90%;height:100px;"
+                                                v-model="context.saveEntity.VideoIntroduction" maxlength="100"
+                                                data-check="required:true" data-checkmsg="required:'不能为空'"></textarea>
+                                            <small class="f-cgray">{{context.saveEntity.VideoIntroduction.length}}/100</small>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex f-mgt10">
+                                        <div style="width:80px;">标签：</div>
+                                        <div class="flex1">
+                                            <p><small class="f-cgray">最多添加3个标签，每个标签5-8个字，点击“保存”添加</small></p>
+                                            <div class="f-mgt10">
+                                                <input type="text" placeholder="请输入" minlength="5" maxlength="8"
+                                                    onkeyup="this.value=this.value.replace(/\s+/g,'')" v-model="context.currentTag"
+                                                    v-on:focus="context.focusTag();">
+                                                <small class="f-cgray">{{context.currentTag.length}}/ 8</small>
+                                                <a id="selLabel" class="u-button primary s" v-on:click="context.saveTag();"
+                                                    v-bind:class="!context.isSaveBtnActive?'dis':''">
+                                                    保存</a>
+                                            </div>
+                                            <input type="hidden" v-model="context.hideLable" data-check="required:true"
+                                                data-checkmsg="required:'请添加标签'" id="hideLable" target="selLabel">
+                                            <div class="m-tag f-mgt10">
+                                                <a v-for="(item,index) in context.tagsArray">
+                                                    {{item}}<i class="iconfont icon-closel" v-on:click="context.delClick(index)"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex f-mgt10">
+                                        <div style="width:80px;">定时发布：</div>
+                                        <div class="flex1">
+                                            <div>
+                                                <input type="time" style="width: 150px;" data-check="required:true"
+                                                    data-checkmsg="required:'请选择'" v-model="context.saveEntity.PublishDate">
+                                                <!-- <ap-time id="startTime" validate="required:true"
+                                                    checkmsg="required:'请选择'">
+                                                </ap-time> -->
+                                                <small class="f-cgray">请根据图表选择合适的发布时间</small>
+                                            </div>
+                                            <div class="flex-con echart-item" style="margin-left:0;margin-top: 10px; width: auto;">
+                                                <div class="echart-item-hd">中国短视频用户使用时段分析</div>
+                                                <div id="echartA" style="height:300px;width:900px;margin:0 auto;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <!-- <a class="u-button default" href="nmmarketing.html">上一步</a> -->
+                    <a class="u-button primary" v-on:click="context.comfirmNext()">保存并下一步</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

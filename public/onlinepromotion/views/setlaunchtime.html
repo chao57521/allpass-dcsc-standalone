@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/animate.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/setlaunchtime.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd" style="padding:20px;">
+            <div class="f-clear">
+                <div class="f-left" style="line-height:32px;" v-show="context.isTxtShow">
+                    说明：每一天的所有时间段的初始投放状态为默认投放，投放折扣比例为100%。
+                    <span style="color: red;">（选择对应时间后，点击【设置时间折扣】进行操作。）</span>
+                </div>
+                <div class="f-right">
+                    <a class="u-button primary" v-on:click="context.btnSetTime();"  v-show="context.isTxtShow">设置时间折扣</a>
+                    <a class="u-button primary" v-on:click="context.viewTimeFlow();" v-text="context.isTimeFlowShow?'关闭时间流量':'查看时间流量'"></a>
+                </div>
+            </div>
+            <div class="f-clear" v-bind:class="context.isTimeFlowShow?'tag-abs':''"   v-show="context.isTxtShow">
+                <span><i class="u-check-dy"></i>默认投放</span>
+                <span class="f-mgl10"><i class="u-check-dy blue"></i>自定义投放</span>
+                <span class="f-mgl10"><i class="u-check-dy yellow"></i>不投放</span>
+            </div>
+            <div class="m-formbox promp-layer f-mgt10">
+                <table width="100%" border="0" class="ap-table table-area">
+                    <tbody>
+                        <tr>
+                            <th width="80" rowspan="2" class="f-tac">星期/时间</th>
+                            <th colspan="6" class="f-tac">{{context.timeLine[0]}}</th>
+                            <th colspan="6" class="f-tac">{{context.timeLine[1]}}</th>
+                            <th colspan="6" class="f-tac">{{context.timeLine[2]}}</th>
+                            <th colspan="6" class="f-tac">{{context.timeLine[3]}}</th>
+                        </tr>
+                        <tr>
+                            <th v-for="(n,index) in context.hour" v-text="n" class="f-tac" style="width:42px;padding:8px 0;"></th>
+                        </tr>
+                        <tr v-for="(day,index) in context.daysList">
+                            <td class="f-tac">
+                                <ul class="m-selectlist">
+                                    <li>{{day.week}}</li>
+                                </ul>
+                            </td>
+                            <td v-for="(item,yindex) in day.hours" v-bind:class="(item.value.type==0)?'':(item.value.type==1)?'cur':'dy'"
+                                style="width:42px;padding:8px 2px;" v-on:click="context.btnSelectTime(item,index);">{{item.ischeck?'':item.value.type==1?item.value.text:''}}
+                                <i class="icon-gou iconfont" v-show="item.ischeck" style="font-size:12px;"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- 设置 -->
+                <div class="m-stubox">
+                    <div class="settimeflow f-layerpd" v-show="context.setTimeFlow">
+                        <div class="settimeflow-box">
+                            <div class="settimeflow-title f-clear">
+                                <h3 class="f-left">时间折扣设置</h3>
+                                <a class="iconfont icon-closel f-right" v-on:click="context.setTimeOff"></a>
+                            </div>
+                            <table class="m-tablelist" border="0">
+                                <tbody>
+                                    <tr>
+                                        <th width="100">设置时段：</th>
+                                        <td>
+                                            <span v-text="context.timeAreasMessage"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th width="100" class="f-vt">设置折扣：</th>
+                                        <td>
+                                            <ul>
+                                                <li>
+                                                    <i class="u-radio" v-bind:class="context.timeflow.type == 1?'icon-radiosel':''"
+                                                        v-on:click="context.setCrow(1)"></i>
+                                                    <span>自定义</span>
+                                                    <input v-if="context.timeflow.type == 1" id="timeflowId" type="text"
+                                                        style="width:150px;" class="f-mgl10" v-model="context.timeflow.text"
+                                                        v-on:click="context.setCrow(1)" data-check="required:true,numberall:true,int:true,minvalue:30,maxvalue:250"><a
+                                                        v-if="context.timeflow.type == 1">%</a><br>
+                                                    <small v-if="context.timeflow.type == 1" class="f-cgray" style="margin-left:78px;">范围：30-250的整数</small>
+                                                </li>
+                                                <li>
+                                                    <i class="u-radio" v-bind:class="context.timeflow.type == 2?'icon-radiosel':'' "
+                                                        v-on:click="context.setCrow(2)"></i>
+                                                    <span>不投放</span>
+                                                </li>
+                                                <li>
+                                                    <i class="u-radio" v-bind:class="context.timeflow.type == 0?'icon-radiosel':'' "
+                                                        v-on:click="context.setCrow(0)"></i>
+                                                    <span>恢复默认投放</span>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="m-bottom-pop f-tac border-top" style="position: absolute;left:0;right:0;bottom:0;">
+                                <button type="button" class="u-button default" id="" v-on:click="context.setTimeOff">取消</button>
+                                <button type="button" id="" class="u-button primary" v-on:click="context.saveTime">保存</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 查看时间流量 -->
+                <transition name="fade">
+                    <div class="viewareaflow display-flex" v-show="context.isTimeFlowShow" v-bind:class="context.isTimeFlowShow?'fadeInDown':'fadeOutUp'">
+                        <div>
+                            <div class="m-tag f-tac">
+                                <a v-for="(item,index) in context.daysList" v-text="item.week" v-bind:class="item.isActive?'active':''"
+                                    v-on:click="context.changeWeek(index)"></a>
+                            </div>
+                            <div id="echartA" style="width:1200px;height:400px;margin:0 auto;"></div>
+                        </div>
+                    </div>
+                </transition>
+            </div>
+        </div>
+        <!-- <div class="m-bottom-pop f-tac border-top">
+            <ap-button id="cancelBtn" classname="u-button default" v-on:click.native="context.cancelBut">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">保存</ap-button>
+        </div> -->
+        <input type="text" style="display:none">
+    </form>
+
+</body>
+
+</html>

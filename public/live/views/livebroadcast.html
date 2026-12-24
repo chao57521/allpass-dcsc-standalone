@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+<script>
+    
+    document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+    document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+    document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+    document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+</script>
+
+<!--UI框架-->
+<script>
+    document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+<!--基础js-->
+<script>
+    document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+<!--数据埋点和上传-->
+<script>
+    document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+
+<!--项目公共方法-->
+<script>
+    document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+
+<!--弹出层-->
+<script>
+    document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+
+</script>
+<script>
+    document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../viewmodels/livebroadcast.js?v=' + sessionStorage.version + '"><\/script>')
+</script>
+
+<style>
+.el-picker-panel {
+  z-index: 2000001 !important;
+}
+</style>
+   
+</head>
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header> 
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">直播销售
+                    <!-- <i class="iconfont icon-layer"></i>直播营销 -->
+                </div>
+                  <!-- 右边栏 -->
+                  <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>     
+        <!--头部结束-->
+        <div class="g-content">   
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>直播营销方案</span></a> 
+                <a class="cur"><span>营销活动策划</span></a> 
+                <a><span>直播录制执行</span></a> 
+            </div> 
+            <div class="m-stuconbox">                        
+               <div class="display-flex">
+                   <div class="flex-con f-mgl20">
+                        <div class="m-titlebox">
+                            <div class="u-title f-left">营销活动策划</div>               
+                            <!-- <div class="u-title f-left"><em class="driver"></em>营销活动策划</div>                -->
+                        </div>
+                        <table class="ap-tableform">
+                            <tbody>
+                                <tr>
+                                    <td width="80">营销活动：</td>
+                                    <td class="f-tal">
+                                        <div class="radio-checkbox-box">
+                                            <ul class="f-clear">
+                                                <li v-for="item in context.marketingTypeList" v-on:click="context.check(item)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheck(item)}"></i><label v-text="context.getMarketingTypeName(item)"></label></li>
+                                              
+                                            </ul>
+                                        </div>
+                                        <template v-for="(item,index) in context.list">
+                                        <div v-bind:key="item.MarketingType" v-if="item.MarketingType==1&&context.isCheck(item.MarketingType)" class="item compete-itemlive compete-itemlive-border  display-flex f-mgt10" >
+                                            <div class="m-dstitle">优惠券</div>
+                                            <div class="m-showbox m-promo-plan f-pd10">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <th width="100">活动名称：</th>
+                                                            <td><input type="text" v-model="item.MarketingName" data-check="required:true" maxlength="20" style="width:300px;"><small>{{item.MarketingName.length}}/20</small></td>
+                                                            <th width="200">优惠券金额：</th>                                                            
+                                                            <td><input type="text" style="width:100px;" v-model="item.Amount" maxlength="8" data-check="required:true,intordouble:true,minvalue:0.01">元</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th width="100">有效期：</th>
+                                                            <td>
+                                                                <div class="block">
+                                                                    <el-date-picker
+                                                                        v-model="item.PeriodValidityDate"
+                                                                        type="daterange"
+                                                                        style="width:300px;"
+                                                                        range-separator="至"
+                                                                        start-placeholder="开始时间"
+                                                                        value-format="yyyy-MM-dd"
+                                                                        end-placeholder="截止时间"
+                                                                        v-on:input="$forceUpdate()">
+                                                                    </el-date-picker>
+                                                                    </div>
+                                                            </td>
+                                                            <th width="200">使用条件：</th>                                                            
+                                                            <td>
+                                                                <span v-on:click="context.CheckConditionType(1,index)"><i v-bind:class="{'u-radio':true,'icon-radiosel':item.ConditionType==1}"></i>&nbsp;不限制</span>
+                                                                <span  class="f-mgl20"><i v-on:click="context.CheckConditionType(2,index)" v-bind:class="{'u-radio':true,'icon-radiosel':item.ConditionType==2}"></i>&nbsp;<label v-on:click="context.CheckConditionType(2,index)">满</label><input v-model="item.ConditionValue" maxlength="8" v-bind:data-check="item.ConditionType==2?'required:true,intordouble:true,minvalue:0.01':null" type="text" style="width:100px;" class="f-mgl5">元可使用</span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div v-bind:key="item.MarketingType" v-if="item.MarketingType==2&&context.isCheck(item.MarketingType)" class="item compete-itemlive compete-itemlive-border  display-flex f-mgt20">
+                                            <div class="m-dstitle">抽奖</div>
+                                            <div class="m-showbox m-promo-plan f-pd10">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <th width="100">活动名称：</th>
+                                                            <td><input type="text" v-model="item.MarketingName" data-check="required:true"  maxlength="20" style="width:300px;"><small>{{item.MarketingName.length}}/20</small></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th width="100">红包金额：</th>
+                                                            <td>
+                                                                <span>5元红包<input oninput="if(value.length>3)value=value.slice(0,3)" v-model="item.FiveRedPackeCount" maxlength="3" data-check="required:true,int:true,maxvalue:100" type="text" class="f-mgl5" style="width: 50px;">份，</span>
+                                                                <span class="f-mgl10">10元红包<input oninput="if(value.length>3)value=value.slice(0,3)" v-model="item.TenRedPackeCount" maxlength="3" data-check="required:true,int:true,maxvalue:100" type="text" class="f-mgl5" style="width: 50px;">份，</span>
+                                                                <span class="f-mgl10">15元红包<input oninput="if(value.length>3)value=value.slice(0,3)" v-model="item.FifteenRedPackeCount" maxlength="3" data-check="required:true,int:true,maxvalue:100" type="text" data-checkmsg="required:'不能为空'" class="f-mgl5" style="width: 50px;">份，</span>
+                                                                <span class="f-mgl10">20元红包<input oninput="if(value.length>3)value=value.slice(0,3)" v-model="item.TwentyRedPackeCount" maxlength="3" data-check="required:true,int:true,maxvalue:100" type="text" class="f-mgl5" style="width: 50px;">份</span>
+                                                            </td>
+                                                           
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div v-bind:key="item.MarketingType" v-if="item.MarketingType==3&&context.isCheck(item.MarketingType)" class="item compete-itemlive compete-itemlive-border  display-flex f-mgt20">
+                                            <div class="m-dstitle">秒杀</div>
+                                            <div class="m-showbox m-promo-plan f-pd10">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <th width="100">活动名称：</th>
+                                                            <td colspan="3"><input type="text" v-model="item.MarketingName" data-check="required:true"maxlength="20" style="width:300px;"><small>{{item.MarketingName.length}}/20</small></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th width="100">秒杀金额：</th>
+                                                            <td>
+                                                                <input type="text"  v-model="item.Amount" maxlength="8" data-check="required:true,intordouble:true,minvalue:0.01" class="f-mgl5" style="width:100px;">元
+                                                            </td>
+                                                            <th width="408">秒杀条件：</th>
+                                                            <td>
+                                                                <span v-on:click="context.CheckConditionType(1,index)"><i v-bind:class="{'u-radio':true,'icon-radiosel':item.ConditionType==1}"></i>&nbsp;不限制</span>
+                                                                <span class="f-mgl20"><i v-on:click="context.CheckConditionType(2,index)"  v-bind:class="{'u-radio':true,'icon-radiosel':item.ConditionType==2}"></i>&nbsp;<label v-on:click="context.CheckConditionType(2,index)" >单人限购</label><input type="text" v-model="item.ConditionValue" maxlength="3" v-bind:data-check="item.ConditionType==2?'required:true,pint:true,maxvalue:100':null" style="width:100px;" class="f-mgl5">件</span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    </td>                                  
+                                </tr>
+                            </tbody>
+                        </table>  
+                   </div> 
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="liveplan.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.save">保存并下一步</a>
+                </div> 
+             </div>
+    </form>
+
+
+
+</body>
+</html>

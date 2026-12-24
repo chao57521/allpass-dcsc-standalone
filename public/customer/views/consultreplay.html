@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>   
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/consultreplay.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i> 客户服务与管理 / 客户咨询回复 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon"> 客户服务与管理 / 客户咨询回复
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content chatservice re-chatservice-content">
+            <div class="m-stuconbox">
+                <!-- 客户咨询 -->
+                <div class="item-livepp">
+                    <div class="display-flex chatbox" style="height: 770px;">
+                        <!-- chatmenu start -->
+                        <div class="chatmenu menusider">
+                            <div class="menusider-wrapper">
+                                <!--customer start-->
+                                <img class="cus-girl" src="../../images/common/customer-girl.png" alt="">
+                                <div class="customer f-mgb16">
+                                    <!-- <div class="cus-wrapper"><img v-bind:src="context.imgurl+'customer/cusomer.jpg'" /></div> -->
+                                    <div class="cus-wrapper"><img src="../../images/common/customer.png" /></div>
+                                    <div class="customer-name">客服</div>
+                                </div>
+                                <!--chatlist start-->
+                                <div class="chatlsit tabs">
+                                    <!--tabs start-->
+                                    <div class="tabs-header">
+                                        <span class="active">当前会话</span>
+                                    </div>
+                                    <!--tabs-body start-----v-text="item.QuestionResult!=''?'已回复':'未回复'"--->
+                                    <div class="tabs-body chat-body f-mgt12">
+                                        <ul>
+                                            <li v-for="(item,index) of context.customerList" v-bind:class="['justify-between', context.currentUserIndex == index ? 'active': '']"
+                                                v-on:click="context.btnSwithCustomer(index);">
+                                                <div>
+                                                    <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+item.CustomerImg" /></span>
+                                                    <span class="customername f-toe">{{item.CustomerName}}</span>
+                                                </div>
+                                                <span class="duration" v-text="context.customerConsultIds.indexOf(item.CustomerID)>-1?'已回复':'未回复'"
+                                                    v-bind:class="context.customerConsultIds.indexOf(item.CustomerID)>-1?'':'f-cred'"></span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 当前聊天面板  -->
+                        <div class="rcontent">
+                            <div class="chat-container">
+                                <div class="rcontent-title">
+                                    <span v-text="context.curCustomerInfo.CustomerName"></span>
+                                </div>
+                                <div class="chat-panel">
+                                    <!-- history -->
+                                    <div class="chat-history">
+                                        <!-- 对话框--用户 -->
+                                        <div class="m-qasession qa">
+                                            <div class="img-wrapper"><img v-show="context.curCustomerInfo.CustomerImg!=''"
+                                                    v-bind:src="context.imgurl+'customer/'+context.curCustomerInfo.CustomerImg" style="width: 36px;height: 36px;"/></div>
+                                            <div class="chat-info">
+                                                <div class="customer-name" v-text="context.curCustomerInfo.CustomerName"><span
+                                                        class="sendtime">2021-04-26
+                                                        12:15:20</span></div>
+                                                <div class="chat-box" v-text="context.curCustomerInfo.QuestionContent"></div>
+                                            </div>
+                                        </div>
+                                        <!-- 对话框--回答 -->
+                                        <div class="m-qasession reply" v-show="context.curCustomerInfo.QuestionResult!=''">
+                                            <!-- <div class="img-wrapper"><img v-bind:src="context.imgurl+'customer/cusomer.jpg'" style="width: 100%;height: 100%;"/></div> -->
+                                            <div class="img-wrapper"><img src="../../images//common/customer.png" style="width: 100%;height: 100%;"/></div>
+                                            <div class="chat-info">
+                                                <div class="customer-name">客服</div>
+                                                <div class="chat-box" v-text="context.curCustomerInfo.QuestionResult"></div>
+                                            </div>
+                                        </div>
+                                        <!-- <template v-for="(item,index) in context.replyList" v-show="context.replyList.length > 0">
+                                            <div class="m-qasession reply">
+                                                <div class="img-wrapper"><img v-bind:src="context.cusServicePicUrl" /></div>
+                                                <div class="chat-info">
+                                                    <div class="customer-name">
+                                                        <span class="sendtime" style="padding-right:20px;" v-text="context.currentTimer"></span>客服
+                                                    </div>
+                                                    <div class="chat-box" v-text="item"></div>
+                                                </div>
+                                            </div>
+                                        </template> -->
+                                    </div>
+                                    <!-- current -->
+                                    <div class="chat-current-panel">
+                                        <!-- 快捷回复 -->
+                                        <div class="quickreply f-pd10 f-pdl16 f-pdr16">
+                                            <div class="title f-pdl16">回复内容</div>
+                                            <div class="m-radiolist">
+                                                <div v-for="(item,index) in context.questionOptionList" class="display-flex align-center">
+                                                    <i class="u-radio icon-radio" v-bind:class="context.bindradioClass(item)"
+                                                        v-on:click="context.btnQuickReply(item)"></i>
+                                                    <span v-text="item"></span>
+                                                </div>
+                                            </div>
+                                            <div class="quickreply-footer f-tar f-mgt16" v-show="context.curCustomerInfo.ConsultProcessID=='00000000-0000-0000-0000-000000000000'">
+                                                <small class="warning"><i class="iconfont icon-tishi"></i> 注：一旦发送，选项不能更改</small>
+                                                <a class="u-button primary" id="btnSend1" v-on:click="context.btnSendClick()">发送</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--右侧商品信息 -->
+                            <div class="rightbar rightbar-abs rightbar-product-info">
+                                <div class="tabs-title">
+                                    <span>商品信息</span>
+                                </div>
+                                <div class="list-products">
+                                    <dl style="margin: 0;padding: 0;">
+                                        <dt><a><img v-show="context.productnInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+context.productnInfo.ProductImg"
+                                                    alt="商品小图"></a></dt>
+                                        <dd>
+                                            <div class="product-name" style="height: 60px;"><a style="-webkit-line-clamp: 3;max-height:60px;" v-bind:title="context.productnInfo.ProductName">{{context.productnInfo.ProductName}}</a></div>
+                                            <div class="u-price" v-text="'￥'+context.productnInfo.ProductPrice" style="font-size:20px;"></div>
+                                        </dd>
+                                    </dl>
+                                </div>
+                                <div class="product-info-box" >
+                                    <dl class="product-info">
+                                        <dt>商品信息</dt>
+                                        <dd v-for="(item,index) in context.productnInfo.BasicInfoList">
+                                            <span v-html="item.Key"></span><span v-show="item.Key!=''">：</span><span v-html="item.KeyValue"></span>
+                                        </dd>
+                                    </dl>
+                                    <dl class="product-info">
+                                        <dt>商品库存</dt>
+                                        <dd>
+                                            <div class="tablelist">
+                                                <table border="1" class="ap-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width: 70%;">SKU</th>
+                                                            <th>库存</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="(item,index) in context.productnInfo.StockInfoList">
+                                                            <td style="text-align: left;" v-text="item.Key"></td>
+                                                            <td style="text-align: left;" v-html="item.KeyValue"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </dd>
+                                    </dl>
+                                    <dl class="product-info">
+                                        <dt>促销活动</dt>
+                                        <dd v-html="context.productnInfo.PromotionActivity"></dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

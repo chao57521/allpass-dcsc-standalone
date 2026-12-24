@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/animate.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/onlinestorepromo.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i> 网店推广 / 商品标题优化 -->
+                     <img src="../../images/common/title-tag.png" alt="" class="title-icon"> 网店推广 / 商品标题优化
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-stuconbox">
+                <!-- 商品信息 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox">
+                        <!-- <h2 class="u-title"><em class="driver"></em>商品信息</h2> -->
+                        <h2 class="u-title f-mgb10">商品信息
+                            <a v-on:click="context.toggleClick();">{{context.isFold?'展开':'收起'}}<i class="iconfont" v-bind:class="context.isFold?'icon-down':'icon-up'"></i></a>
+                        </h2>
+                    </div>
+                    <div class="display-flex img-info-product f-mgt16" v-show="!context.isFold">
+                        <div class="img-product">
+                            <img v-bind:src="context.imgurl + context.basicInfo.imageTitle" v-if="context.basicInfo.imageTitle.length>0">
+                        </div>
+                        <div class="info-product" style="">
+                            <div class="f-clear info-product-list">
+                                <div class="item display-flex" v-for="(item,index) in context.basicInfo.GoodsInfo" :class="item.key=='商品描述'?'goods-desc':''">
+                                    <span v-text="item.key + '：'"></span>
+                                    <span class="flex-con" v-html="context.bindProductInfo(item.value,index)"></span>
+                                </div>
+                            </div>
+
+                            <!-- <table class="border ap-table" width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tbody v-if="context.basicInfo.GoodsInfo.length>0">
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[0].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[0].value"></span></td>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[1].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[1].value"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[2].key"></span></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[2].value"></span></span></td>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[3].key"></span></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[3].value"></span></span></td>
+                                    </tr>
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[4].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[4].value"></span></td>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[5].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[5].value"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[6].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[6].value"></span></td>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[7].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[7].value"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[8].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[8].value"></span></td>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[9].key"></span></th>
+                                        <td><span v-text="context.basicInfo.GoodsInfo[9].value"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <th><span v-text="context.basicInfo.GoodsInfo[10].key"></span></th>
+                                        <td class="f-tal" colspan="3">
+                                            <p v-for="(item,index) in context.SpecTextValue" v-text="item"></p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table> -->
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- 商品标题优化 -->
+                <div class="item-livepp f-pdl16 f-pdr16">
+                    <div class="m-titlebox">
+                        <!-- <h2 class="u-title"><em class="driver"></em>商品标题优化</h2> -->
+                        <h2 class="u-title">商品标题优化</h2>
+                    </div>
+                    <div class="">
+                        <div class="m-titlebox">
+                            <h2 class="u-title2 f-mgt16 f-mgb12">关键词分类</h2>
+                        </div>
+                        <div id="redips-drag">
+                            <div class="keywords-con">
+                                <div class="keywords-title"><b>待分类</b><small>选中待分类的关键词，点击按钮移动到对应类别</small></div>
+                                <div class="keywords-list">
+                                    <div class="m-keyword">
+                                        <a v-text="item.tag" v-for="(item,index) in context.newKeywords" class="f-toe"
+                                            v-on:click="context.selKeywords(index);" v-bind:title="item.tag"
+                                            v-bind:Class="item.isActive?'cur':''" style="max-width: 66px"></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="display-flex arrow-move-list">
+                                <div v-for="(item,index) in context.selKeyBox">
+                                    <a class="xiayi" v-on:click="context.downlick(index);" v-bind:Class="context.isDown?'':'dis'"></a>
+                                    <a class="shangyi" v-on:click="context.upClick(index);" v-bind:Class="item.isActive?'':'dis'"></a>
+                                </div>
+                            </div>
+                            <div class="display-flex">
+                                <div class="keywords-con-sel">
+                                    <div class="keywords-title display-flex align-center justify-center" style="text-align:center">
+                                        <!-- <i class="iconfont icon-excel"></i><b>品牌词</b></div> -->
+                                        <img src="../../images/common/keywords-icon1.png" alt=""><b>品牌词</b></div>
+                                    <div class="m-keyword f-clear display-flex">
+                                        <div v-for="(item,index) in context.brandList" class="f-left">
+                                            <a v-text="item.tag" v-on:click="context.selBrand(index);" v-bind:class="item.isActive?'cur':''"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="keywords-con-sel">
+                                    <div class="keywords-title display-flex align-center justify-center" style="text-align:center">
+                                        <!-- <i class="iconfont icon-excel"></i><b>核心词</b></div> -->
+                                        <img src="../../images/common/keywords-icon2.png" alt=""><b>核心词</b></div>
+                                    <div class="m-keyword  f-clear display-flex">
+                                        <div v-for="(item,index) in context.keyList" class="f-left">
+                                            <a v-text="item.tag" v-on:click="context.selKey(index);" v-bind:class="item.isActive?'cur':''"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="keywords-con-sel">
+                                    <div class="keywords-title display-flex align-center justify-center" style="text-align:center">
+                                        <!-- <i class="iconfont icon-excel"></i><b>属性词</b></div> -->
+                                        <img src="../../images/common/keywords-icon3.png" alt=""><b>属性词</b></div>
+                                    <div class="m-keyword  f-clear display-flex">
+                                        <div v-for="(item,index) in context.attrList" class="f-left">
+                                            <a v-text="item.tag" v-on:click="context.selAttr(index);" v-bind:class="item.isActive?'cur':''"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="keywords-con-sel">
+                                    <div class="keywords-title display-flex align-center justify-center" style="text-align:center">
+                                        <!-- <i class="iconfont icon-excel"></i><b>营销词</b></div> -->
+                                        <img src="../../images/common/keywords-icon4.png" alt=""><b>营销词</b></div>
+                                    <div class="m-keyword  f-clear display-flex">
+                                        <div v-for="(item,index) in context.promoList" class="f-left">
+                                            <a v-text="item.tag" v-on:click="context.selPromo(index);" v-bind:class="item.isActive?'cur':''"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="keywords-con-sel">
+                                    <div class="keywords-title display-flex align-center justify-center" style="text-align:center">
+                                        <!-- <i class="iconfont icon-excel"></i><b>类目词</b></div> -->
+                                        <img src="../../images/common/keywords-icon5.png" alt=""><b>类目词</b></div>
+                                    <div class="m-keyword f-clear display-flex">
+                                        <div v-for="(item,index) in context.otherList" class="f-left">
+                                            <a v-text="item.tag" v-on:click="context.selOther(index);" v-bind:class="item.isActive?'cur':''"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="">
+                        <div class="m-titlebox">
+                            <h2 class="u-title2 f-mgt16 f-mgb12">标题组合</h2>
+                        </div>
+                        <div class="keywords-con">
+                            <div class="keywords-title f-clear">
+                                <small>以关键词表为依据选择关键词组合长尾词填入下方，并生成商品标题（标题总字符数上限60）</small>
+                                <a class="u-button f-right" onclick="window.open('keywords.html')"><img src="../../images/common/gene-btn-icon.png" style="vertical-align: middle;margin-right: 6px;"/>关键词表</a>
+                            </div>
+                            <div class="keywords-box f-pd20">
+                                <div class="display-flex keyword-list-title">
+                                    <div class="">
+                                        <input type="text" style="width: 230px;" placeholder="品牌词" v-model="context.saveEntity.BrandWordDesc"
+                                            maxlength="60">
+                                    </div>
+                                    <div class="iconfont icon-jiahao"></div>
+                                    <div class="">
+                                        <input type="text" style="width: 230px;" placeholder="核心词" v-model="context.saveEntity.CoreWordDesc"
+                                            maxlength="60">
+                                    </div>
+                                    <div class="iconfont icon-jiahao"></div>
+                                    <div class="">
+                                        <input type="text" style="width: 230px;" placeholder="属性词" v-model="context.saveEntity.AttributeWordDesc"
+                                            maxlength="60">
+                                    </div>
+                                    <div class="iconfont icon-jiahao"></div>
+                                    <div class="">
+                                        <input type="text" style="width: 230px;" placeholder="营销词" v-model="context.saveEntity.MarketingWordDesc"
+                                            maxlength="60">
+                                    </div>
+                                    <div class="iconfont icon-jiahao"></div>
+                                    <div class="">
+                                        <input type="text" style="width: 230px;" placeholder="类目词" v-model="context.saveEntity.OtherWordDesc"
+                                            maxlength="60">
+                                    </div>
+                                </div>
+                                <div class="f-tac f-mgt20">
+                                    <a class="u-button primary" v-on:click="context.geneTitle();" v-text="context.geneBtnText" style="padding: 0 25px; height: 32px;">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 标题预览 -->
+                        <div class="keywords-con f-pd20 f-mgt20 preview-content-box">
+                            <div>预览：<br> 
+                                <div class="orgtitle f-tac" v-show="context.isLoadingShow">
+                                    <img src="../../images/common/loading.gif">
+                                </div>
+                                <div class="orgtitle f-tac" v-text="context.OrgWord">
+                                </div>
+                                <div class="f-tar f-mgt10">
+                                    <small><em v-text="context.getBlength(context.OrgWord)" style="font-style:normal;"></em>/60</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 商品图片优化 -->
+                <!-- <div class="item-livepp f-mgt20" v-if="false">
+                    <div class="m-titlebox">
+                        <h2 class="u-title"><em class="driver"></em>商品图片优化</h2>
+                    </div>
+                    <div class="f-mgt10">
+                        <ul class="pics-list display-flex">
+                            <li class="m-vcenter-hcenter" v-for="(item,index) in context.picList" v-bind:class="item.imgurl.length>0?'active':''">
+                                <div v-if="!item.imgurl.length>0" v-on:click="context.selCover(index);">
+                                    <span class="iconfont icon-jiahao"></span>
+                                    <p>上传主图{{index+1}}</p>
+                                </div>
+                                <img v-bind:src="context.imgurl + item.imgurl" v-if="item.imgurl.length>0">
+                                <i class="icon-closel iconfont" v-if="item.imgurl.length!=''" v-on:click="context.delCover(index);"></i>
+                                <div class="view" v-on:click="context.selCover(index);">
+                                    <div>
+                                        <span class="iconfont icon-jiahao"></span>
+                                        <p>重新上传主图</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div> -->
+                <div class="f-tac">
+                    <a class="u-button primary saveBtn" v-on:click="context.save">保存</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</body>
+
+</html>

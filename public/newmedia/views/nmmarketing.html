@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/china.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/nmmarketing.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">新媒体营销
+                    <!-- <i class="iconfont icon-layer"></i>新媒体营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>短视频制作与发布</span></a>
+                <a class="cur"><span>营销方案设计</span></a>
+                <!-- <a><span>营销活动方案</span></a> -->
+            </div>
+            <div class="m-stuconbox">
+                <!-- 新媒体营销策划 -->
+                <div class="item-nmedia">
+                    <!-- <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <td colspan="2">
+                                    <div class="m-titlebox">
+                                        <h2 class="u-title"><em class="driver"></em>营销方向制定</h2>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <div class="flex-con echart-item">
+                                        <div class="echart-item-hd">营销事件月度数量分布占比</div>
+                                        <div id="echartA" style="height:300px;width:100%;margin:0 auto;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>热点话题：</th>
+                                <td>
+                                    <div class="radio-checkbox-box">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.TopicList"
+                                                ><i class="u-radio" v-on:click="context.selLabel(index,1);"
+                                                    v-bind:class="context.saveEntity.Topic==index?'icon-radiosel':''"></i>
+                                                <span v-bind:id="'Topic'+index" v-text="item" v-on:click="context.selLabel(index,1);"></span>
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.hideTopic" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hideTopic"
+                                            v-bind:target="'Topic'+(context.TopicList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>行业标签：</th>
+                                <td>
+                                    <div class="radio-checkbox-box">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.LabelList"
+                                                >
+                                                <i class="u-radio" v-on:click="context.selLabel(index,2);"
+                                                    v-bind:class="context.saveEntity.Label==index?'icon-radiosel':''"></i>
+                                                <span v-bind:id="'Label'+index" v-text="item" v-on:click="context.selLabel(index,2);"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hideLabel" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hideLabel"
+                                                v-bind:target="'Label'+(context.LabelList.length-1)">
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                    </table> -->
+
+                    <div class="m-titlebox">
+                        <!-- <h2 class="u-title"><em class="driver"></em>用户分析</h2> -->
+                        <h2 class="u-title">用户分析</h2>
+                    </div>
+                    <div class="m-analysisbox">
+                        <div class="display-flex">
+                            <div class="flex-con echart-item" style="margin: 10px;">
+                                <div class="echart-item-hd">性别分布</div>
+                                <div style="min-height:220px;flex-direction: column;">
+                                    <div id="echartSex" style="height:200px;width:500px;margin:0 auto;"></div>
+                                    <div class="m-vcenter-hcenter f-pdtb20" class="m-vcenter-hcenter">
+                                        <a class="u-button primary" v-on:click="context.btnCreateChart(1);">去制图</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-con echart-item" style="margin: 10px;">
+                                <div class="echart-item-hd">用户年龄结构</div>
+                                <div style="min-height:220px;flex-direction: column;" class="m-vcenter-hcenter">
+                                    <div id="echartAge" style="height:200px;width:500px;margin:0 auto;"></div>
+                                    <div class="m-vcenter-hcenter f-pdtb20">
+                                        <a class="u-button primary" v-on:click="context.btnCreateChart(2);">去制图</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="display-flex">
+                            <div class="flex-con echart-item" style="margin: 10px ;">
+                                <div class="echart-item-hd">消费能力画像</div>
+                                <div style="min-height:220px;flex-direction: column;" class="m-vcenter-hcenter">
+                                    <div id="echartCons" style="height:200px;width:500px;margin:0 auto;"></div>
+                                    <div class="m-vcenter-hcenter f-pdtb20">
+                                        <a class="u-button primary" v-on:click="context.btnCreateChart(3);">去制图</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-con echart-item" style="margin: 10px;">
+                                <div class="echart-item-hd">消费对象分析</div>
+                                <div style="min-height:220px;flex-direction: column;" class="m-vcenter-hcenter">
+                                    <div id="echartObj" style="height:200px;width:500px;"></div>
+                                    <div class="m-vcenter-hcenter f-pdtb20">
+                                        <a class="u-button primary" v-on:click="context.btnCreateChart(4);">去制图</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="tdUserAnaysix" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th style="width:90px;">用户定位：</th>
+                                <td>
+                                    <div class="flex-con-wrapper f-pd20">
+                                        <div class="display-flex">
+                                            <div style="width:100px;"><span class="u-button default">性别</span></div>
+                                            <div class="radio-checkbox-box m flex1">
+                                                <ul class="display-flex">
+                                                    <li v-for="(item,index) in context.SexList">
+                                                        <i class="u-radio" v-on:click="context.selLabel(item,3);"
+                                                            v-bind:class="context.saveEntity.Sex==item?'icon-radiosel':''"></i>
+                                                        <span v-bind:id="'Sex'+index" v-text="item" v-on:click="context.selLabel(item,3);"></span>
+                                                    </li>
+                                                    <input type="hidden" v-model="context.hideSex" data-check="required:true"
+                                                        data-checkmsg="required:'请选择'" id="hideSex" v-bind:target="'Sex'+(context.SexList.length-1)">
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="display-flex f-mgt10">
+                                            <div style="width:100px;"><span class="u-button default">年龄</span></div>
+                                            <div class="flex1">
+                                                <p><small class="f-cgray">请选择占比排名TOP2</small></p>
+                                                <div class="radio-checkbox-box m">
+                                                    <ul class="display-flex">
+                                                        <li v-for="(item, index) in context.AgeList" :key="index">
+                                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item,1)"
+                                                                v-bind:class="context.isSelected(item,1)?'icon-checkboxsel':''"></i>
+                                                            <span v-bind:id="'Age'+index" v-text="item" v-on:click="context.selectMuilt(item,1)"></span>
+
+                                                        </li>
+                                                        <input type="hidden" v-model="context.hideAge" data-check="required:true"
+                                                            data-checkmsg="required:'请选择'" id="hideAge" v-bind:target="'Age'+(context.AgeList.length-1)">
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="display-flex f-mgt10">
+                                            <div style="width:100px;"><span class="u-button default">消费能力</span></div>
+                                            <div class="flex1">
+                                                <p><small class="f-cgray">请选择占比排名TOP2</small></p>
+                                                <div class="radio-checkbox-box m">
+                                                    <ul class="display-flex">
+                                                        <li v-for="(item, index) in context.SpendingPowerList" :key="index">
+                                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item,2)"
+                                                                v-bind:class="context.isSelected(item,2)?'icon-checkboxsel':''"></i>
+                                                            <span v-bind:id="'Spending'+index" v-text="item" v-on:click="context.selectMuilt(item,2)"></span>
+                                                        </li>
+                                                        <input type="hidden" v-model="context.hideSpending" data-check="required:true"
+                                                            data-checkmsg="required:'请选择'" id="hideSpending" v-bind:target="'Spending'+(context.SpendingPowerList.length-1)">
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="display-flex f-mgt10">
+                                            <div style="width:100px;"><span class="u-button default">典型群体</span></div>
+                                            <div class="flex1">
+                                                <p><small class="f-cgray">请选择最符合的三类群体</small></p>
+                                                <div class="radio-checkbox-box m">
+                                                    <ul class="display-flex">
+                                                        <li v-for="(item, index) in context.ColonyList" :key="index">
+                                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item,3)"
+                                                                v-bind:class="context.isSelected(item,3)?'icon-checkboxsel':''"></i>
+                                                            <span v-bind:id="'Colony'+index" v-text="item" v-on:click="context.selectMuilt(item,3)"></span>
+                                                        </li>
+                                                        <input type="hidden" v-model="context.hideColony" data-check="required:true"
+                                                            data-checkmsg="required:'请选择'" id="hideColony" v-bind:target="'Colony'+(context.ColonyList.length-1)">
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <td colspan="2">
+                                    <div class="m-titlebox">
+                                        <!-- <h2 class="u-title"><em class="driver"></em>营销方案主题策划</h2> -->
+                                        <h2 class="u-title">营销方案主题策划</h2>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width:100px;">营销主题：</th>
+                                <td>
+                                    <input type="text" v-model="context.saveEntity.MarketThemes" maxlength="20"
+                                        data-check="required:true" data-checkmsg="required:'不能为空'">
+                                    <small class="f-cgray">{{context.saveEntity.MarketThemes.length}}/20</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width:100px;">营销目标：</th>
+                                <td>
+                                    <div class="radio-checkbox-box m">
+                                        <ul class="display-flex">
+                                            <li v-for="(item, index) in context.ObjectivesList" :key="index">
+                                                <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item,4)"
+                                                    v-bind:class="context.isSelected(item,4)?'icon-checkboxsel':''"></i>
+                                                <span v-bind:id="'Objective'+index" v-text="item" v-on:click="context.selectMuilt(item,4)"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hideObjective" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hideObjective" v-bind:target="'Objective'+(context.ObjectivesList.length-1)">
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width:100px;">内容形式：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col6">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.ContentTypeList">
+                                                <i class="u-radio" v-on:click="context.selLabel(item,4);" v-bind:class="context.saveEntity.ContentForm==item?'icon-radiosel':''"></i>
+                                                <span v-bind:id="'Content'+index" v-text="item" v-on:click="context.selLabel(item,4);"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hideContent" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hideContent" v-bind:target="'Content'+(context.ContentTypeList.length-1)">
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                                <th style="width:100px;">方案执行流程：</th>
+                                <td>
+                                    <p><small class="f-cgray">请在输入框中输入数字1-8，进行排序</small></p>
+                                    <div class="display-flex col4 container-pos">
+                                        <div v-for="(item,index) in context.ProcessList" :key="index">{{item}}<input
+                                                type="text"
+                                                data-check="required:true,numberall:true,pint:true,maxvalue:8"
+                                                v-model="context.ProcessIndexs[index]" style="width:50px;"
+                                                class="f-tac">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr> -->
+                        </tbody>
+                    </table>
+                    <div class="m-titlebox">
+                        <h2 class="u-title" style="padding-left: 5px;">营销推广策划</h2>
+                        <!-- <h2 class="u-title" style="padding-left: 5px;"><em class="driver"></em>营销推广策划</h2> -->
+                    </div>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th style="width:120px;">免费推广渠道：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col7">
+                                        <ul class="display-flex festivallist">
+                                            <li v-for="(item, index) in context.FreeChannelList" :key="index">
+                                                <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item,5)"
+                                                    v-bind:class="context.isSelected(item,5)?'icon-checkboxsel':''"></i>
+                                                <span v-bind:id="'FreeChanne'+index" v-text="item" v-on:click="context.selectMuilt(item,5)"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hideFreeChannel" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hideFreeChannel" v-bind:target="'FreeChanne'+(context.FreeChannelList.length-1)">
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width:120px;">付费推广渠道：</th>
+                                <td id="hidePaymentChannelDiv">
+                                    <div class="radio-checkbox-box">
+                                        <ul class="display-flex border-box-feechannel">
+                                            <li v-for="(item, index) in context.PaymentChannelList" v-bind:class="item.isSel?'active':''"
+                                                v-bind:id="'PaymentChannel'+index">
+                                                <div>
+                                                    <i v-on:click="context.selectMuilt(item.channelName,6)" class="u-checkbox"
+                                                    v-bind:class="context.isSelected(item.channelName,6)?'icon-checkboxsel':''"></i>
+                                                    <img v-bind:src="context.formatImage(index)">
+                                                    <span v-text="item.channelName"></span>
+                                                   
+                                                </div>
+                                                <dl>
+                                                    <dt>平均成本：</dt>
+                                                    <dd><span v-text="item.rate+'元/单次曝光'"></span></dd>
+                                                </dl>
+                                                <dl>
+                                                    <dt>用户转化率：</dt>
+                                                    <dd><span v-text="item.value+'%'"></span></dd>
+                                                </dl>
+                                                <dl>
+                                                    <dt>推广预算(元)：</dt>
+                                                    <dd>
+                                                        <input type="text" style="width: 70px;" maxlength="5"
+                                                            v-model="item.budget"
+                                                            v-bind:data-check="context.isSelected(item.channelName,6)?'required:true,minvalue:0,maxvalue:99999,pint:true':''">
+                                                    </dd>
+                                                </dl>
+                                            </li>
+                                            <input type="hidden" v-model="context.hidePaymentChannel" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hidePaymentChannel" v-bind:target="'PaymentChannel'+(context.PaymentChannelList.length-1)">
+                                        </ul>
+                                    </div>
+
+                                    <!-- <div class="radio-checkbox-box m">
+                                        <ul class="display-flex">
+                                            <li v-for="(item, index) in context.PaymentChannelList" :key="index">
+                                                <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(index,6)"
+                                                    v-bind:class="context.isSelected(index,6)?'icon-checkboxsel':''"></i>
+                                                <span v-bind:id="'PaymentChannel'+index" v-text="item.name" v-on:click="context.selectMuilt(index,6)"></span>
+                                            </li>
+                                            <input type="hidden" v-model="context.hidePaymentChannel" data-check="required:true"
+                                                data-checkmsg="required:'请选择'" id="hidePaymentChannel" v-bind:target="'PaymentChannel'+(context.PaymentChannelList.length-1)">
+                                        </ul>
+                                    </div> -->
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="prodrelease.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.comfirmNext()">保存</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</body>
+
+</html>

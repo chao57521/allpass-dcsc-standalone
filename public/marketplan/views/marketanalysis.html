@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/marketanalysis.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>网店营销策划方案 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店营销策划方案
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a class="cur"><span>市场环境分析</span></a>
+                <a><span>商品潜力分析</span></a>
+                <a><span>网店促销设计</span></a>
+                <a><span>网店推广策划</span></a>
+                <a><span>费用预算制定</span></a>
+            </div>
+            <div class="m-stuconbox" id="tbForm">
+                <!-- 网店描述 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox" style="margin-bottom: 7px;">
+                        <h2 class="u-title">网店基本情况描述</h2>
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform f-mglr10">
+                        <tbody>
+                            <tr>
+                                <td width="80">网店名称：</td>
+                                <td><input type="text" style="width: 350px;" placeholder="请输入" maxlength="20" v-model="context.saveEntity.ShopName"
+                                        data-check="required:true" data-checkmsg="required:'不能为空'"> <small class="f-cgray in-input"><label v-text="context.saveEntity.ShopName.trim().length"></label>/20</small></td>
+                            </tr>
+                            <tr>
+                                <td width="80">经营类目：</td>
+                                <td>
+                                    <ap-select id="selBusinessCategory" swidth="343px" btnstyle="z-index: 1500"
+                                        v-bind:itemcallback="context.btnBusinessCategory"></ap-select>
+                                    <input type="hidden" v-model="context.saveEntity.BusinessCategory" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hidBusinessCategory" target="selBusinessCategory">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="80">网店类别：</td>
+                                <td>
+                                    <div class="radio-checkbox-box col5">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.shopCategoryList" v-on:click="context.btnShopCategory(item.text)">
+                                                <i class="u-radio" v-bind:class="context.saveEntity.ShopCategory==item.text?'icon-radiosel re-icon-radiosel':''"></i><span
+                                                    v-bind:id="'shopCategory'+index" v-text="item.text" :class="context.saveEntity.ShopCategory==item.text?'radiosel-span':''"></span>
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveEntity.ShopCategory" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidShopCategory" v-bind:target="'shopCategory'+(context.shopCategoryList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>主营商品：</td>
+                                <td>
+                                    <div class="radio-checkbox-box m">
+                                        <ul class="display-flex">
+                                            <li v-for="(item,index) in context.mainCommodityList" v-on:click="context.btnMainCommodity(item)"><i
+                                                    class="u-checkbox" v-bind:class="context.saveEntity.MainCommodity.indexOf(item)>-1?'icon-checkboxsel':''"></i><span
+                                                    v-bind:id="'product'+index" v-text="item" :class="context.saveEntity.MainCommodity.indexOf(item)>-1?'checkboxsel-span':''"></span></li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveEntity.MainCommodity" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidMainCommodity" v-bind:target="'product'+(context.mainCommodityList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 资金基础规划 -->
+                <div class="item-livepp f-mgt20">
+                    <div class="m-titlebox f-clear">
+                        <h2 class="u-title f-left">资金基础规划</h2>
+                        <!-- <p class="f-tip f-cgray f-left f-mgl20"><i class="iconfont icon-tishi"></i> <small>一般而言，采购预算应占总投入资金60%-70%，推广预算不超过总资金30%，其他预算作为备用金应占总资金5%左右，输入数值保留整数。</small></p> -->
+                    </div>
+                    <div class="swot f-clear f-mglr15">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-table table-border f-mgt5">
+                            <thead>
+                                <tr>
+                                    <th width="">费用总项目</th>
+                                    <th width="200">费用占比（%）</th>
+                                    <th width="200">预估费用（万元）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item,index) in context.budgetList">
+                                    <td class="f-tal"><span v-text="item.BudgetName"></span></td>
+                                    <td><input type="text" v-model="item.FeeRate" placeholder="请输入" maxlength="8"
+                                            data-check="required:true,int:true,minvalue:0,maxvalue:100" v-on:keyup="context.bindBudgetScore()"></td>
+                                    <td>
+                                        {{item.EstimatedFee==''?'--':item.EstimatedFee}}
+                                        <!-- <input type="text" v-model="item.EstimatedFee" 
+                                            placeholder="请输入数值，保留小数点后两位" maxlength="8" data-check="required:true,intordouble:true,minvalue:0,maxvalue:9999.99"> -->
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="f-tar f-mgt10"><span>费用总计：<b v-text="context.totalBudget==''?'--':context.totalBudget"></b>万元</span></div>
+                    </div>
+                    <div class="f-mgt20 f-tac">
+                        <a class="u-button primary" v-on:click="context.btnSave()">保存</a>
+                    </div>
+                </div>
+                <!-- 市场SWOT 分析 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox f-clear f-mgt20 f-mgb16" style="overflow: hidden;">
+                        <h2 class="u-title f-left">市场SWOT分析</h2>
+                        <div class="f-tip f-left f-cgray f-mgl20"><i class="iconfont icon-tishi"></i> <small>请将SWOT分析维度添加至对应位置。</small></div>
+                    </div>
+                    <div class="swot f-clear display-flex">
+                        <div class="swot-item f-left " v-for="(item,index) in context.swotList">
+                            <div class="swot-title swot-title1 re-swot-title" v-bind:class="'swot-title'+(index+1)"><span v-text="item.title"></span></div>
+                            <div class="swot-body display-flex f-mgt10 re-swot-body">
+                                <div class="m-vcenter-hcenter f-mgt15" style="display:none" v-show="item.data.length==0"
+                                    style="width:100%;">
+                                    <div style="position: absolute;left: 50%;text-align: center;transform: translate(-50%);">
+                                        <div class="m-nodata s"></div>
+                                        <a class="u-button default" style="margin-top:20px;" v-on:click="context.btnSwotAnalysis(index);">+ 添加</a>
+                                    </div>
+                                </div>
+                                <div class="m-tag " v-show="item.data.length>0">
+                                    <div>
+                                        <a v-for="(val,vindex) in item.data">
+                                            <label v-bind:title="val" class="f-toe w230" v-text="val.length>15?val:val"></label>
+                                            <i class="icon-closel iconfont" v-on:click="context.btnDelSwot(index,vindex);"></i>
+                                        </a>
+                                        <a class="u-button default" v-on:click="context.btnSwotAnalysis(index);" v-show="item.data.length <=4?true:false"
+                                            style="display:inline-block ;">+ 添加</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSaveNext()">保存并下一步</a>
+                </div>
+            </div>
+    </form>
+</body>
+
+</html>

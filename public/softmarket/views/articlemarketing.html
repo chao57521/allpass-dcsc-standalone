@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/china.js?v=' + sessionStorage.version + '"><\/script>')
+
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/articlemarketing.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <style>
+        .el-cascader__dropdown{z-index: 200100!important;}
+    </style>
+
+
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>软文营销 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">软文营销
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a class="cur"><span>目标用户分析</span></a>
+                <a><span>软文策划</span></a>
+                <a><span>软文创作与发布</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <!-- 目标用户分析 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox" style="margin-bottom: 7px;">
+                        <h2 class="u-title">目标用户分析</h2>
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform re-ap-tableform">
+                        <tbody>
+                            <tr>
+                                <tr>
+                                    <th>
+                                        <p class="tr-head f-mgb16">搜索范围确定：</p>
+                                        <p class="tr-subheader">请通过选择商品类目确定搜索范围</p>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <!-- <th width="120">搜索范围确定：</th> -->
+                                    <td style="padding-top: 0; padding-bottom: 3px;">
+                                        <!-- <p class="f-cgray">请通过选择商品类目确定搜索范围</p> -->
+                                        <div class="block">
+                                            <el-cascader v-model="context.value" v-bind:options="context.options"
+                                                v-on:change="context.handleChange"></el-cascader>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tr>
+                            
+                            <tr>
+                                <tr><th><p class="tr-head">人群属性描述：</p></th></tr>
+                                <tr>
+                                    <!-- <th>人群属性描述：</th> -->
+                                    <td>
+                                        <!-- <p class="f-cgray">请根据搜索指数图表描述人群年龄及性别属性</p> -->
+                                        <div class="flex-con flex-con-wrapper display-flex">
+                                            <div class="f-pd20 border-right flex1">
+                                                <p>请根据图表内容计算各年龄层人群占比，填写在下表中。(结果四舍五入，保留两位小数)</p>
+                                                <!-- <table class="ap-table table-border f-mgt5">
+                                                    <thead>
+                                                        <th width="50%">年龄段</th>
+                                                        <th>人群占比（%）</th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="(item,index) in context.saveEntity.ageList">
+                                                            <td v-text="context.formatAgeContent(index)"></td>
+                                                            <td><input type="text" style="width:200px;margin:0 auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                   
+                                                </table> -->
+                                                <div class="age-list">
+                                                    <dl v-for="(item,index) in context.saveEntity.ageList">
+                                                        <dt v-text="context.formatAgeContent(index)"></dt>
+                                                        <dd>
+                                                            <input type="text" laydire="3" style="width:200px;margin:0 auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value"><label style="margin-left: 4px;">%</label>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                                <div class="f-mgt10" style="display: flex;align-items:center;">
+                                                    <span>人群年龄分布主要集中在&nbsp;&nbsp;</span>
+                                                    <ap-select laydire="1" id="selStatus1" swidth="100px" btnstyle="z-index: 1000;"
+                                                            v-bind:itemcallback="context.selClick1"></ap-select>
+                                                        <input type="hidden" v-model="context.secType1"
+                                                            data-check="required:true" data-checkmsg="required:'请选择'"
+                                                            class="allpass-input-regular" id="hidSel1" target="selStatus1">
+                                                    、
+                                                    <ap-select laydire="1" id="selStatus2" swidth="100px" btnstyle="z-index: 1000"
+                                                            v-bind:itemcallback="context.selClick2"></ap-select>
+                                                        <input type="hidden" v-model="context.secType2"
+                                                            data-check="required:true" data-checkmsg="required:'请选择'"
+                                                            class="allpass-input-regular" id="hidSel2" target="selStatus2">
+                                                    <span>&nbsp;&nbsp;这两个年龄段。</span>
+                                                </div>
+                                            </div>
+                                            <div class="echart-item re-echart-item re-echart-itemA">
+                                                <div class="echart-item-hd">年龄分布</div>
+                                                <div id="echartA" style="height:340px;width:600px;margin:0 auto;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex-con flex-con-wrapper display-flex f-mgt20">
+                                            <div class="f-pd20 border-right flex1" style="width:628px;">
+                                                <p class="f-cgray">请根据图表内容计算各性别人群占比，填写在下表中。(结果四舍五入，保留两位小数)</p>
+                                                <!-- <table class="ap-table table-border f-mgt5" style="width:482px;">
+                                                    <thead>
+                                                        <th width="50%">年龄段</th>
+                                                        <th>人群占比（%）</th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="(item,index) in context.saveEntity.sexList">
+                                                            <td v-text="context.formatSexContent(index)"></td>
+                                                            <td><input type="text" style="width:200px;margin:0 auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table> -->
+                                                <div class="age-list">
+                                                    <dl v-for="(item,index) in context.saveEntity.sexList">
+                                                        <dt v-text="context.formatSexContent(index)"></dt>
+                                                        <dd>
+                                                            <input laydire="3" type="text" style="width:200px;margin:0 auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value"><label style="margin-left: 4px;">%</label>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                                <div class="f-mgt10" style="display: flex;align-items:center;">
+                                                    <span>性别占比也存在差异，其中 </span>&nbsp;&nbsp;
+                                                    <ap-select laydire="1" id="selStatus3" swidth="100px" btnstyle="z-index: 1000"
+                                                            v-bind:itemcallback="context.selClick3"></ap-select>
+                                                        <input type="hidden" v-model="context.secType3"
+                                                            data-check="required:true" data-checkmsg="required:'请选择'"
+                                                            class="allpass-input-regular" id="hidSel3" target="selStatus3">
+                                                    <span>&nbsp;&nbsp;占比略高。</span>
+                                                </div>
+                                            </div>
+                                            <div class="echart-item re-echart-item re-echart-itemB">
+                                                <div class="echart-item-hd">性别分布</div>
+                                                <div id="echartB" style="height:200px;width:500px;margin:0 auto;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tr>
+                            <tr>
+                                <tr> 
+                                    <th>
+                                        <p class="tr-head"> 地域分布描述：</p>
+                                    </th>
+                                </tr>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex-con flex-con-wrapper display-flex">
+                                        <div class="f-pd20 border-right flex1">
+                                            <div>
+                                                <p>请根据图表内容计算各地域人群占比，填写在下表中。(结果四舍五入，保留两位小数)</p>
+                                                <!-- <table class="ap-table table-border f-mgt5">
+                                                    <thead>
+                                                        <th width="150">地域</th>
+                                                        <th v-for="(item,index) in context.saveEntity.areaList" v-text="item.text"></th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>人群占比（%）</td>
+                                                            <td v-for="(item,index) in context.saveEntity.areaList">
+                                                                <input type="text" style="width:90px;margin:0 auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table> -->
+                                                <div class="age-list">
+                                                    <dl v-for="(item,index) in context.saveEntity.areaList">
+                                                        <dt  v-text="item.text"></dt>
+                                                        <dd>
+                                                            <input type="text" laydire="3" style="width: 200px; margin: 0px auto;" maxlength="5" data-check="required:true,minvalue:0,maxvalue:100,intordouble:true" v-model="item.value"><label style="margin-left: 4px;">%</label>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="f-mgt10">地域分布结果显示东西区域差异较大，人群占比最高的前三名区域依次为
+                                                <ap-input id="province1" autocomplete="off" type="text" style="width: 80px" maxlength="5"
+                                                    checkmsg="required:'不能为空'" validate="required:true"></ap-input>、
+                                                <ap-input laydire="3" autocomplete="off" id="province2" type="text" style="width: 80px" maxlength="5"
+                                                    checkmsg="required:'不能为空'" validate="required:true"></ap-input>、
+                                                <ap-input laydire="3" autocomplete="off" id="province3" type="text" style="width: 80px" maxlength="5"
+                                                    checkmsg="required:'不能为空'" validate="required:true"></ap-input>。
+                                            </div>
+                                        </div>
+                                        <!-- <p class="f-cgray">请根据搜索指数图表描述人群地域分布</p> -->
+                                        <div class="echart-item re-echart-item re-echart-itemD">
+                                            <div class="echart-item-hd">地域分布</div>
+                                            <!-- <div class="m-rect-tabs f-mgt20">
+                                                <a v-bind:class="context.tabLocationType==1?'cur':''"
+                                                    v-on:click="context.tabLocationClick(1);">省份</a>
+                                                <a v-bind:class="context.tabLocationType==2?'cur':''"
+                                                    v-on:click="context.tabLocationClick(2);">区域</a>
+                                            </div> -->
+                                            <div>
+                                                <!-- 省份 -->
+                                                <!-- <div v-show="context.tabLocationType==1">
+                                                    <div id="echartC" style="width:1000px;height:400px; margin: 0 auto;">
+                                                    </div>
+                                                </div> -->
+                                                <!-- 区域 -->
+                                                <div>
+                                                    <div id="echartD" style="width:600px;height:400px; margin: 0 auto;">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.save()">保存并下一步</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

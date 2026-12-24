@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+   
+<script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/liveplan.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+   
+</head>
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header> 
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">直播销售
+                    <!-- <i class="iconfont icon-layer"></i>直播营销 -->
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>     
+        <!--头部结束-->
+        <div class="g-content">   
+            <div class="m-steptab f-clear  re-steptab">
+                <a class="cur"><span>直播营销方案</span></a> 
+                <a><span>营销活动策划</span></a> 
+                <a><span>直播录制执行</span></a> 
+            </div> 
+            <div class="m-stuconbox">                        
+                <div class="m-titlebox f-mgb12">
+                    <div class="u-title">直播开场策划</div>                              
+                    <!-- <div class="u-title"><em class="driver"></em>直播开场策划</div>                               -->
+                </div> 
+                <p class="f-cgray"><i class="icon-tishi iconfont" style="vertical-align: middle;"></i><small>请为下列直播开场核心内容选择恰当的话术。</small> </p>
+                <div class="replay-container display-flex">
+                    <div class="replay-item" v-for="(item,index) in context.openPlanList" v-bind:class="item.ChooseBasicOpenPlanID?'h250':''">
+                        <div class="replay-header f-tac">
+                            <span v-text="item.Title"></span>
+                        </div>
+                        <div class="replay-body">
+                            <div class="f-tac f-mgt20" v-show="!item.ChooseBasicOpenPlanID">
+                                <a class="u-button default" 
+                                   v-on:click="context.chooseOpenPlannType(item.OpenPlannType);"
+                                >选择</a>
+                            </div>
+                            <div v-show="item.ChooseBasicOpenPlanID" v-text="item.OptionContent">
+                            </div>
+                            <div class="f-tac f-mgt20 button-bottom" v-show="item.ChooseBasicOpenPlanID">
+                                <a class="u-button default" 
+                                   v-on:click="context.chooseOpenPlannType(item.OpenPlannType);"
+                                >重新选择</a>
+                            </div>
+                        </div>
+                    </div>                      
+                </div>
+                <div class="m-titlebox f-mgt20 f-mgb12">
+                    <div class="u-title">商品讲解策划</div>                              
+                    <!-- <div class="u-title"><em class="driver"></em>商品讲解策划</div>                               -->
+                </div> 
+                <p class="f-cgray"><i class="icon-tishi iconfont" style="vertical-align: middle;"></i><small>请为商品讲解流程策划正确的环节，并撰写讲解话术。</small> </p>
+                <div class="f-tac f-pd20 f-lightpurple f-mgt10 button-title-bar">
+                    <a v-if="item.ExpType!=1" v-on:click="context.addExpType(item.ExpType)" v-bind:class="{'u-button':true,'primary':item.isChoose==2,'gray':item.isChoose==1}" v-for="(item,index) in context.ProductExpPlanExpTypeList">+<span v-text="item.title"></span></a>    
+                </div>
+                <div class="f-mgt10"> 
+                    <div class="steps-v2">
+                        <ul>
+                            <li v-bind:key="item.ProductExpPlanID" v-for="(item,index) in context.PlanExpTypeList">                                
+                                <i class="u-cirle"></i>
+                                <div class="f-mgt10">                                    
+                                    <div class="talkcon">
+                                        <div class="step-name f-clear">
+                                            <div class="f-left"><b v-text="context.getExpTypeName(item.ExpType)"></b></div>
+                                            <div class="operate f-left">
+                                                    <a v-on:click="context.move(1,item.ExpType)" v-if="index>1" class="f-mgl16"><i class="icon-shangyi"></i></a>
+                                                    <a v-on:click="context.move(2,item.ExpType)" v-if="index>0&&index<context.PlanExpTypeList.length-1"  class="f-mgl16"><i class="icon-xiayi"></i></a>      
+                                                    <a v-on:click="context.saveExpPlan(index)"  class="f-mgl16"><i class="iconfont icon-baocun1"></i></a>                                      
+                                            </div>
+                                            <div v-if="index>0" class="f-right">
+                                                    <a v-on:click="context.remove(item.ExpType)" class="f-cred"><i class="icon-shanchu iconfont"></i></a>
+                                                </div>
+                                        </div>
+                                        <textarea rows="3" style="width:100%;" maxlength="200" v-model="item.ExpContent" v-bind:placeholder="'请编辑'+context.getExpTypeName(item.ExpType)+'话术'"></textarea><small class="f-mgl5"><label v-text="item.ExpContent.length"></label>/200</small>
+                                    </div>                                   
+                                </div>                            
+                            </li>
+                            
+                        </ul>
+                    </div>  
+                </div> 
+                <div class="m-titlebox f-mgt20 f-mgb16">
+                    <div class="u-title">直播结尾策划</div>                              
+                    <!-- <div class="u-title"><em class="driver"></em>直播结尾策划</div>                               -->
+                </div> 
+                <table>
+                    <tbody>
+                        <tr>
+                            <th width="80" class="f-vt">控场技巧：</th>
+                            <td class="f-pd16">
+                                <div class="controlskill">
+                                    <ul class="f-clear">
+                                        <li  v-for="(item,index) in context.ControlTechniques"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckOne(item.BasicPlanEndID)}"
+                                            v-on:click="context.checkOne(item.BasicPlanEndID)"></i><span v-text="item.EndContent" v-bind:id="'PlanEntity'+index"></span></li>
+                                     
+                                    </ul>
+                                    <!-- <input id="hidPlanEntity" type="hidden" v-model="context.ControlTechniquesIDsStr" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideplat" v-bind:target="'PlanEntity'+(context.ControlTechniques.length-1)"> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="f-mgt20">
+                            <th width="80" class="f-vt">结尾话术：</th>
+                            <td>
+                               <div class="f-mgt10">
+                                    <a class="u-button primary" v-on:click="context.endingClick();" v-text="context.EndScriptID?'重新选择':'选择'"></a>
+                               </div>
+                               <div v-text="context.EndContent" class="f-mgt10 endingscript"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.save">保存并下一步</a>
+                </div> 
+
+            </div>  
+        </div>
+    </form>
+  
+
+</body>
+</html>

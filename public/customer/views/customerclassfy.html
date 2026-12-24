@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+            
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/customerclassfy.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">客户服务与管理 / 客户分类与沟通话术选择
+                    <!-- <i class="iconfont icon-layer"></i> 客户服务与管理 / 客户分类与沟通话术选择 -->
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-stuconbox">
+                <div class="m-titlebox">
+                    <!-- <h2 class="u-title"><em class="driver"></em>客户分类与沟通话术选择 -->
+                    <h2 class="u-title">客户分类与沟通话术选择
+                        <small class="f-mgl10" style="font-size: 14px;color: rgba(107, 109, 112, 1);">R-Recency，代表最近一次消费时间与当前时间的间隔</small>
+                        <small class="f-mgl10" style="font-size: 14px;color: rgba(107, 109, 112, 1);">F-Frequency，代表消费频率</small>
+                        <small class="f-mgl10" style="font-size: 14px;color: rgba(107, 109, 112, 1);">M-Monetary，代表消费金额</small>
+                    </h2>
+                </div>
+                <div class="f-mgt20">
+                    <table class="ap-table content-left">
+                        <thead>
+                            <tr>
+                                <th width="150" style="padding-left: 27px;">客户ID</th>
+                                <th width="100">R</th>
+                                <th width="100">F</th>
+                                <th width="100">M</th>
+                                <!-- <th>会员分类</th> -->
+                                <th>沟通话术</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.list">
+                                <td v-text="item.CustomerID" style="padding-top: 18px;padding-bottom: 18px;"></td>
+                                <td v-text="item.CustomerR" style="padding-top: 18px;padding-bottom: 18px;"></td>
+                                <td v-text="item.CustomerF" style="padding-top: 18px;padding-bottom: 18px;"></td>
+                                <td v-text="item.CustomerM" style="padding-top: 18px;padding-bottom: 18px;"></td>
+                                <!-- <td>
+                                    <select v-on:change="context.btnAutoReplayclassifyName($event,index)">
+                                        <option v-for="(item_2,index_2) in context.classifyNameList" 
+                                        v-bind:value="item_2.value" 
+                                        v-text="item_2.text"
+                                        v-bind:selected="item.ClassifyNameUser==item_2.value"></option>
+                                    </select>
+                                </td> -->
+                                <td>
+                                    <select v-on:change="context.btnAutoReplaymarketName($event,index)" style="width: 870px;">
+                                        <option v-for="(item_2,index_2) in context.marketNameList" 
+                                        v-bind:value="item_2.value" 
+                                        v-text="item_2.text"
+                                        v-bind:selected="item.MarketNameUser==item_2.value"></option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="f-mgt20 f-tac">
+                        <a class="u-button primary" v-on:click="context.btnSave()">保存</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/animate.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/setplat.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd">
+            <div class="m-formbox promp-layer">
+                <div class="f-clear">
+                    <div class="f-right">
+                        <a><a class="u-button primary" v-on:click="context.viewPlatFlow();"
+                                v-text="context.isPlatFlowShow?'关闭平台流量':'查看平台流量'"></a>
+                    </div>
+                </div>
+                <div>
+                    <table width="100%" border="1" class="m-tableform border f-mgt20">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center" class="bg-title">PC端</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="f-pd20">
+                                        <h3>淘宝站内</h3>
+                                        <div class="promo-switch">
+                                            <span>搜索推广</span>
+                                            <span class="promo-default">投放</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="f-pd20">
+                                        <h3>淘宝站外</h3>
+                                        <div class="promo-switch">
+                                            <span>搜索推广</span>
+                                            <span class="promo-set-switch">
+                                                <em v-bind:class="!context.PcOutside?'active':''">不投放</em>
+                                                <label class="u-switch" v-bind:class="context.PcOutside?'on':''"
+                                                    v-on:click="context.switchClick(1);"><i></i></label>
+                                                <em v-bind:class="context.PcOutside?'active':''">投放</em>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table width="100%" border="1" class="m-tableform border f-mgt20">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center" class="bg-title">移动端</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="f-pd20">
+                                        <h3>淘宝站内</h3>
+                                        <div class="promo-switch">
+                                            <span>&nbsp;</span>
+                                            <span class="promo-set-switch">
+                                                <em v-bind:class="!context.MbInside?'active':''">不投放</em>
+                                                <label class="u-switch" v-bind:class="context.MbInside?'on':''"
+                                                    v-on:click="context.switchClick(2);"><i></i></label>
+                                                <em v-bind:class="context.MbInside?'active':''">投放</em>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="f-pd20">
+                                        <h3>淘宝站外</h3>
+                                        <div class="promo-switch">
+                                            <span>&nbsp;</span>
+                                            <span class="promo-set-switch">
+                                                <em v-bind:class="!context.MbOutside?'active':''">不投放</em>
+                                                <label class="u-switch" v-bind:class="context.MbOutside?'on':''"
+                                                    v-on:click="context.switchClick(3);"><i></i></label>
+                                                <em v-bind:class="context.MbOutside?'active':''">投放</em>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 查看平台流量 -->
+                <transition name="fade">
+                    <div class="viewareaflow display-flex" v-show="context.isPlatFlowShow"
+                        v-bind:class="context.isPlatFlowShow?'fadeInDown':'fadeOutUp'">
+                        <div id="echartA" style="width:1200px;height:500px;margin:0 auto;"></div>
+                    </div>
+                </transition>
+            </div>
+        </div>
+        <div class="m-bottom-pop f-tac border-top">
+            <ap-button id="cancelBtn" classname="u-button default" v-on:click.native="context.cancelBut">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.saveBut">
+                保存</ap-button>
+        </div>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/selection.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">跨境店铺选品
+                    <!-- <i class="iconfont icon-layer"></i>跨境店铺选品 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <div class="m-ruralcommerce f-pd20 f-mgl20" id="tableform">
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>商品搜索热度分析</div> -->
+                    <div class="u-title f-left">商品搜索热度分析</div>
+                </div>
+                <div class="f-mgt10 display-flex crossstore">
+                    <div class="echart-item flex1">
+                        <div class="m-layertab f-clear">
+                            <a class="layertab" v-bind:class="context.currentHotConutry=='俄罗斯'?'cur':''" v-on:click="context.btnSearchHot('俄罗斯');">俄罗斯</a>
+                            <a class="layertab" v-bind:class="context.currentHotConutry=='美国'?'cur':''" v-on:click="context.btnSearchHot('美国');">美国</a>
+                            <a class="layertab" v-bind:class="context.currentHotConutry=='英国'?'cur':''" v-on:click="context.btnSearchHot('英国');">英国</a>
+                            <a class="layertab" v-bind:class="context.currentHotConutry=='巴西'?'cur':''" v-on:click="context.btnSearchHot('巴西');">巴西</a>
+                        </div>
+                        <div>
+                            <div id="echartA" style="height:280px;width:100%;margin:0 auto;"></div>
+                        </div>
+                    </div>
+                    <div class="f-mgl20 w400">
+                        <p>将目标国家排名前五名的热搜商品填写在下方输入框中。</p>
+                        <div class="ranklist f-mgt20">
+                            <dl><dt>1</dt>
+                                <dd><input type="text" v-model="context.hotSearch1" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>2</dt>
+                                <dd><input type="text" v-model="context.hotSearch2" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>3</dt>
+                                <dd><input type="text" v-model="context.hotSearch3" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>4</dt>
+                                <dd><input type="text" v-model="context.hotSearch4" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>5</dt>
+                                <dd><input type="text" v-model="context.hotSearch5" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>商品销售市场分析</div> -->
+                    <div class="u-title f-left">商品销售市场分析</div>
+                </div>
+                <div class="f-mgt10 display-flex crossstore">
+                    <div class="echart-item flex1">
+                        <div class="m-layertab f-clear">
+                            <a class="layertab"  v-bind:class="context.currentSaleContry=='俄罗斯'?'cur':''" v-on:click="context.btnSaleMarket('俄罗斯');">俄罗斯</a>
+                            <a class="layertab" v-bind:class="context.currentSaleContry=='美国'?'cur':''" v-on:click="context.btnSaleMarket('美国');">美国</a>
+                            <a class="layertab" v-bind:class="context.currentSaleContry=='英国'?'cur':''" v-on:click="context.btnSaleMarket('英国');">英国</a>
+                            <a class="layertab" v-bind:class="context.currentSaleContry=='巴西'?'cur':''" v-on:click="context.btnSaleMarket('巴西');">巴西</a>
+                        </div>
+                        <a class="download" v-on:click="context.btnDownLoad()"><i class="iconfont icon-xiazai"></i>数据下载</a>
+                        <div>
+                            <div class="f-pd20 f-clear">
+                                <small class="f-cgray f-left">圈的大小表现销售热度: 圈越大，该产品销售量越高</small>
+                                <div class="f-right display-flex competive-list">
+                                    <small>竞争力小</small>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <small>竞争力大</small>
+                                </div>
+                            </div>
+                            <div id="echartB" style="height:300px;width:100%;margin:0 auto;"></div>
+                        </div>
+                    </div>
+                    <div class="f-mgl20 w400">
+                        <p>综合考虑竞争与销量，将你认为表现最好的前五名商品填在下方输入框。</p>
+                        <div class="ranklist f-mgt20">
+                            <dl><dt>1</dt>
+                                <dd><input type="text" v-model="context.saleMarket1" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>2</dt>
+                                <dd><input type="text" v-model="context.saleMarket2" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>3</dt>
+                                <dd><input type="text" v-model="context.saleMarket3" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>4</dt>
+                                <dd><input type="text" v-model="context.saleMarket4" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            <dl><dt>5</dt>
+                                <dd><input type="text" v-model="context.saleMarket5" data-check="required:true"
+                                        maxlength="20" placeholder="请输入"></dd>
+                            </dl>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>选品结果</div> -->
+                    <div class="u-title f-left">选品结果</div>
+                </div>
+                <div class="crossstore">
+                    综合考虑商品搜索热度以及商品销售市场分析结果，决定最终销售的三类商品是<input type="text" v-model="context.selectionResult1" data-check="required:true"
+                        maxlength="20" placeholder="请输入">、<input type="text" v-model="context.selectionResult2"
+                        data-check="required:true" maxlength="20" placeholder="请输入">、<input type="text" v-model="context.selectionResult3"
+                        data-check="required:true" maxlength="20" placeholder="请输入">。
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+    </form>
+</body>
+
+</html>
