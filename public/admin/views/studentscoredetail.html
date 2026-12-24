@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/studentscoredetail.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <div class="f-left">
+                                <i class="icon-map-b"></i>
+                                <span>成绩详情</span>
+                            </div>
+                            <a v-on:click="context.btnReback()" class="f-right u-fs14"><i class="icon-chehui"></i>返回</a>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="score-box">
+                                <div class="f-pd10" v-for="(item,index) in context.experimentScoreList">
+                                    <p><em class="driver"></em>第{{item.SortNumber}}次测试成绩：<span style="color:#725bfe">{{item.TotalScore}}分</span></p>
+                                    <div class="m-tablebox">
+                                        <p class="f-cgray"><i class="icon-tishi"></i><small>每次测试的成绩以四舍五入方式计算。</small></p>
+                                        <div class="display-flex f-mgt10">
+                                            <table border="0"  class="ap-table f-mgr10" v-for="(list,row) in item.SkillModuleScoreEntityList">
+                                                <thead>
+                                                    <tr>
+                                                        <th>{{context.bindSkillModule(list.SkillsModule)+'（分值：'+list.ModuleScore
+                                                            +'分）'}}</th>
+                                                        <th><a v-on:click="context.btnStudentScoreDetail(list.SkillsModule,item.ExperimentID)">得分详情</a></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="f-tal">{{'系统评分成绩（'+list.SystemScoreRate+'%）'}}</td>
+                                                        <td>{{list.SystemScore.toFixed(2)}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="f-tal">{{
+                                                            (list.SkillsModule==3||list.SkillsModule==4)?'--':'阅卷人评分成绩（'+list.JudgeScoreRate+'%）'}}</td>
+                                                        <td>{{
+                                                            (list.SkillsModule==3||list.SkillsModule==4)?'--':list.JuryScore.toFixed(2)}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="f-tal">折算前的模块成绩</td>
+                                                        <td>{{list.BeforeConversionScore.toFixed(2)}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="f-tal">折算后的实际得分</td>
+                                                        <td><span class="f-corg">{{list.ActualScore.toFixed(2)}}</span></td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

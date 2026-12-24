@@ -148,7 +148,7 @@
                                             <th width="150">软件logo：</th>
                                             <td class="display-flex">
                                                 <img id="LogoPath" style="background-color: #b1b1b1" width="70" height="60"
-                                                    v-show="(context.logoPath!=''&&context.logoPath)" v-bind:src="context.commonImagUrl+context.logoPath">
+                                                    v-if="(context.logoPath!=''&&context.logoPath)" v-bind:src="context.commonImagUrl+context.logoPath">
                                                 <div id="ImgUpload"></div>
                                             </td>
                                         </tr>

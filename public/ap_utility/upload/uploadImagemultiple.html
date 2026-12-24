@@ -1,0 +1,5 @@
+<div v-bind:id="obj.id" class="uploader-box" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)">
+    <img src="" style="display:none" attr-name="previewimage" id="ImgShow" />
+    <a class="u-changeimg" id="ChangeImg"></a>
+    <input v-show="false" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+</div>

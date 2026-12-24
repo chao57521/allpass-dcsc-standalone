@@ -1,0 +1,19 @@
+<div style="" v-bind:id="obj.id">
+    <a class="btn-create" href="javascript:void(0);" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)">
+        <i class="iconfont icon-jiahao"></i>
+        <p>支持mp3格式<br>最大不超过5M</p>
+    </a>
+    <div class="m-loadingbox" v-if="!obj.showUploadBtn" style="height:165px; width: 100%;">
+        <div class="m-mark2"></div>
+        <div class="m-loading">
+            <div class="loadimg" style="margin-top: 30px;">
+                <img id="loadingImg" src="../../images/common/loading.gif">
+            </div>
+            <div class="loadtxt" style="margin-top: 0;">
+                <span>上传中...</span>
+            </div>
+        </div>  
+    </div>
+
+    <input v-show="false" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+</div>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/addreply.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd">
+            <div class="m-formbox">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="editform">
+                    <tbody>
+                        <tr>
+                            <th width="80">问题：</th>
+                            <td>
+                                <textarea rows="3" v-model="context.saveEntity.Question" maxlength="20" data-check="required:true"
+                                    data-checkmsg="required:'不能为空'" placeholder="请输入内容" style="width: 90%"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">正确答案：</th>
+                            <td>
+                                <textarea rows="3" v-model="context.saveEntity.AutoReplay" maxlength="100" data-check="required:true"
+                                    data-checkmsg="required:'不能为空'" placeholder="请输入内容" style="width: 90%"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">是否有干扰项：</th>
+                            <td>
+                                <div class="radio-checkbox-box flex-con">
+                                    <ul class="display-flex">
+                                        <li><i class="u-radio" v-on:click="context.btnIsDistraction(1)" v-bind:class="context.saveEntity.IsDistraction==1?'icon-radiosel':''"></i>是</li>
+                                        <li><i class="u-radio" v-on:click="context.btnIsDistraction(2)" v-bind:class="context.saveEntity.IsDistraction==2?'icon-radiosel':''"></i>否</li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-show="context.saveEntity.IsDistraction==1" id="divIsDistraction">
+                            <th>干扰项：</th>
+                            <td>
+                                <textarea id="txtIsDistraction" rows="3" v-model="context.saveEntity.DistractionContent" maxlength="100"
+                                    v-bind:data-check="context.saveEntity.IsDistraction==1?'required:true':null"
+                                    data-checkmsg="required:'不能为空'" placeholder="请输入内容" style="width: 90%"></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-bottom-pop f-tac border-top">
+            <ap-button id="cancelBtn" type="button" class="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">确定</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

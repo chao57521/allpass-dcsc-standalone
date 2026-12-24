@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AP智能视频合成工具</title>
+    <link rel="stylesheet" href="../../styles/video/base.css">
+    <link rel="stylesheet" href="../../styles/video/common.css">
+    <link rel="stylesheet" href="../../styles/video/animation.css">
+    <link rel="stylesheet" href="../../styles/video/student.css">
+    <link rel="stylesheet" href="../../styles/video/video.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jscolor.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/dbp/ap_dbp.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/common.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/videoview.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyscroll">
+    <form>
+        <div class="m-pop" style="bottom: auto;">
+            <div class="freedom-edit">
+                <div class="preview-dubbing-timeaxis preview">
+                    <div
+                        v-bind:class="(context.coverImage==''&&context.pageIsLoad)?'vision-player no-scene':'vision-player'">
+                        <!-- 显示视频 -->
+                        <div id="vision-content" class="vision-content"
+                            v-bind:style="{width: context.canvasWidth+'px', height:context.canvasHeight+'px'}">
+                            <video id="video" v-bind:width="context.canvasWidth"
+                                v-bind:height="context.canvasHeight"></video>
+                            <div id="showContent" class="vision-html-container" style="
+                                position: absolute; 
+                                left: 50%;
+                                top: 50%;
+                                transform: translate(-50%,-50%);"
+                                v-bind:style="{width:context.canvasWidth+'px',height:context.canvasHeight+'px'}">
+                                <!-- <span id="textShow" style="
+                                display: none;
+                                user-select: none; 
+                                padding: 8px; 
+                                line-height: 1em; 
+                                white-space: nowrap; 
+                                position: absolute;"></span> -->
+
+
+                                <!--字幕-->
+                                <span id="subtitleShow" class="vision-view vision-text vision-grab" style="
+                                display: none;
+                                top:350px;
+                                user-select: none; 
+                                padding: 8px;
+                                line-height: 1em; 
+                                white-space: nowrap; 
+                                position: absolute; text-align: center; left: 0; right: 0;"></span>
+                                <!--贴图-->
+                                <span parTagType="2" tagType="2" id="imageShow"
+                                    class="vision-view vision-pinup vision-grab" style="
+                                display: none;"></span>
+                                <!--音频-->
+                                <audio id="audio" preload="load" src=""></audio>
+
+                                <audio v-for="item in context.audioList" preload="load"
+                                    v-if="typeof(item.Url)!='undefined'"
+                                    v-bind:src="context.voiceReadUrlProject+item.Url" v-bind:id="item.Url"
+                                    name="audioPlay" isplay="2"></audio>
+
+                                <audio id="backAudio" src="" loop></audio>
+                            </div>
+                        </div>
+                        <!-- 控制播放 -->
+                        <div class="player-action">
+                            <div class="btn-group">
+                                <a v-bind:class="context.playStatus==2?'btn-stop':'btn-play'"
+                                    v-bind:title="context.playStatus==2?'暂停':'播放'" v-on:click="context.play()"><i
+                                        v-bind:class="context.playStatus==2?'icon-zanting iconfont':'icon-24gf-play iconfont'"></i></a>
+                            </div>
+                            <div class="player-slider">
+                                <input id="videoRange" type="range" step="0.01" min="0" v-bind:max="context.videoTime"
+                                    style="margin-left: -35px;width: 560px;" parTagType="4">
+                            </div>
+                            <span class="timeupdate" v-text="context.videoPlayTime+'/'+context.videoTimeShow"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="m-bottom">
+            <div class="m-btns">
+                <a class="u-button default" onclick="parent.Dialog.Close();">关闭</a>
+                <!-- <a class="u-button primary" onclick="parent.Dialog.Close();">确定</a> -->
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

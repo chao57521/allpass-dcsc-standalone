@@ -152,7 +152,7 @@
                                 </div>
                             </div>
                             <div class="header-shop" v-show="context.signageImg.ImgUrl!=''">
-                                <img v-bind:src="context.imgurl+context.signageImg.ImgUrl">
+                                <img v-if="context.signageImg.ImgUrl!=''" v-bind:src="context.imgurl+context.signageImg.ImgUrl">
                             </div>
                             <div class="icon-edit-shanchu-upload" v-show="context.signageImg.ImgUrl!=''">
                                 <a class="iconfont icon-yunduanshangchuan" title="重新上传" v-on:click="context.reupload();"></a>

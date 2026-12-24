@@ -1,0 +1,75 @@
+﻿/*班级*/
+.m-classlist,.m-classlist li { list-style: none;}
+.m-classlist { background: #fff; padding:15px 0; max-height:400px;}
+.m-classlist li { padding:8px 15px; position: relative;}
+.m-classlist li .classname { display: block; width:220px; height:30px; font-size: 18px; color:#999;}
+.m-classlist li i { position: absolute; top:8px; display: none; width:20px; height:20px; cursor:pointer; border-radius: 20px; border:1px solid #969799; color:#999; text-align: center; line-height: 20px; margin:0 3px;}
+.m-classlist li i.icon-edit { right:40px;}
+.m-classlist li i.icon-delete { right:10px;}
+.m-classlist li.cur .classname { color:#ea8a3d; font-size: 22px;}
+.m-classlist li.cur i {top: 15px;}
+.m-classlist li:hover i { display:inline-block;}
+.addclass { display: block; height:65px; line-height: 65px; background: #f3f5f6; border-radius: 0 0 8px 8px; text-align: center; font-size: 16px;}
+a.addclass { color: #666;}
+.addclass .icon-add { margin-right: 10px;}
+.m-classnodata { position:absolute; top:50%; margin-top:-50px; left:0; right:0; text-align:center;}
+.m-classnodata .m-tip { margin-top:10px;}
+
+
+/*导入教师  信息错误*/
+a.downtemplete {color: #725bfe;}
+a.downtemplete:hover {text-decoration: underline;}
+.m-errorinfo {margin: 0 auto; max-width: 500px; padding: 10px; background: #f5f5f5; max-height: 200px; overflow: auto;}
+.m-errorinfo ul {list-style-type: none; color: #999;}
+
+/*开关切换*/
+.m-switchbox { width:35px; height:16px;}
+.m-switchbox .m-switch{ display:none;}
+.m-switchbox label{ position:relative; display: block; padding: 1px; border-radius: 24px; width:35px; height:16px; background-color: #dedfe0;  border:1px solid #d4d5d6; cursor: pointer; vertical-align: top; -webkit-user-select: none;}
+.m-switchbox label:before{ content: ''; display: block; border-radius: 24px; width:35px; height:16px; background-color:#dedfe0; box-shadow:inset 2px 0 7px rgba(131,131,131,.16); border:1px solid #d4d5d6; -webkit-transform: scale(1, 1); -webkit-transition: all 0.3s ease;transition: all 0.3s ease;transform: scale(1, 1)}
+.m-switchbox label:after{ content: ''; position: absolute; top: 50%; left: 50%; margin-top: -11px; margin-left: -11px; width: 20px; height: 20px; border:1px solid #afb2b5; border-radius: 22px; background-color:#bbbdc0; box-shadow: 1px 1px 1px rgba(187,189,192,0.22);  -webkit-transform: translateX(-9px);transform: translateX(-9px);  -webkit-transition: all 0.3s ease;transition: all 0.3s ease;}
+.m-switch:checked~label:after,.m-switchbox.sel .m-switch~label:after{ -webkit-transform: translateX(9px);transform: translateX(9px); background:#fbad45; border:1px solid #f79d25;}
+.m-crisistitle .m-switchbox { position:absolute; top:8px; right:15px;}
+
+/*swiper  start*/
+.swiperlist > li {list-style-type: none; float: left; margin: 0 0 18px 0; width: 325px;}
+.swiperlist > li .m-stockitem {margin: 0 auto; width: 309px;}
+.swiperlist > li .swiper-slide {padding-bottom: 40px;}
+.swiperlist .swiper-pagination-bullet {border: 1px solid #fe8f0a; background: #fff; color: #fe8f0a; font-size: 12px; width: 15px; height: 15px; line-height: 15px; opacity: 1; box-shadow: 2px 0 5px rgba(153,153,153,.2)}
+.swiperlist .swiper-pagination-bullet-active {background: #fe8f0a; color: #fff;}
+/*swiper  end*/
+
+
+/*暂无数据*/
+.m-nodata {padding: 50px 0;}
+.m-nodata .m-nodataimg {width: 392px; height: 230px; margin: 0 auto; background: url(../../images/common/nodata.png) no-repeat center center; }
+
+.m-tableform .m-searchbox {background: transparent;border-radius: 0; padding: 0;}
+.teacherlistpop {padding: 5px 10px 5px 0; margin-top:0; height: 200px; overflow: auto;}
+.teacherlistinner {list-style-type: none;}
+.teacherlistinner li {padding: 5px 0; line-height: 1;}
+.teacherlistinner li span {display: inline-block; width: 100px; margin: 0 5px;}
+.teacherlistinner li em {display: inline-block; width: 200px; font-style: normal; margin-right: 5px;}
+.teacherlistinner li label {display: inline-block; width: 100px;}
+.competition li {float: left; width: 200px;}
+
+.f-cgreen {color: #62bd1f;}
+.f-cgrey {color: #999;}
+
+/*比赛区*/
+.m-matcharea { color:#725bfe; font-size:18px; font-weight:700; margin-left:50px;}
+.teacherlistpop .m-tableList th {text-align: center;}
+.m-tableListspec.m-tableList th {padding: 12px 5px;}
+.m-tableListspec.m-tableList td {padding: 8px 15px;}
+
+/*系统设置*/
+.m-infobox { margin-bottom:20px;}
+.m-infobox h3 { font-weight:400; font-size:18px; padding-left:30px; padding-bottom:20px;}
+.m-infoform.borderB { border-bottom:1px solid #d7d8dc; padding-bottom:20px;}	
+ .m-infoform .uplogo { border:1px solid #999; background:#ccc;}
+/*.m-infoform {  color:#666; padding:0 30px 0 60px; clear:both; min-height:100px; margin-bottom:10px;}
+	
+	.m-infoform th { font-size:16px; width:200px; clear:left; text-align: right; padding: 0 5px 0 0; vertical-align:middle;}	
+	.m-infoform td { padding:10px 0; clear:right; line-height: 2.3;}
+    .m-infoform td input { width:350px!important;}
+   */

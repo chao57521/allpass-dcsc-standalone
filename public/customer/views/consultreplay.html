@@ -103,7 +103,7 @@
                                             <li v-for="(item,index) of context.customerList" v-bind:class="['justify-between', context.currentUserIndex == index ? 'active': '']"
                                                 v-on:click="context.btnSwithCustomer(index);">
                                                 <div>
-                                                    <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+item.CustomerImg" /></span>
+                                                    <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+(item.CustomerImg||'avatar1.jpg')" /></span>
                                                     <span class="customername f-toe">{{item.CustomerName}}</span>
                                                 </div>
                                                 <span class="duration" v-text="context.customerConsultIds.indexOf(item.CustomerID)>-1?'已回复':'未回复'"
@@ -126,7 +126,7 @@
                                         <!-- 对话框--用户 -->
                                         <div class="m-qasession qa">
                                             <div class="img-wrapper"><img v-show="context.curCustomerInfo.CustomerImg!=''"
-                                                    v-bind:src="context.imgurl+'customer/'+context.curCustomerInfo.CustomerImg" style="width: 36px;height: 36px;"/></div>
+                                                    v-bind:src="context.imgurl+'customer/'+(context.curCustomerInfo.CustomerImg||'avatar1.jpg')" style="width: 36px;height: 36px;"/></div>
                                             <div class="chat-info">
                                                 <div class="customer-name" v-text="context.curCustomerInfo.CustomerName"><span
                                                         class="sendtime">2021-04-26
@@ -182,7 +182,7 @@
                                 </div>
                                 <div class="list-products">
                                     <dl style="margin: 0;padding: 0;">
-                                        <dt><a><img v-show="context.productnInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+context.productnInfo.ProductImg"
+                                        <dt><a><img v-show="context.productnInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+(context.productnInfo.ProductImg||'shipin.jpg')"
                                                     alt="商品小图"></a></dt>
                                         <dd>
                                             <div class="product-name" style="height: 60px;"><a style="-webkit-line-clamp: 3;max-height:60px;" v-bind:title="context.productnInfo.ProductName">{{context.productnInfo.ProductName}}</a></div>

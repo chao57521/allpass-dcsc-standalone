@@ -107,7 +107,7 @@
                                         <ul>
                                             <li v-for="(item,index) of context.customerList" v-bind:class="{'active':context.currentUserIndex == index}"
                                                 v-on:click="context.btnSwithCustomer(index);">
-                                                <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+item.CustomerImg" /></span>
+                                                <span class="headImg"><img v-bind:src="context.imgurl+'customer/'+(item.CustomerImg||'avatar1.jpg')" /></span>
                                                 <span class="customername f-toe w100" v-bind:title="item.CustomerName">{{item.CustomerName}}</span>
                                                 <span class="duration" v-text="context.customerIds.indexOf(item.CustomerID)>-1?'已处理':'未处理'"
                                                     v-bind:class="context.customerIds.indexOf(item.CustomerID)>-1?'':'f-cred'"></span>
@@ -131,7 +131,7 @@
                                         <!-- 对话框--用户 -->
                                         <div class="m-qasession qa">
                                             <div class="img-wrapper"><img v-show="context.curCustomerInfo.CustomerImg!=''"
-                                                    v-bind:src="context.imgurl+'customer/'+context.curCustomerInfo.CustomerImg" style="width: 36px;height: 36px;" /></div>
+                                                    v-bind:src="context.imgurl+'customer/'+(context.curCustomerInfo.CustomerImg||'avatar1.jpg')" style="width: 36px;height: 36px;" /></div>
                                             <div class="chat-info">
                                                 <div class="customer-name" v-text="context.curCustomerInfo.CustomerName"><span
                                                         class="sendtime f-mgl20">2021-04-26　12:15:55</span></div>
@@ -156,7 +156,7 @@
                                                             <div>亲，请您核对订单信息</div>
                                                             <dl>
                                                                 <dt><a><img v-show="context.productInfo.ProductImg!=''"
-                                                                            v-bind:src="context.imgurl+'taskmain/'+context.productInfo.ProductImg"
+                                                                            v-bind:src="context.imgurl+'taskmain/'+(context.productInfo.ProductImg||'shipin.jpg')"
                                                                             alt="商品小图"></a></dt>
                                                                 <dd>
                                                                     <div class="product-name"><a v-bind:title="context.productInfo.ProductName"
@@ -182,7 +182,7 @@
                                
                                 <div class="list-products re-list-products f-mgt12 f-mgb16">
                                     <dl class="display-flex justify-between ">
-                                        <dt class="product-img"><a><img v-show="context.productInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+context.productInfo.ProductImg"
+                                        <dt class="product-img"><a><img v-show="context.productInfo.ProductImg!=''" v-bind:src="context.imgurl+'taskmain/'+(context.productInfo.ProductImg||'shipin.jpg')"
                                                     alt="商品小图"></a></dt>
                                         <dd class="pro-info">
                                             <div class="product-name"><a v-bind:title="context.productInfo.ProductName"

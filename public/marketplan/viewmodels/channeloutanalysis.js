@@ -36,8 +36,12 @@ var allpasshve;
             /*初始化静态数据*/
             channeloutanalysis.prototype.renderData = function () {
                 var self = channeloutanalysisself;
-                var parentObj = parent["storepromoplanself"];
-                var tempOutList = parentObj.outsiteAnaysisList;
+                var parentObj = (window.parent && window.parent !== window) ? parent["storepromoplanself"] : null;
+                var tempOutList = (parentObj && parentObj.outsiteAnaysisList && parentObj.outsiteAnaysisList.length) ? parentObj.outsiteAnaysisList : [
+                    { Channel: "短视频投放", Feature: "内容种草，覆盖年轻消费群体", DrainageIndex: "45.3%", DrainageAccuracy: 4.5, DrainageEffect: 4 },
+                    { Channel: "社交平台广告", Feature: "精准定向，裂变分享", DrainageIndex: "35.6%", DrainageAccuracy: 4, DrainageEffect: 3.5 },
+                    { Channel: "达人合作", Feature: "垂直领域KOL背书，提升信任", DrainageIndex: "20.9%", DrainageAccuracy: 3.5, DrainageEffect: 4 }
+                ];
                 tempOutList.forEach(function (item) {
                     var accuracy = parseFloat(item.DrainageAccuracy);
                     item.accuracyList = [];

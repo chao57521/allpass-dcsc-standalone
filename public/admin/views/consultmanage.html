@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/table/viewmodels/ap_table.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/consultmanage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <div class="f-left">
+                                <i class="icon-map-b"></i>
+                                <span>客户服务与管理</span>
+                            </div>
+                            <a href="taskmanage.html" class="f-right u-button default"><i class="icon-chehui"></i>返回</a>
+
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="display-flex">
+                                <div class="innersiderbar">
+                                    <div class="sidebar-title">
+                                        所有模块
+                                    </div>
+                                    <ul class="classbar customerBar">
+                                        <li v-on:click="context.btnSwithModule(1);">
+                                            <a href="customermanage.html">自动回复设置</a>
+                                        </li>
+                                        <li class="active">
+                                            <a href="consultmanage.html">客户咨询回复</a>
+                                        </li>
+                                        <li>
+                                            <a href="ordermanage.html">订单处理</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="flex-con">
+                                    <div class="m-tablebox">
+                                        <div class="plan-box">
+                                            <p>客户咨询回复</p>
+                                            <div class="ap-table-box auto-responder">
+                                                <div class="m-searchbox f-clear">
+                                                    <div class="m-search f-left">
+                                                        <input type="text" placeholder="请输入要搜索的问题" maxlength="30"
+                                                            maxlength="50" v-model="context.question">
+                                                        <i class="icon-search f-mgl10" v-on:click="context.btnSearch"></i>
+                                                    </div>
+                                                    <div class="f-right">
+                                                        <a class="u-button delete" v-on:click="context.btnDelBatch">删除</a>
+                                                        <a class="u-button primary" v-on:click="context.btnAdd()">添加</a>
+                                                    </div>
+                                                </div>
+                                                <div class="f-mgt20 inquiryReply">
+                                                    <a v-bind:class="context.searchEntity.questionType==1?'cur':''"
+                                                        v-on:click="context.btnSwith(1);">通用数据</a>
+                                                    <a v-bind:class="context.searchEntity.questionType==2?'cur':''"
+                                                        v-on:click="context.btnSwith(2);">随任务书变化数据</a>
+                                                </div>
+                                                <ap-table id="table"></ap-table>
+                                                <div class="pager-result f-tac">
+                                                    <div class="ap-pages">
+                                                        <ap-pager id="pager"></ap-pager>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </form>
+</body>
+
+</html>

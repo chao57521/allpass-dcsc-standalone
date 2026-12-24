@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/liveMarketManage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <div class="f-left">
+                                <i class="icon-map-b"></i>
+                                <span>直播营销</span>
+                            </div>
+                            <a href="taskmanage.html" class="f-right u-button default"><i class="icon-chehui"></i>返回</a>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="display-flex">
+                                <div class="innersiderbar">
+                                    <div class="sidebar-title">
+                                        所有模块
+                                    </div>
+                                    <ul class="classbar customerBar">
+                                        <li class="active">
+                                            <a>屏蔽管理</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="flex-con">
+                                    <div class="m-tablebox">
+                                        <div class="plan-box">
+                                            <p>屏蔽管理</p>
+                                            <div class="ap-table-box auto-responder">
+                                                <dl class="display-flex item-responder" v-for="(item,index) in context.blockList">
+                                                    <dt>
+                                                        <span>{{context.bindClassify(item.Classify)}}<em>（{{item.ClassifyCount}}）</em></span>
+                                                    </dt>
+                                                    <dd class="item-tag">
+                                                        <div class="m-tag">
+                                                            <span v-for="(list,row) in item.SubBlockWordList">
+                                                                {{list.BlockWords}}
+                                                                <i class="iconfont icon-closel" v-on:click="context.btnDel(list.BlockWordID)"></i>
+                                                            </span>
+                                                        </div>
+                                                    </dd>
+                                                    <dd class="item-button">
+                                                        <a class="u-button primary small" v-on:click="context.btnAdd(item.Classify)">添加</a>
+                                                    </dd>
+                                                </dl>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </form>
+
+</body>
+
+</html>

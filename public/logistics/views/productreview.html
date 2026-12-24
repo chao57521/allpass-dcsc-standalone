@@ -69,7 +69,7 @@
         <div class="f-layerpd f-pdt20">
             <div class="m-formbox display-flex">
                 <div class="img-bag border f-pd10">
-                    <img v-show="context.imageInfo!=''" v-bind:src="context.imgurl+ context.imageInfo">
+                    <img v-if="context.imageInfo!=''" v-bind:src="context.imgurl+context.imageInfo">
                 </div>
                 <div class="f-mgl20" style="flex:1;">
                     <div>

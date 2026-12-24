@@ -117,7 +117,7 @@
                                         <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:300px;height:150px;"
                                             id="divCover">
                                             <img v-show="context.saveEntity.CoverImg!=''" name="coverPhoto" width="240"
-                                                height="160px" class="f-left" v-bind:src="context.imgurl+context.saveEntity.CoverImg">
+                                                height="160px" class="f-left" v-bind:src="context.imgurl+(context.saveEntity.CoverImg||'shop_banner.svg')">
                                             <div id="divImgUpload"></div>
                                         </div>
                                         <small class="f-cgray f-left f-mgl10">

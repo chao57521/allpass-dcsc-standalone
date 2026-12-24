@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/stu/stu.css">
+    <link rel="stylesheet" href="../../styles/stu/mobile.css">
+
+    <!--UI框架-->
+    <script type="text/javascript" src="../../ap_scripts/basic/vue2.0/vue.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/axios.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_page.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_ui.js"></script>
+    <script type="text/javascript" src="../../ap_ui/com/header/viewmodels/ap_backheader.js"></script>
+    <script type="text/javascript" src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/input/viewmodels/ap_input.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/button/viewmodels/ap_button.js"></script>
+
+    <!--基础js-->
+    <script type="text/javascript" src="../../ap_scripts/basic/signalr.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/jsencrypt.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/base64.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/Thread.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/lodash-min.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/scroll/viewmodels/ap_scroll.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/validate/viewmodels/ap_validate.js"></script>
+    <script type="text/javascript" src="../../ap_utility/template/ap_template.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/es6-promise.auto.js"></script>
+
+    <!--数据埋点和上传-->
+    <script type="text/javascript" src="../../ap_utility/db/ap_db.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajax.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajaxpackage.js"></script>
+    <script type="text/javascript" src="../../ap_utility/dbp/ap_dbp.js"></script>
+
+    <!--框架公共方法-->
+    <script type="text/javascript" src="../../ap_scripts/common/acbbcommon.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbconfig.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbenum.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/loginentity.js"></script>
+
+    <!--弹出层-->
+    <script type="text/javascript" src="../../ap_scripts/basic/layer/layer.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.art.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/ap_widget_dialog.js"></script>
+
+    <!--项目公共方法-->
+    <script type="text/javascript" src="../../js/commonfunction.js"></script>
+    <script type="text/javascript" src="../../js/commonenum.js"></script>
+    <script type="text/javascript" src="../../js/commonjson.js"></script>
+
+    <script type="text/javascript" src="../viewmodels/accountManage.js"></script>
+</head>
+<body style="background-color:#fff;">
+    <form>
+        
+        <div class="f-whitebg">
+            <div class="m-infoform" style="width: auto;">
+                <div class="m-titlebox m-titlebox-tab f-clear">
+                    <div class="m-tab f-clear">
+                        <a v-bind:class="{'cur':context.modifyType==1}"  v-on:click="context.tabClick(1)">个人信息</a>
+                        <a v-bind:class="{'cur':context.modifyType==2}"  v-on:click="context.tabClick(2)">修改密码</a>
+                    </div>                   
+                </div>
+                <!-- 个人信息 -->
+                <div class="tabbody" style="padding:30px 50px;" v-show="context.modifyType==1">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="m-tableform" id="tableForm">
+                        <tbody>
+                            <tr>
+                                <td>账号：</td>
+                                <td>201700011</td>
+                            </tr>
+                            <tr>
+                                <td>姓名：</td>
+                                <td>
+                                   <input  type="text" class="textBase"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>手机：</td>
+                                <td>
+                                    <!--<ap-input type="text" class="textBase" id="phoneNumber" validate="required:true" checkmsg="required:'不能为空'" maxlength="20"></ap-input>-->
+                                    <input type="text" class="textBase" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 修改密码 -->
+                <div class="tabbody" style="padding:30px 50px;" v-show="context.modifyType==2">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="m-tableform" id="tableForm">
+                        <tbody>
+                            <tr>
+                                <td>当前密码：</td>
+                                <td>
+                                    <!--<ap-input type="text" class="textBase" id="oldPsw" validate="required:true" checkmsg="required:'不能为空'" maxlength="20"></ap-input>-->
+                                    <input type="text" class="textBase" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>设置新密码：</td>
+                                <td>
+                                    <!--<ap-input type="text" class="textBase" id="newPsw" validate="required:true" checkmsg="required:'不能为空'" maxlength="20"></ap-input>-->
+                                    <input type="text" class="textBase" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>确认密码：</td>
+                                <td>
+                                    <!--<ap-input type="text" class="textBase" id="confirmPwd" validate="required:true" checkmsg="required:'不能为空'" maxlength="20"></ap-input>-->
+                                    <input type="text" class="textBase" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="m-btns f-tac">
+                <ap-button id="btnSave" classname="u-button f-corg" text="保存" v-on:click.native="context.saveClick"></ap-button>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

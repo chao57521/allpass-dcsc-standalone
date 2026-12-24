@@ -113,7 +113,7 @@
                                 <div class="f-clear">
                                     <div class="uploader-box wbcover upimg f-left" id="divCoverImg" style="margin-left:0;width:150px;height:120px;">
                                         <img v-show="context.saveEntity.CoverImg!=''" name="coverPhoto" class="f-left"
-                                            v-bind:src="context.imgurl+context.saveEntity.CoverImg">
+                                            v-bind:src="context.imgurl+(context.saveEntity.CoverImg||'shop_banner.svg')">
                                         <div id="ImgUploadCoverImg"></div>
                                         <input id="hidCoverImg" type="hidden" v-model="context.saveEntity.CoverImg"
                                             data-check="required:true" data-checkmsg="required:'请上传图片'" target="divCoverImg" />

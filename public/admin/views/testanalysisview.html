@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/swiper.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/china.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/swiper.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/testanalysisview.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ap-layout">
+            <div class="ap-layout-header" id="backheader">
+                <ap-backheader id="backheader"></ap-backheader> <input type="text" style="display: none;">
+            </div>
+            <div class="ap-layout g-wrap">
+                <div class="ap-layout-content">
+                    <div class="ap-bread f-clear" style="padding-left:0;">
+                        <div class="f-left">
+                            <i class="icon-map-b"></i>
+                            <span v-text="'考情分析（'+context.planInfo.PlanName+'）'"></span>
+                        </div>
+                        <button type="button" v-on:click="context.btnClose()" class="u-button primary f-right u-fs14"
+                            style="margin-right:-20px;">关闭</button>
+
+                    </div>
+                    <div class="ap-contentbox">
+                        <div class="f-pd20">
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em>考试基本信息</h2>
+                            </div>
+                            <div class="display-flex">
+                                <div class="test-tablebox">
+                                    <table class="flex-con f-bgmain ap-tableform bor" style="table-layout:fixed">
+                                        <colgroup>
+                                            <col width="120">
+                                            <col width="180">
+                                            <col width="120">
+                                            <col width="180">
+                                        </colgroup>
+                                        <tr>
+                                            <th>考试计划：</th>
+                                            <td>
+                                                <span class="f-toe w180" v-bind:title="context.planInfo.PlanName"
+                                                    v-text="context.planInfo.PlanName"></span>
+                                            </td>
+                                            <th>考试时间：</th>
+                                            <td v-html="context.testTime"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>考生批次：</th>
+                                            <td><span class="f-toe w180" v-bind:title="context.testBatchNames">{{context.testBatchNames}}</span></td>
+                                            <th>考生人数：</th>
+                                            <td v-text="context.planInfo.StudentCount+'人'"></td>
+                                        </tr>
+                                        <tr>
+                                            <th v-text="context.firstEnterTitle"></th>
+                                            <td v-text="context.firstEnterCount"></td>
+                                            <th v-text="context.secondEnterTitle"></th>
+                                            <td v-show="context.experimentList.length==2" v-text="context.secondEnterCount"></td>
+                                        </tr>
+                                        <tr>
+                                            <th v-text="context.firstModuleTitle"></th>
+                                            <td v-html="context.firstSkillsModuleName"></td>
+                                            <th v-text="context.secondModuleTitle"></th>
+                                            <td v-html="context.secondSkillsModuleName"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>第一次测试总分：</th>
+                                            <td>230分</td>
+                                            <th v-show="context.experimentList.length==2">第二次测试总分：</th>
+                                            <td v-show="context.experimentList.length==2">230分</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="m-titlebox f-mgt20">
+                                <h2 class="u-title"><em class="driver"></em>考试模块分值分布</h2>
+                            </div>
+                            <div class="flex-con">
+                                <div class="echart-item">
+                                    <div class="echart-item-hd">考试模块分值分布</div>
+                                    <div id="echartA" style="height:235px;width:100%;margin:0 auto;"></div>
+                                </div>
+                            </div>
+                            <div class="m-titlebox">
+                                <h2 class="u-title"><em class="driver"></em>考试成绩分布</h2>
+                            </div>
+                            <div class="display-flex">
+                                <div class="echart-item flex-con">
+                                    <div class="echart-item-hd">各考试场次成绩分布<small class="f-corg">（满分230）</small></div>
+                                    <div id="echartD" style="height:200px;width:100%;margin:0 auto;"></div>
+                                </div>
+                            </div>
+                            <!-- <div class="display-flex">
+                                <div class="echart-item flex-con" v-for="(item,index) in context.moduleRegionList">
+                                    <div class="echart-item-hd">{{
+                                        '第'+context.bindFormatNumber(item.SortNumber)+'次测试'}}<small class="f-corg">{{
+                                            context.bindSkillModuleOne(item.SkillsModule)}}</small></div>
+                                    <div v-bind:id="'echart'+index" style="height:200px;width:100%;margin:0 auto;"></div>
+                                </div>
+                            </div> -->
+                            <!--  成绩统计 -->
+                            <div class="">
+                                <div class="m-titlebox">
+                                    <h2 class="u-title"><em class="driver"></em>各模块成绩分布（按单模块100分统计）</h2>
+                                </div>
+                                <div v-for="(item,index) in context.experimentAnalyDetailList">
+                                    <div class="display-flex" style="width:100%;">
+                                        <div class="echart-item" style="margin-left:0;">
+                                            <div class="echart-item-hd">
+                                                {{"第"+context.bindFormatNumber(item.ExperimentSort)+"次测试成绩统计"}}
+                                            </div>
+                                            <div class="f-pd10">
+                                                <table class="ap-table border" style="width:400px;">
+                                                    <thead>
+                                                        <th>模块</th>
+                                                        <th>平均分</th>
+                                                        <th>最低分</th>
+                                                        <th>最高分</th>
+                                                    </thead>
+                                                    <tr v-for="(list,index) in item.ScoreStatisticalList">
+                                                        <td class="f-tal">{{context.bindSkillModule(list.SkillsModule)}}</td>
+                                                        <td>{{item.EnterCount>0?(list.TotalScore/item.EnterCount).toFixed(2) :"0.00"}}</td>
+                                                        <td>{{list.MinScore.toFixed(2)}}</td>
+                                                        <td>{{list.MaxScore.toFixed(2)}}</td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <!--饼图-->
+                                        <div class="display-flex" style="flex:1;width:100%;">
+                                            <div class="echart-item flex-con" style="margin-left:10px;" v-for="(pieitem,row) in item.skillModuleRegionList">
+                                                <div class="echart-item-hd">{{
+                                                    '第'+context.bindFormatNumber(item.ExperimentSort)+'次测试'}}<small
+                                                        class="f-corg">{{context.bindSkillModuleOne(pieitem.SkillsModule)}}</small></div>
+                                                <div v-bind:id="'echart_'+index+'_'+row" style="height:200px;width:100%;margin:0 auto;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--得分详情-->
+                                    <div class="md-score-detail display-flex">
+                                        <div class="m-formbox echart-item f-pd10" v-for="(list,index) in item.skillModuleRegionList">
+                                            <div class="m-titlebox">
+                                                <h2 class="u-title">{{context.bindSkillModule(list.SkillsModule)+'模块得分详情'}}</h2>
+                                            </div>
+                                            <div class="m-titlebox">
+                                                <h2 class="u-title2"><em class="driver"></em>系统得分详情</h2>
+                                            </div>
+                                            <table cellpadding="0" cellspacing="0" border="1" width="100%" class="ap-table"
+                                                style="border-color:rgba(101,113, 254, .1);">
+                                                <th width="250">维度</th>
+                                                <th width="260">功能</th>
+                                                <th width="150">满分</th>
+                                                <th width="150">得分</th>
+                                                <th width="150">得分率</th>
+                                                <tbody>
+                                                    <tr v-for="(rows,row) in list.systemScoreList">
+                                                        <td v-if="row==0||rows.FunctionName!=list.systemScoreList[row-1].FunctionName"
+                                                            class="f-tal" v-bind:rowspan="context.getWorkFieldrowspan(rows.FunctionName,list.systemScoreList)">{{context.bindFunction(rows.FunctionName,list.SkillsModule)}}</td>
+                                                        <td class="f-tal">{{context.bindSubFunction(rows.SubFunctionName,list.SkillsModule)}}</td>
+                                                        <td class="f-tac">{{rows.FullScore.toFixed(2)}}</td>
+                                                        <td class="f-tac">{{item.EnterCount==0?"0.00":(rows.TotalStudentScore/item.EnterCount).toFixed(2)}}</td>
+                                                        <td class="f-tac">{{item.EnterCount==0?"0.00%":(rows.TotalStudentScore*100/(rows.FullScore*item.EnterCount)).toFixed(2)+'%'}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div class="m-formbox">
+                                                <div class="m-titlebox">
+                                                    <h2 class="u-title2"><em class="driver"></em>主观得分详情</h2>
+                                                </div>
+                                                <table cellpadding="0" cellspacing="0" border="1" width="100%" class="ap-table"
+                                                    style="border-color:rgba(101,113, 254, .1);">
+                                                    <th width="180">评分维度</th>
+                                                    <th width="150">满分</th>
+                                                    <th width="150">得分</th>
+                                                    <th width="150">得分率</th>
+                                                    <tbody>
+                                                        <tr v-for="(rows,row) in list.ScoreJudgeList">
+                                                            <td class="f-tal">{{rows.ScoreTitle}}</td>
+                                                            <td class="f-tac">{{rows.FullScore.toFixed(2)}}</td>
+                                                            <td class="f-tac">{{rows.Score.toFixed(2)}}</td>
+                                                            <td class="f-tac">{{rows.ScoreRate.toFixed(2)+'%'}}</td>
+                                                        </tr>
+                                                        <template v-if="list.ScoreJudgeList == 0">
+                                                            <tr>
+                                                                <td colspan="4">
+                                                                    <div class="a-nodata s"></div>
+                                                                </td>
+                                                            </tr>
+                                                        </template>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

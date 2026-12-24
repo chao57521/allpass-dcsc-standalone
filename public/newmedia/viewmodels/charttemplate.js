@@ -92,15 +92,17 @@ var allpasshve;
                     self.BasicData.SpendScene = JSON.parse(data[0].SpendScene);
                 }
                 var flag = false;
-                self.parentObj.echartList.forEach(function (item, index) {
-                    if (item.AnalysisType == self.analysisType) {
-                        self.dataIndex = item.DataIndex;
-                        self.chartType = item.ChartType;
-                        self.btnRadio(item.DataIndex);
-                        self.bindChart(item.ChartType);
-                        flag = true;
-                    }
-                });
+                if (self.parentObj && self.parentObj.echartList) {
+                    self.parentObj.echartList.forEach(function (item, index) {
+                        if (item.AnalysisType == self.analysisType) {
+                            self.dataIndex = item.DataIndex;
+                            self.chartType = item.ChartType;
+                            self.btnRadio(item.DataIndex);
+                            self.bindChart(item.ChartType);
+                            flag = true;
+                        }
+                    });
+                }
                 if (!flag) {
                     self.dataIndex = 1;
                     self.chartType = 1;

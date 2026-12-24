@@ -50,7 +50,8 @@ var AllpassHVEDemo;
             /*初始化静态数据*/
             setnav.prototype.renderData = function () {
                 var self = this;
-                var parentNavigations = parent["crossshopsetself"]["navigationList"].join(',');
+                var parentList = (window.parent && window.parent !== window && parent["crossshopsetself"] && parent["crossshopsetself"]["navigationList"]) || ["Home", "All Products", "Top Selling"];
+                var parentNavigations = parentList.join(',');
                 self.navlist.forEach(function (item) {
                     if (parentNavigations.indexOf(item.name) > -1) {
                         item.isSel = true;

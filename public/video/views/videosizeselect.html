@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AP智能视频合成工具</title>
+    <link rel="stylesheet" href="../../styles/video/base.css" />
+    <link rel="stylesheet" href="../../styles/video/common.css" />
+    <link rel="stylesheet" href="../../styles/video/student.css" />
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/dbp/ap_dbp.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/videosizeselect.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyscroll">
+    <form>
+        <div class="m-pop" id="name">
+            <div class="m-myworksname" id="videoName">
+                <span>作品名称：</span>
+                <input type="text" v-model="context.videoName" style="width: 200px;" width="200px" maxlength="10"
+                    data-check="required:true" placeholder="请输入作品名称">
+            </div>
+            <div class="m-selectsize">
+                <ul class="m-sizelist">
+                    <li class="item"><a v-bind:class="{'active':context.videoSize==1}"
+                            v-on:click="context.changeVideoSize(1)"><img
+                                src="../../images/video/size-1280-720.7d9b9b76.jpg"
+                                alt="更改尺寸"><span>16:9</span></a><cite>1280px*720px</cite></li>
+                    <li class="item"><a v-bind:class="{'active':context.videoSize==2}"
+                            v-on:click="context.changeVideoSize(2)"><img
+                                src="../../images/video/size-960-640.69c145d9.jpg"
+                                alt="更改尺寸"><span>3:2</span></a><cite>960px*640px</cite></li>
+                    <li class="item"><a v-bind:class="{'active':context.videoSize==3}"
+                            v-on:click="context.changeVideoSize(3)"><img
+                                src="../../images/video/size-720-1280.17afc002.jpg"
+                                alt="更改尺寸"><span>9:16</span></a><cite>720px*1280px</cite></li>
+                    <li class="item"><a v-bind:class="{'active':context.videoSize==4}"
+                            v-on:click="context.changeVideoSize(4)"><img
+                                src="../../images/video/size-640-960.12f2156d.jpg"
+                                alt="更改尺寸"><span>2:3</span></a><cite>640px*960px</cite></li>
+                    <li class="item"><a v-bind:class="{'active':context.videoSize==5}"
+                            v-on:click="context.changeVideoSize(5)"><img
+                                src="../../images/video/size-800-800.868784f2.jpg"
+                                alt="更改尺寸"><span>1:1</span></a><cite>800px*800px</cite></li>
+                    <li class="item">
+                        <div v-bind:class="{'custom-size':true,'active':context.videoSize==6}"
+                            v-on:click="context.changeVideoSize(6)">
+                            <h6>自定义</h6>
+                            <div class="input-item">
+                                <label>宽度</label>
+                                <input id="txtWidth" type="" v-model="context.videoWidth" class="input-number"
+                                    data-check="required:true,pint:true,evennumber:true,minvalue:360,maxvalue:1920">
+                                <span>px</span>
+                            </div>
+                            <div class="input-item">
+                                <label>高度</label>
+                                <input id="txtHeight" type="" v-model="context.videoHeight" class="input-number"
+                                    data-check="required:true,pint:true,evennumber:true,minvalue:360,maxvalue:1920">
+                                <span>px</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-btns">
+            <a class="u-button default" onclick="parent.Dialog.Close();">取消</a>
+            <a class="u-button primary" v-on:click="context.videoListAdd">确定</a>
+        </div>
+    </form>
+</body>
+
+</html>

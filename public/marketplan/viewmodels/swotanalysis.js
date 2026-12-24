@@ -42,8 +42,21 @@ var allpasshvet;
             /*初始化静态数据*/
             swotanalysis.prototype.renderData = function () {
                 var self = this;
-                self.swotList = parent["marketanalysisself"].swotAnalysisList;
-                self.selSwotList = JSON.parse(JSON.stringify(parent["marketanalysisself"].swotList[self.index].data));
+                var defaultSwot = {
+                    "S": ["产地直发，供应链短", "坏果包赔，口碑好", "自有冷链合作仓"],
+                    "W": ["品牌知名度较低", "包装设计待提升"],
+                    "O": ["生鲜电商需求持续增长", "短视频带货流量红利"],
+                    "T": ["同类商家价格竞争激烈", "物流时效受天气影响"]
+                };
+                var defaultOptions = [];
+                ["S", "W", "O", "T"].forEach(function (k) { defaultSwot[k].forEach(function (v) { defaultOptions.push({ Value: v }); }); });
+                var parentObj = (window.parent && window.parent !== window) ? parent["marketanalysisself"] : null;
+                var idx = parseInt(self.index);
+                if (isNaN(idx) || idx < 0) { idx = 0; }
+                self.swotList = (parentObj && parentObj.swotAnalysisList && parentObj.swotAnalysisList.length) ? parentObj.swotAnalysisList : defaultOptions;
+                var originSwot = (parentObj && parentObj.swotList && parentObj.swotList[idx % parentObj.swotList.length]) ? parentObj.swotList[idx % parentObj.swotList.length] : { name: ["S", "W", "O", "T"][idx % 4], data: defaultSwot[["S", "W", "O", "T"][idx % 4]] };
+                self.index = String(idx % (parentObj && parentObj.swotList && parentObj.swotList.length ? parentObj.swotList.length : 4));
+                self.selSwotList = JSON.parse(JSON.stringify(originSwot.data || []));
                 self.selSwot = self.selSwotList.toString();
             };
             /*页面js,css加载完成，相当于window.onload()*/

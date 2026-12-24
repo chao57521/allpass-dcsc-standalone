@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage
+            .version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version +
+            '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage
+            .version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version +
+            '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonjson.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version +
+            '><\/script>')
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/productinfo.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <style>
+        .m-examsteptitle{z-index:200001!important;}
+        .el-cascader__dropdown, .el-time-panel{z-index:200000!important;}
+    </style>
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>农产品电商运营 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20">
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>基本信息</div> -->
+                    <div class="u-title f-left">基本信息</div>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>商品分类：</th>
+                            <td>
+                                <div class="block">
+                                    <el-cascader id="txtproductCategory" v-model="context.value" v-bind:props="{ value: 'value',label: 'name',children: 'data'}"
+                                        v-bind:options="context.ruralProductCategoryList" v-on:change="context.handleChange"></el-cascader>
+                                </div>
+                                <input id="hidproductCategory" type="hidden" v-model="context.productCategory"
+                                    data-check="required:true" data-checkmsg="required:'请选择'" target="txtproductCategory" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>商品标题：</th>
+                            <td>
+                                <input type="text" placeholder="产地+商品名称+品种+规格" style="width:400px;" v-model="context.saveEntity.productTitle"
+                                    data-check="required:true" data-checkmsg="required:'不能为空'" maxlength="30">
+                                <small class="f-cgray"><label v-text="context.saveEntity.productTitle.length"></label>/30</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">商品卖点：</th>
+                            <td>
+                                <p class="f-cgray">在商品详情页标题下面展示卖点信息</p>
+                                <div class="f-mgt10">
+                                    <input type="text" placeholder="请输入内容" style="width:400px;" v-model="context.saveEntity.sellPoints"
+                                        data-check="required:true" data-checkmsg="required:'不能为空'" maxlength="30">
+                                    <small class="f-cgray"><label v-text="context.saveEntity.sellPoints.length"></label>/30</small>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>商品主图：</th>
+                            <td>
+                                <div class="m-livelist f-clear">
+                                    <ul class="m-materialpics display-flex f-left">
+                                        <li v-for="(item,index) in context.productImg" class="goods sq-w150">
+                                            <div class="goods-wrapper">
+                                                <img v-bind:src="context.imgurl+item" />
+                                            </div>
+                                            <i class="iconfotn icon-closel" v-on:click="context.removeproductImg(index)"></i>
+                                        </li>
+                                    </ul>
+                                    <div class="f-clear f-left upload-aligns">
+                                        <!-- <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:150px;"></div> -->
+                                        <div v-show="context.productImg.length<2" style="margin-left:0;width:150px;height:150px;">
+                                            <div id="ImgUploadProductImg"></div>
+                                        </div>
+
+                                        <input id="hidProductImg" type="hidden" v-model="context.productImgStr"
+                                            data-check="required:true" data-checkmsg="required:'请上传商品主图'" target="ImgUploadProductImg" />
+
+                                        <small class="f-cgray f-left f-mgl10">显示在页面的最上方（图片比例1:1正方形显示效果最佳），<br>建议上传1-2张即可，图片最大支持1MB</small>
+                                    </div>
+                                </div>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>商品详情图：</th>
+                            <td>
+                                <div class="m-livelist f-clear">
+                                    <ul class="m-materialpics display-flex f-left">
+                                        <li v-for="(item,index) in context.detailImg" class="goods rect-w150-h200">
+                                            <div class="goods-wrapper">
+                                                <img v-bind:src="context.imgurl+item" />
+                                            </div>
+                                            <i class="iconfotn icon-closel" v-on:click="context.removedetailImg(index)"></i>
+                                        </li>
+                                    </ul>
+                                    <div class="f-clear f-left upload-aligns">
+                                        <div v-show="context.detailImg.length<5" style="margin-left:0;width: 105px;height: 140px;">
+                                            <div id="ImgUploadProductDetailImg"></div>
+                                        </div>
+                                        <input id="hidProductDetailImg" type="hidden" v-model="context.detailImgStr"
+                                            data-check="required:true" data-checkmsg="required:'请上传商品详情图'" target="ImgUploadProductDetailImg" />
+
+                                        <!-- <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:200px;"></div> -->
+                                        <small class="f-cgray f-left f-mgl10">显示在主图的下方<br>（横图比例4:3，竖图比例3:4展示效果最佳），<br>建议上传1-5张即可，图片最大支持1MB</small>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="context.cateGory<7">
+                            <th width="100">商品属性：</th>
+                            <td>
+                                <div class="radio-checkbox-box col2">
+                                    <ul class="f-clear">
+                                        <li><label v-text="(context.cateGory==1||context.cateGory==2)?'品种':((context.cateGory==3||context.cateGory==4)?'净含量':'生产日期')"></label>：<input
+                                                type="text" placeholder="请输入内容" style="width:240px;" v-model="context.saveEntity.variety"
+                                                data-check="required:true" data-checkmsg="required:'不能为空'" maxlength="10"><small
+                                                class="f-cgray"><label v-text="context.saveEntity.variety.length"></label>/10</small></li>
+                                        <li><label v-text="(context.cateGory==1||context.cateGory==2||context.cateGory==3||context.cateGory==4)?'产地':'保质期'"></label>：<input
+                                                type="text" placeholder="请输入内容" style="width:240px;" v-model="context.saveEntity.orginPlace"
+                                                data-check="required:true" data-checkmsg="required:'不能为空'" maxlength="10"><small
+                                                class="f-cgray"><label v-text="context.saveEntity.orginPlace.length"></label>/10</small>
+                                        </li>
+                                        <li class="f-mgt10" v-if="context.cateGory==3||context.cateGory==4">物种信息：
+                                            <!-- <ap-select id="selSpecies" swidth="140px" btnstyle="z-index: 1000"
+                                                class="f-vm"></ap-select> -->
+                                            <template>
+                                                <el-select size="small" id="selspecies" v-model="context.species"
+                                                    placeholder="请选择" v-on:change="context.changeSpecies">
+                                                    <el-option v-for="item in context.speciesData" :key="item.value"
+                                                        :label="item.text" :value="item.value">
+                                                    </el-option>
+                                                </el-select>
+                                            </template>
+                                            <input id="hidspecies" type="hidden" v-model="context.speciesStr"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" target="selspecies" />
+                                        </li>
+                                        <li v-if="context.cateGory==1||context.cateGory==2||context.cateGory==5||context.cateGory==6"
+                                            class="lg f-mgt10">包装方式：
+                                            <span v-on:click="context.changePackgeWay(1)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==1}"></i>袋装</span>
+                                            <span class="f-mgl20" v-on:click="context.changePackgeWay(2)"><i
+                                                    v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==2}"></i>盒装</span>
+                                            <span class="f-mgl20" id="packgeWayspan" v-on:click="context.changePackgeWay(3)"><i
+                                                    v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==3}"></i>散装</span>
+                                            <input id="hidpackgeWay" type="hidden" v-model="context.packgeWayStr"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" target="packgeWayspan" />
+                                        </li>
+                                        <li v-if="context.cateGory==3||context.cateGory==4" class="lg f-mgt10">贮藏方式：
+                                            <span v-on:click="context.changeStorageMethod(1)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==1}"></i>常温</span>
+                                            <span class="f-mgl20" v-on:click="context.changeStorageMethod(2)"><i
+                                                    v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==2}"></i>冷藏</span>
+                                            <span class="f-mgl20" id="storageMethodspan" v-on:click="context.changeStorageMethod(3)"><i
+                                                    v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==3}"></i>冷冻</span>
+                                            <input id="hidstorageMethod" type="hidden" v-model="context.storageMethodStr"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" target="storageMethodspan" />
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 种子种苗 -->
+                        <tr v-if="context.cateGory>=7">
+                            <th width="100"><span class="f-cred"></span>包装：</th>
+                            <td>
+                                <span v-on:click="context.changePackgeWay(1)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==1}"></i>袋装</span>
+                                <span v-on:click="context.changePackgeWay(2)" class="f-mgl20"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==2}"></i>盒装</span>
+                                <span id="packgeWayspan" v-on:click="context.changePackgeWay(3)" class="f-mgl20"><i
+                                        v-bind:class="{'u-radio':true,'icon-radiosel':context.packgeWay==3}"></i>散装</span>
+                                <input id="hidpackgeWay" type="hidden" v-model="context.packgeWayStr" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" target="packgeWayspan" />
+                            </td>
+                        </tr>
+                        <tr v-if="context.cateGory>=7">
+                            <th width="100"><span class="f-cred"></span>贮藏方式：</th>
+                            <td>
+                                <span v-on:click="context.changeStorageMethod(1)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==1}"></i>常温</span>
+                                <span v-on:click="context.changeStorageMethod(2)" class="f-mgl20"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==2}"></i>冷藏</span>
+                                <span id="storageMethodspan" v-on:click="context.changeStorageMethod(3)" class="f-mgl20"><i
+                                        v-bind:class="{'u-radio':true,'icon-radiosel':context.storageMethod==3}"></i>冷冻</span>
+                                <input id="hidstorageMethod" type="hidden" v-model="context.storageMethodStr"
+                                    data-check="required:true" data-checkmsg="required:'请选择'" target="storageMethodspan" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>规格与库存</div> -->
+                    <div class="u-title f-left">规格与库存</div>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th>商品规格：</th>
+                            <td>
+                                <div>
+                                    <a class="u-button primary" v-on:click="context.addSpecification"><i class="iconfont icon-jiahao"></i>添加规格</a>
+                                </div>
+                                <table class="ap-table  table-border f-mgt10" width="100%">
+                                    <tbody>
+                                        <tr v-for="(item,index) in context.specification">
+                                            <td width="50" v-text="index+1"></td>
+                                            <td class="f-tal" width="200"><input type="text" placeholder="请输入规格类型" style="width:150px;"
+                                                    v-model="item.type" data-check="required:true" data-checkmsg="required:'不能为空'"
+                                                    maxlength="5"><small class="f-cgray"><label v-text="item.type.length"></label>/5</small>
+                                            </td>
+                                            <td class="f-tal">
+                                                <div class="m-tag">
+                                                    <template v-for="(subitem,subindex) in item.parameters">
+                                                        <a v-if="subitem.isSave==1" class=""><label v-text="subitem.name"></label><i
+                                                                class="iconfont icon-closel" v-on:click="context.removeParameter(index,subindex)"></i></a>
+                                                        <input v-bind:id="'parameter'+index+subindex" v-if="subitem.isSave==2"
+                                                            type="text" placeholder="请输入参数" style="width:100px;"
+                                                            v-model="subitem.name" data-check="required:true"
+                                                            data-checkmsg="required:'不能为空'" maxlength="6" v-on:blur="context.saveParameters(index,subindex)"
+                                                            v-on:keyup.enter="context.saveParameters(index,subindex)">
+                                                    </template>
+                                                    <a v-if="item.parameters.length<5" class="u-button default small"
+                                                        v-on:click="context.addParameter(index)"><i class="iconfont icon-jiahao"></i>添加</a>
+                                                        <a v-if="item.parameters.length<5" class="u-button delete small"
+                                                        v-on:click="context.removeSpecification(index)">删除</a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>价格与库存：</th>
+                            <td>
+                                <table class="ap-table table-border f-mgt10" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>规格类型</th>
+                                            <th>规格参数</th>
+                                            <th>库存</th>
+                                            <th>价格</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template v-for="(item,index) in context.specification">
+                                            <tr v-for="(subitem,subindex) in item.parameters">
+                                                <td class="f-tal" v-if="subindex==0" v-bind:rowspan="item.parameters.length" v-text="item.type"></td>
+                                                <td class="f-tal" v-text="subitem.name"></td>
+                                                <td class="f-tal"> <input v-if="subitem.isSave==1" type="text" placeholder="请输入库存"
+                                                        style="width:100px;" v-model="subitem.inventory" data-check="required:true,pint:true"
+                                                        data-checkmsg="required:'不能为空'" maxlength="5"></td>
+                                                <td class="f-tal"> <input v-if="subitem.isSave==1" type="text" placeholder="请输入价格"
+                                                        style="width:100px;" v-model="subitem.price" data-check="required:true,pint:true"
+                                                        data-checkmsg="required:'不能为空'" maxlength="5"></td>
+                                            </tr>
+                                        </template>
+
+                                    </tbody>
+                                </table>
+                                <div class="f-clear f-mgt10 display-flex">
+                                    <div>是否应用创意促销模式：</div>
+                                    <ul class="f-clear display-flex align-center">
+                                        <li class="">
+                                            <i v-on:click="context.changeIsInnovation(1)" v-bind:class="{'u-radio':true,'icon-radiosel':context.isInnovation==1}"></i>是
+                                            <!-- <ap-select id="selProduct" swidth="140px" btnstyle="z-index: 1000"
+                                                class="f-vm "></ap-select> -->
+                                            <div style="display:inline-block" v-if="context.isInnovation==1">
+                                                <label id="selInnovationType" laydire="1"></label>
+                                                <template>
+                                                    <el-select size="small" v-model="context.innovationType"
+                                                        placeholder="请选择" v-on:change="context.changeInnovationType">
+                                                        <el-option v-for="item in context.innovationTypeData" :key="item.value"
+                                                            :label="item.text" :value="item.value">
+                                                        </el-option>
+                                                    </el-select>
+                                                </template>
+
+                                                <input id="hidInnovationType" type="hidden" v-model="context.innovationType"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="selInnovationType" />
+                                            </div>
+                                        </li>
+                                        <li id="isInnovationLi" class="f-mgl20 display-flex align-center" style="height: 100%"><i v-on:click="context.changeIsInnovation(2)"
+                                                v-bind:class="{'u-radio':true,'icon-radiosel':context.isInnovation==2}"></i>否</li>
+                                        <input id="hidisInnovation" type="hidden" v-model="context.isInnovationStr"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="isInnovationLi" />
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>溯源信息</div> -->
+                    <div class="u-title f-left">溯源信息</div>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>溯源信息：</th>
+                            <td>
+                                <a class="u-button primary" v-on:click="context.addClick();"><i class="iconfont icon-jiahao"></i>添加溯源信息</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <template  v-for="(item,index) in context.traceSourceInfo">
+                            <tr v-bind:key="item.id" v-if="item.controltype==1&&item.isChoose==1">
+                                <th width="100" v-text="item.name+'：'"></th>
+                                <td>
+                                    <input type="text" v-model="item.text" placeholder="" data-check="required:true"
+                                        data-checkmsg="required:'不能为空'" v-bind:maxlength="item.maxLength">
+                                    <small class="f-cgray"><label v-text="item.text.length"></label>/<label v-text="item.maxLength"></small>
+                                </td>
+                            </tr>
+                            <tr v-bind:key="item.id" v-if="item.controltype==2&&item.isChoose==1">
+                                <th width="100" v-text="item.name+'：'"></th>
+                                <td>
+                                    <el-date-picker v-bind:id="['start'+index, 'end'+index]" v-model="item.text" type="daterange"
+                                        format="yyyy-MM-dd" value-format="yyyy-MM-dd" range-separator="至"
+                                        start-placeholder="开始日期" end-placeholder="截止日期" v-on:change="context.changepicker(index)">
+                                    </el-date-picker>
+                                    <input v-bind:id="'hidtrace'+index" type="hidden" v-model="item.textStr" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" v-bind:target="'end'+index" />
+                                </td>
+                            </tr>
+                            <tr v-bind:key="item.id" v-if="item.controltype==3&&item.isChoose==1">
+                                <th width="100" v-text="item.name+'：'"></th>
+                                <td>
+                                    <div class="m-livelist f-clear">
+                                        <ul class="m-materialpics display-flex f-left">
+                                            <li v-for="(subitem,subindex) in item.text" class="goods rect-w150-h120">
+                                                <div class="goods-wrapper">
+                                                    <img v-bind:src="context.imgurl+subitem" />
+                                                </div>
+                                                <i v-on:click="context.removetraceSourceImage(index,subindex)" class="iconfotn icon-closel"></i>
+                                            </li>
+                                        </ul>
+                                        <div class="f-clear f-left upload-aligns">
+                                            <div v-show="item.text.length<item.maxLength" style="margin-left:0;width:150px;height:120px;">
+                                                <div v-bind:id="'traceSourceImg'+index"></div>
+                                            </div>
+                                            <input v-bind:id="'hidtraceSourceImg'+index" type="hidden" v-model="item.textStr"
+                                                data-check="required:true" data-checkmsg="required:'请上传'" v-bind:target="'traceSourceImg'+index" />
+                                            <small class="f-cgray f-left f-mgl10" v-text="'最多上传'+item.maxLength+'张，图片最大支持1MB'">
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr v-bind:key="item.id" v-if="item.controltype==4&&item.isChoose==1">
+                                <th width="100" v-text="item.name+'：'"></th>
+                                <td>
+                                    <div class="f-clear f-mgt10">
+                                        <div class="uploader-box wbcover upimg f-left">
+
+                                            <div class="uppic uppic-b border" style="width:242px;height:162px;" id="VideoCover">
+                                                <img name="coverPhoto" width="240" height="160px" class="f-left" v-if="item.text!=''"
+                                                    v-bind:src="context.VideoReadUrl+item.text.replace('.mp4', '.png')">
+
+                                            </div>
+                                            <div v-bind:id="'traceSourceVideo'+index"></div>
+                                        </div>
+                                        <div class="f-left f-mgl20" v-show="item.text!=''">
+                                            <div><a class="u-button primary" v-on:click="context.previewClick(index);">预览</a>
+                                            </div>
+                                            <div class="f-mgt10"><a class="u-button delete" v-on:click="context.delVideo(index)">删除</a></div>
+                                        </div>
+                                        <input v-bind:id="'hidtraceSourceVideo'+index" type="hidden" v-model="item.text"
+                                            data-check="required:true" data-checkmsg="required:'请上传'" v-bind:target="'traceSourceVideo'+index" />
+
+                                    </div>
+                                    <p><small class="f-cgray">本地视频支持mp4、mov、avi格式，最大支持20MB</small></p>
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                            <th width="100"><span class="f-cred"></span>全生长期图片：</th>
+                            <td>
+                                <div class="f-clear">
+                                    <div class="uploader-box wbcover upimg f-left"
+                                        style="margin-left:0;width:150px;height:120px;"></div>
+                                    <small class="f-cgray f-left f-mgl10">最多上传5张，图片最大支持500kb</small>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>肥料使用记录：</th>
+                            <td>
+                                <input type="text" placeholder="请输入内容">
+                                <small class="f-cgray">0/10</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>农药使用记录：</th>
+                            <td>
+                                <input type="text" placeholder="请输入内容">
+                                <small class="f-cgray">0/10</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>关键环境数据：</th>
+                            <td>
+                                <input type="text" placeholder="请输入内容">
+                                <small class="f-cgray">0/10</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>实时高清视频：</th>
+                            <td>
+                                <div class="f-clear">
+                                    <div class="uploader-box wbcover upimg f-left"
+                                        style="margin-left:0;width:150px;height:120px;"></div>
+                                    <small class="f-cgray f-left f-mgl10">最多上传1个视频，视频最大支持2M</small>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>证书报告：</th>
+                            <td>
+                                <div class="f-clear">
+                                    <div class="uploader-box wbcover upimg f-left"
+                                        style="margin-left:0;width:150px;height:120px;"></div>
+                                    <small class="f-cgray f-left f-mgl10">最多上传3张，图片最大支持500kb</small>
+                                </div>
+                            </td>
+                        </tr> -->
+                        </template>
+                    </tbody>
+                </table>
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>服务与承诺</div> -->
+                    <div class="u-title f-left">服务与承诺</div>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>承诺送达时间：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul>
+                                        <li v-on:click="context.changeDeliveryTime(1)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.deliveryTime==1}"></i>当天</li>
+                                        <li v-on:click="context.changeDeliveryTime(2)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.deliveryTime==2}"></i>24小时</li>
+                                        <li v-on:click="context.changeDeliveryTime(3)"><i v-bind:class="{'u-radio':true,'icon-radiosel':context.deliveryTime==3}"></i><label
+                                                id="deliveryTimeLi">7天</label></li>
+                                    </ul>
+                                    <input id="hiddeliveryTime" type="hidden" v-model="context.deliveryTimeStr"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" target="deliveryTimeLi" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100"><span class="f-cred"></span>承诺：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul>
+                                        <li v-on:click="context.checkPromise(1)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckPromise(1)}"></i>7天无理由退货</li>
+                                        <li v-on:click="context.checkPromise(2)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckPromise(2)}"></i>原产地直供</li>
+                                        <li v-on:click="context.checkPromise(3)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckPromise(3)}"></i>缺重包退</li>
+                                        <li v-on:click="context.checkPromise(4)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckPromise(4)}"></i>坏了包赔</li>
+                                        <li v-on:click="context.checkPromise(5)"><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckPromise(5)}"></i><label
+                                                id="promiseLi">假一赔十</label></li>
+                                    </ul>
+                                    <input id="hidpromise" type="hidden" v-model="context.promiseStr" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" target="promiseLi" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" v-on:click="context.goBack">上一步</a>
+                    <a class="u-button primary" v-on:click="context.save">发布</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+</body>
+
+</html>

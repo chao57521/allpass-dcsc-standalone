@@ -36,8 +36,12 @@ var allpasshve;
             /*初始化静态数据*/
             channelonanalysis.prototype.renderData = function () {
                 var self = channelonanalysisself;
-                var parentObj = parent["storepromoplanself"];
-                var tempList = parentObj.onsiteAnaysisList;
+                var parentObj = (window.parent && window.parent !== window) ? parent["storepromoplanself"] : null;
+                var tempList = (parentObj && parentObj.onsiteAnaysisList && parentObj.onsiteAnaysisList.length) ? parentObj.onsiteAnaysisList : [
+                    { Channel: "搜索推广", Feature: "关键词精准触达，搜索意图明确", DrainageIndex: "42.6%", DrainageAccuracy: 4.5, DrainageEffect: 4 },
+                    { Channel: "信息流推广", Feature: "按兴趣标签推荐，曝光量大", DrainageIndex: "35.2%", DrainageAccuracy: 4, DrainageEffect: 3.5 },
+                    { Channel: "站内活动", Feature: "活动会场集中引流，转化率高", DrainageIndex: "25.8%", DrainageAccuracy: 3.5, DrainageEffect: 4 }
+                ];
                 tempList.forEach(function (item) {
                     var accuracy = parseFloat(item.DrainageAccuracy);
                     item.accuracyList = [];

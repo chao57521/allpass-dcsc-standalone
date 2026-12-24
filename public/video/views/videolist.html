@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>奥派短视频运营一体化教学平台软件</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/video/student.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/vuecountto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/videolist.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="f-bgwhite">
+    <form>
+        <div class="f-layerpd" style="height: 540px;overflow-y: auto;">
+            <div class="m-formbox works videolist re-videolist">
+                <ul class="work-list material f-clear" style="margin:0;padding:0;">
+                    <li class="item" v-for="(item,index) in context.videoList"
+                        v-bind:class="index==context.selectIndex?'selected':''" v-on:click="context.chooseVideo(index)" style="position: relative;">
+                        <!-- <span class="join" v-if="item.VideoID==context.selectId">已加入</span> -->
+                        <span class="join" v-if="item.VideoID==context.selectId"></span>
+                        <span class="select" v-if="context.selectIndex == index"><i
+                                class="iconfont icon-gou"></i></span>
+                        <div class="imgbox">
+                            <a class="icon-play" v-on:click="context.videoview(item.VideoID,item.VideoWidth,item.VideoHeight);">
+                                <i class="icon-24gf-playCircle"></i>
+                            </a>
+                            <img v-bind:src="item.VideoImageUrl==''?'../../images/video/normal.png':(context.coverImageUrl+item.VideoImageUrl)">
+                        </div>
+                        <div class="f-pd10">
+                            <div class="f-clear">
+                                <div v-text="item.VideoName" v-bind:title="item.VideoName" class="f-toe f-left"
+                                    style="width: 120px;line-height: 24px;"></div>
+                                <small class="worksize f-right f-cgray"><span v-text="item.VideoWidth+'px'"></span>*<span
+                                        v-text="item.VideoHeight+'px'"></span></small>
+                            </div>
+                            <div class="f-cgray"><small v-text="item.AddDate.replace('T',' ')"></small></div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="m-nodata" v-if="context.isRender&&context.videoList.length<= 0">
+                </div>
+            </div>
+            <ap-pager id="pager"></ap-pager>
+        </div>
+        <div class="m-btns">
+            <a id="cancelBtn" class="u-button default" v-on:click="context.cancel">取消</a>
+            <a id="butSave" class="u-button primary" v-on:click="context.confirm()">确定</a>
+        </div>
+    </form>
+
+   
+</body>
+
+</html>

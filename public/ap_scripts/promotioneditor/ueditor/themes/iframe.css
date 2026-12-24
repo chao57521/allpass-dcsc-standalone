@@ -1,0 +1,129 @@
+/*�����������������Լ���css*/
+/* 素材列表 */
+.display-flex{display: flex;}
+ .material-list.picshow li img { max-width: 160px!important; max-height:120px!important;}
+ .f-mgt5{margin-top: 5px;}
+.f-mgl5{margin-left: 5px;}
+.f-mgt50{margin-top: 50px;}
+.f-mgl50{margin-left: 50px;}
+.f-mgl10{margin-left: 10px;}
+.f-mgl15{margin-left: 15px;}
+.f-mgl20{margin-left: 20px;}
+.f-mgl40{margin-left: 40px;}
+.f-mgt10{margin-top: 10px;}
+.f-mgt15{margin-top:15px;}
+.f-mgt20{margin-top: 20px;}
+.f-mgt30{margin-top: 30px;}
+.f-mgr10{margin-right: 10px;}
+.f-mgr20{margin-right: 20px;}
+.f-pdt50{padding-top: 50px;}
+.f-pdt30{padding-top: 30px;}
+.f-pdb30{padding-bottom: 30px;}
+.f-pdt20{padding-top: 20px;}
+.f-pd10{padding: 10px;}
+.f-pd20{padding: 20px;}
+.f-pdtb20{padding:20px 0;}
+.f-pdtb10{padding:10px 0;}
+.f-pdlr10{padding:0 10px;}
+.f-pdtb5{padding:5px 0;}
+.f-pdlr20{padding:0 20px;}
+.f-pdlr10{padding:0 10px;}
+.f-pdtb10{padding:10px 0;}
+.f-mglr5{margin-left: 5px;margin-right: 5px;}
+.f-mgl10{margin-left: 10px;}
+.f-pdl15{padding-left: 15px;}
+.f-pdl10{padding-left: 10px;}
+.f-pdl30{padding-left: 30px;}
+.f-mgt30{margin-top: 30px;}
+.f-pdt50{padding-top: 50px;}
+.f-pdt10{padding-top:10px;}
+.f-pdt5{padding-top:5px;}
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%;
+    font-weight: 500;
+        margin: 0;
+    padding: 0;
+    word-break: break-all;
+    word-wrap: break-word;
+    font: 14px/1.4 微软雅黑;
+    color:#333;
+}
+/*按钮 start*/
+.m-btns{ text-align: center; padding: 20px 0;}
+.bodyScroll .m-btns { position: absolute; bottom: 40px; left: 30px; right: 30px; padding: 0; }
+.u-button, a.u-button { display: inline-block; color: #557cfe;border:0; min-width:80px; padding:0px 10px; height:32px; line-height: 32px; text-align: center; border-radius:5px; margin: 0 5px; }
+.u-button:hover, a.u-button:hover { opacity: 0.8;}.u-button i{ color:#878787; margin-right:5px; vertical-align: -1px; }
+.u-button.gray,.u-button.gray:hover { background-image: linear-gradient(to bottom, #ddd , #ddd);border:1px solid #ddd; color: #aaa;cursor: default;pointer-events: none;}
+.bodyScroll .m-btns .u-button { margin: 0; }
+.bodyScroll .m-btns .u-button + .u-button { margin-left: 15px; }
+.u-button.f-corg,.u-button.primary,.u-button.primary:hover{ background: #557cfe; border: 1px solid #557cfe; color: #fff;}
+.u-button.wechat { background: #07c160; border: 1px solid #07c160; color: #fff;}
+.u-button.f-cwhite,.u-button.default{ color: #557cfe; font-size: 14px; background: none!important; border: 1px solid #557cfe;}
+.u-button.f-cred,.u-button.delete{ background: #ff5d5d; border: 1px solid #ff5d5d; color: #fff; }
+.u-button.f-corg i{ color:#fff;}
+.u-button.w60{ width:60px;}
+.u-button.f-orgborder{ color:#557cfe; border:1px solid #557cfe; background:#fff4e6;}
+.u-button.unabled{background:#dddddd; border:1px solid #d1d1d1; color:#999; cursor:default;}
+/*按钮 end*/
+/* 设置内联, 减少浮动带来的bug */
+.f-left,
+.f-right {
+    display:inline;
+}
+.f-left {
+    float:left;
+}
+.f-right {
+    float:right;
+}
+/* 清理浮动 */
+.f-clear:after {
+    visibility:hidden;
+    display:block;
+    font-size:0;
+    content:" ";
+    clear:both;
+    height:0;
+}
+.f-clear {
+    zoom:1; /* for IE6 IE7 */
+}
+.material-list{display : -webkit-box; display : -ms-flexbox; display : flex; -ms-flex-wrap: wrap; flex-wrap : wrap; position : relative; padding:20px 0 0 30px;}
+.material-list li{position : relative; width : 160px; height : 120px; margin : 0 20px 20px 0; border : 1px solid #d4d2d2; border-radius : 4px; overflow : hidden; -webkit-transform-origin: 50% 10%; transform-origin : 50% 10%; -webkit-transition : .2s ease-in-out; transition : .2s ease-in-out; background : #fff; cursor: pointer;}
+.material-list li .thumb{position : absolute; left:0; right:0; bottom: 0; top: 0; background : #313131; background-size : cover; background-position: 50%}
+.material-list li.selected,
+/* .material-list li:hover{border-color : rgba(85, 124, 254, .36); box-shadow : 2px 3px 20px rgba(85, 124, 254, .36); -webkit-transform : scale(1.07); transform : scale(1.07)} */
+.material-list li .select{display: block; position: absolute; z-index: 999; right: 0; top: 0; width: 44px; height: 44px; top: 0; background:transparent; font-size: 22px; color: #557cfe; opacity: 0; cursor: pointer; -webkit-transition: .2s ease-in-out; transition: .2s ease-in-out; -moz-transition: .2s ease-in-out; -ms-transition: .2s ease-in-out; -o-transition: .2s ease-in-out;}
+.material-list li .select:before{content : ""; position : absolute; z-index: 999; display : block; width: 200%; height: 80%; top: -120%; left: -40%; background : #07C51D; -webkit-transform-origin: left bottom; transform-origin : left bottom; -webkit-transform : rotate(45deg); transform : rotate(45deg); opacity : 0; z-index : 0; -webkit-transition : .2s; transition : .2s}
+.material-list li.selected .select{opacity : 1; -webkit-transition: .2s; transition : .2s; -webkit-transform : scale(1) !important; transform : scale(1) !important;}
+.material-list li.selected .select:before{-webkit-transition: .5s ease-in-out; transition : .5s ease-in-out; opacity : 1}
+.material-list li.selected .select i{color: #fff; font-size:16px; position: absolute; top:3px; right:3px}
+.material-list li .thumb .type-icon{position : absolute; width : 42px; height : 42px; top : 50%; left : 50%; margin : -21px 0 0 -21px; border-radius: 50%; background : rgba(0, 0, 0, .4); text-align : center; line-height : 42px;}
+.material-list li .thumb .type-icon i{color: #fff;}
+.material-list li .thumb .duration{ position: absolute; height: 20px; padding: 0 12px; left: 0; bottom: 0; background: -webkit-gradient(linear, left top, right top, from(#232323), to(#111)); background: linear-gradient(90deg, #232323, #111); border-radius: 0 4px 0 0; line-height: 20px; font-size: 12px; color: #fff; -webkit-border-radius: 0 4px 0 0; -moz-border-radius: 0 4px 0 0; -ms-border-radius: 0 4px 0 0; -o-border-radius: 0 4px 0 0; }
+.material-list li .btn-create { height: 120px; display: block;}
+.material-list li .btn-create .icon-add {position : absolute; width : 42px; height : 42px; top : 50%; left : 50%; margin : -30px 0 0 -21px; border-radius: 50%; background :#fff; color:#557cfe; text-align : center; line-height : 42px; font-size: 28px;}
+.material-list li .btn-create p { font-size: 12px; color: #999; text-align: center; position: absolute; left: 0; right:0; bottom:10px;}
+.material-list li .thumb .videoname { opacity: 0; position: absolute; background: rgba(0, 0, 0, .4); color: #fff; height: 25px; line-height: 25px; left:0; right:0; top: 0; padding: 0 5px;}
+.material-list li .thumb .operate { position: absolute; bottom: 5px; right: 5px; opacity: 0;}
+.material-list li .thumb .operate i { border-radius: 100%; width: 15px; height: 15px; text-align: center; color: #c3c9d4;  display: inline-block; -webkit-border-radius: 100%; -moz-border-radius: 100%; -ms-border-radius: 100%; -o-border-radius: 100%; }
+.material-list li .thumb .operate i:hover {color: #557cfe;}
+.material-list li:hover .thumb .operate ,.material-list li:hover .thumb .videoname{ opacity: 1;}
+
+.material-list-product li{width:100%;height:auto;box-sizing: border-box;}
+.material-list-product li .product-info-right{position: relative;flex:1;width: 100%;}
+.material-list-product li .product-info-bottom{position: absolute;left:0;right:0;bottom:10px;}
+.material-list-product li.selected .select i{top: 1px;right: 7px;}
+
+.material-list.large { padding:20px 0 0 15px; width: 100%;}
+.material-list.large li{ width : 220px; height : 165px; margin : 0 30px 30px 0;}
+
+.m-materialoperate { padding:15px 30px 0;}
+.m-materialoperate i { display: inline-block; margin-right: 5px;}
+.m-materialoperate .downmetril a { display: inline-block;  padding: 0 10px; position: relative;}
+.m-materialoperate .downmetril a i { font-size:18px; color: #557cfe; vertical-align: 0;}
+.m-materialoperate .downmetril a:first-child:before { content: ""; width: 1px; height: 12px; background: #ccc; position: absolute; right:-2px; top:8px;}
+.m-materialoperate .downmetril a:hover { text-decoration: none; border-bottom: 0;}
+
+.material-list li .thumb .audioimg { position: absolute; top:50%; left: 50%; margin: -40px 0 0 -40px; width:80px; height:80px; vertical-align:middle; overflow: hidden;}
+.material-list li .thumb .audioimg img { display: block; width:100%; height:100%;}

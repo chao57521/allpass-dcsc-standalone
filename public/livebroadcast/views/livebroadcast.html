@@ -130,7 +130,7 @@
                                         <ul v-show="context.babyPushInfo.ProductTitle!=''">
                                             <li>
                                                 <dl>
-                                                    <dt><img v-bind:src="context.imgurl+'livebroadcast/'+context.babyPushInfo.ProductImage"></dt>
+                                                    <dt><img v-bind:src="context.imgurl+'livebroadcast/'+(context.babyPushInfo.ProductImage||'product1.svg')"></dt>
                                                     <dd class="flex-con">
                                                         <span class="f-toe" v-text="context.babyPushInfo.ProductTitle"></span>
                                                         <p>￥<strong v-text="context.babyPushInfo.ProductPrice"></strong></p>
@@ -185,7 +185,7 @@
                                         <tr v-for="(item,index) in context.babyPushList">
                                             <td class="f-tal">
                                                 <div class="img-wrapper" style="width:46px;height:46px;">
-                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+item.ProductImage"
+                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+(item.ProductImage||'product1.svg')"
                                                         class="m-hvcenter">
                                                 </div>
                                             </td>
@@ -228,7 +228,7 @@
                                             </td>
                                             <td class="f-tal">
                                                 <div class="img-wrapper" style="width:46px;height:46px;">
-                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+item.CouponsImage"
+                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+(item.CouponsImage||'coupon.svg')"
                                                         class="m-hvcenter">
                                                 </div>
                                             </td>
@@ -315,7 +315,7 @@
                                             </td>
                                             <td class="f-tal">
                                                 <div class="img-wrapper" style="width:46px;height:46px;">
-                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+item.SeckillImage"
+                                                    <img v-bind:src="context.imgurl+'livebroadcast/'+(item.SeckillImage||'seckill.svg')"
                                                         class="m-hvcenter">
                                                 </div>
                                             </td>

@@ -100,10 +100,10 @@
                             <div class="m-dscon m-showbox showh150 f-mgt10" v-bind:class="context.moduleType==1?'cur':''">
                                 <div class="m-dssubtitle" v-show="!context.hasHeadComplete">设置店铺名称</div>
                                 <div class="header-shop" v-show="context.hasHeadComplete">
-                                    <div class="bg-shop"><img v-bind:src="context.imgurl+context.BackGroudImg.ImgUrl"
+                                    <div class="bg-shop"><img v-bind:src="context.imgurl+(context.BackGroudImg.ImgUrl||'shop_banner.svg')"
                                             style="height: 150px;width: 449px;"></div>
                                     <div class="info-header-shop display-flex">
-                                        <div class="logo-shop"><img v-bind:src="context.imgurl+context.LogoImg.ImgUrl"></div>
+                                        <div class="logo-shop"><img v-bind:src="context.imgurl+(context.LogoImg.ImgUrl||'shop_logo.svg')"></div>
                                         <div class="descr-shop f-mgl20">
                                             <h3 v-text="context.shopInfo.ShopName"></h3>
                                             <p class="f-mgt10" v-text="context.shopInfo.Introduction"></p>
@@ -156,7 +156,7 @@
                                             <h2 class="u-title2"><em class="driver"></em>店铺海报</h2>
                                         </div>
                                         <div class="img-wrapper">
-                                            <img v-bind:src="context.imgurl+context.ShopPosterImg.ImgUrl" style="width:427px;height: 150px;">
+                                            <img v-bind:src="context.imgurl+(context.ShopPosterImg.ImgUrl||'shop_banner.svg')" style="width:427px;height: 150px;">
                                         </div>
                                     </div>
                                     <div class="item-module-shop">
@@ -164,7 +164,7 @@
                                             <h2 class="u-title2"><em class="driver"></em>主推商品海报</h2>
                                         </div>
                                         <div class="img-wrapper">
-                                            <img v-bind:src="context.imgurl+context.MainPosterImg.ImgUrl">
+                                            <img v-bind:src="context.imgurl+(context.MainPosterImg.ImgUrl||'fruit_orange.svg')">
                                         </div>
                                     </div>
                                     <div class="item-module-shop">
@@ -172,7 +172,7 @@
                                             <h2 class="u-title2"><em class="driver"></em>活动海报</h2>
                                         </div>
                                         <div class="img-wrapper">
-                                            <img v-bind:src="context.imgurl+context.AtivePosterImg.ImgUrl">
+                                            <img v-bind:src="context.imgurl+(context.AtivePosterImg.ImgUrl||'fruit_apple.svg')">
                                         </div>
                                     </div>
                                     <div class="item-module-shop" v-show="context.saveModuleEntity.HotProduct==1">
@@ -181,7 +181,7 @@
                                         </div>
                                         <ul class="product-list f-clear">
                                             <li v-for="(item,index) in context.productList">
-                                                <img v-bind:src="context.imgurl+context.GetProductImg(item.ProductImg)">
+                                                <img v-bind:src="context.imgurl+(context.GetProductImg(item.ProductImg)||'fruit_orange.svg')">
                                                 <div class="name-product f-toe" v-text="item.ProductTitle"></div>
                                                 <div class="f-clear">
                                                     <strong>{{'￥'+context.getPriceList(item.Specification)}}</strong>
@@ -220,7 +220,7 @@
                                                     id="divImgLogo">
 
                                                     <img name="coverPhoto" v-if="context.LogoImg.ImgUrl!=''" class="f-left"
-                                                        v-bind:src="context.imgurl+context.LogoImg.ImgUrl">
+                                                        v-bind:src="context.imgurl+(context.LogoImg.ImgUrl||'shop_logo.svg')">
 
                                                     <div id="ImgLogo"></div>
                                                     <input id="hidImgLogo" type="hidden" v-model="context.LogoImg.ImgUrl"
@@ -241,7 +241,7 @@
                                                 <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
                                                     id="divImgBackGroudImg">
                                                     <img name="coverPhoto" class="f-left" v-if="context.BackGroudImg.ImgUrl!=''"
-                                                        v-bind:src="context.imgurl+context.BackGroudImg.ImgUrl">
+                                                        v-bind:src="context.imgurl+(context.BackGroudImg.ImgUrl||'shop_banner.svg')">
                                                     <div id="ImgBackGroudImg"></div>
                                                     <input id="hidImgBackGroudImg" type="hidden" v-model="context.BackGroudImg.ImgUrl"
                                                         data-check="required:true" data-checkmsg="required:'请上传图片'"
@@ -357,7 +357,7 @@
                                                     <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
                                                         id="divShopPosterImg">
                                                         <img name="coverPhoto" class="f-left" v-if="context.ShopPosterImg.ImgUrl!=''"
-                                                            v-bind:src="context.imgurl+context.ShopPosterImg.ImgUrl">
+                                                            v-bind:src="context.imgurl+(context.ShopPosterImg.ImgUrl||'shop_banner.svg')">
                                                         <div id="ShopPosterImg"></div>
                                                         <input id="hidShopPosterImg" type="hidden" v-model="context.ShopPosterImg.ImgUrl"
                                                             data-check="required:true" data-checkmsg="required:'请上传图片'"
@@ -390,7 +390,7 @@
                                                     <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
                                                         id="divMainPosterImg">
                                                         <img name="coverPhoto" class="f-left" v-if="context.MainPosterImg.ImgUrl!=''"
-                                                            v-bind:src="context.imgurl+context.MainPosterImg.ImgUrl">
+                                                            v-bind:src="context.imgurl+(context.MainPosterImg.ImgUrl||'fruit_orange.svg')">
                                                         <div id="MainPosterImg"></div>
                                                         <input id="hidMainPosterImg" type="hidden" v-model="context.MainPosterImg.ImgUrl"
                                                             data-check="required:true" data-checkmsg="required:'请上传图片'"
@@ -413,7 +413,7 @@
                                                     <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:150px;height:120px;"
                                                         id="divAtivePosterImg">
                                                         <img name="coverPhoto" class="f-left" v-if="context.AtivePosterImg.ImgUrl!=''"
-                                                            v-bind:src="context.imgurl+context.AtivePosterImg.ImgUrl">
+                                                            v-bind:src="context.imgurl+(context.AtivePosterImg.ImgUrl||'fruit_apple.svg')">
                                                         <div id="AtivePosterImg"></div>
                                                         <input id="hidAtivePosterImg" type="hidden" v-model="context.AtivePosterImg.ImgUrl"
                                                             data-check="required:true" data-checkmsg="required:'请上传图片'"

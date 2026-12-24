@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>AP智能视频合成工具</title>
+  <link rel="stylesheet" href="../../styles/video/base.css">
+  <link rel="stylesheet" href="../../styles/video/common.css">
+  <link rel="stylesheet" href="../../styles/video/animation.css">
+  <link rel="stylesheet" href="../../styles/video/student.css">
+  <link rel="stylesheet" href="../../styles/video/video.css">
+  <link rel="stylesheet" href="../../iconfont/iconfont.css">
+
+  <!--UI框架-->
+  <script>
+    document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <!--基础js-->
+  <script>
+    document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/jscolor.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <!--数据埋点和上传-->
+  <script>
+    document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/dbp/ap_dbp.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <!--框架公共方法-->
+  <script>
+    document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <!--弹出层-->
+  <script>
+    document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <!--项目公共方法-->
+  <script>
+    document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+  <script>
+    document.write('<script src="../../ap_scripts/basic/common.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../../ap_scripts/basic/videoplay.js?v=' + sessionStorage.version + '"><\/script>')
+    document.write('<script src="../viewmodels/videoedit.js?v=' + sessionStorage.version + '"><\/script>')
+  </script>
+
+</head>
+
+<body>
+  <form>
+    <!--头部内容-->
+    <div class="ajaxLoadDiv" id="toolsheader">
+      <div class="g-header">
+        <div class="m-logo f-left">
+          <span class="logo f-left"></span>
+          <em class="softname f-left">短视频营销-短视频后期剪辑</em>
+        </div>
+      </div>
+      <div class="pagetop" id="pagetopbtn"><em></em></div>
+    </div>
+
+    <!--编辑内容区域-->
+    <div class="g-wrap videomain f-clear">
+      <div class="m-stagebar f-clear">
+        <span class="stagebarname f-left"><i class="icon-stage"></i><span v-text="context.videoName">素材</span></span>
+        <div style="font-size: 15px;left: 250px;position: absolute; width:750px;" class="attr f-left">
+          <div v-show="context.pageIsLoad&&context.getAudioContent()==''">
+            <span v-on:click="context.addAudio(1)" class="no f-left"
+              style="text-decoration: underline;cursor: pointer;">选择背景音乐</span>
+          </div>
+          <div v-show="context.pageIsLoad&&context.getAudioContent()!=''">
+            <span v-on:click="context.addAudio(3)" class="no f-left f-toe" style="text-decoration: underline;cursor: pointer;max-width: 600px"
+              v-text="context.getAudioContent().Name" v-bind:title="context.getAudioContent().Name">
+            </span>
+            <div class="duration f-left" style="margin-left: 20px;color: #666;"><span v-bind:title="parseFloat(context.getAudioContent().CutDuration*context.cycle).toFixed(2)+'S'"
+                v-text="parseFloat(context.getAudioContent().CutDuration*context.cycle).toFixed(2)+'S'"class="f-toe" style="display: inline-block;max-width: 582px;"></span></div>
+            <div class="action f-left" style="margin-left: 20px;color: #666;">
+              <a style="margin-left: 1px;" title="替换" v-on:click="context.addAudio(2)" class="btn"><i
+                  style="font-size: 15px;" class="iconfont icon-geshizhuanhuan"></i></a>
+              <a style="margin-left: 1px;" title="删除" v-on:click="context.RemoveAudio" class="btn"><i
+                  style="font-size: 15px;" class="iconfont icon-shanchu"></i></a>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="f-right m-iconoper">
+          <a href="javascript:void(0)" class="u-button default" v-on:click="context.videoView()">预览</a>
+          <!-- <a href="javascript:void(0)" class="u-button default">保存</a> -->
+          <a href="javascript:void(0)" class="u-button primary" v-on:click="context.submitVideo()">提交</a>
+        </div>
+      </div>
+      <div class="freedom-edit editbox">
+        <!-- 左侧添加场 -->
+        <div class="scene-box">
+          <div class="scene">
+            <ul class="list">
+              <li v-for="(item,index) in context.videoEditInfo" v-bind:class="item.isSelect==1?'item active':'item'"
+                v-on:click.stop="context.detailClick(index,item.VideoDetailID,item.MaterialName,true)">
+                <div class="material" v-if="item.MaterialType>0">
+                  <img v-bind:src="context.formatVideoUrl(item.MaterialName)" />
+                </div>
+                <div style="font-size: 10px;" class="attr" v-if="item.MaterialType>0">
+                  <span class="no" v-text="index+1"></span>
+                  <div class="duration">
+                    <span v-text="item.VideoTimeLength.toFixed(2)+'S'"></span>
+                  </div>
+                  <div class="action">
+                    <a style="margin-left: 1px;" class="btn" title="替换"
+                      v-on:click.stop="context.editVideoDetail(index,item.VideoDetailID,item.MaterialName,1,item.OriginalFilename,item.OriginalTime,item.MaterialType,item.Width,item.Height,item.OriginalName)"><i
+                        style="font-size: 10px;" class="iconfont icon-geshizhuanhuan"></i></a>
+                    <a style="margin-left: 1px;" class="btn" title="编辑"
+                      v-on:click.stop="context.editVideoDetail(index,item.VideoDetailID,item.MaterialName,2,item.OriginalFilename,item.OriginalTime,item.MaterialType,item.Width,item.Height,item.OriginalName)"><i
+                        style="font-size: 10px;" class="iconfont icon-edit"></i></a>
+                    <a style="margin-left: 1px;" class="btn" title="删除"
+                      v-on:click.stop="context.deleteVideoDetail(index)"><i style="font-size: 10px;"
+                        class="iconfont icon-shanchu"></i></a>
+                  </div>
+                </div>
+
+                <div class="material" v-if="item.MaterialType==0">
+                  <p>请添加图片/视频素材</p>
+                </div>
+                <div style="font-size: 10px;" class="attr" v-if="item.MaterialType==0">
+                  <span class="no" v-text="index+1"></span>
+                  <div class="action">
+                    <!--<a class="btn" title="添加" v-on:click.stop="context.editVideoDetail(index,item.VideoDetailID,item.MaterialName,1)"><i
+                        class="icon-edit"></i></a>-->
+
+                    <a class="btn" title="删除" v-on:click.stop="context.deleteVideoDetail(index)"><i
+                        style="font-size: 10px;" class="iconfont icon-shanchu"></i></a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <a class="btn-add" v-on:click="context.addVideoDetail()"><i class="iconfont icon-jia" style="font-size:48px;"></i><cite>添加场景</cite></a>
+          </div>
+        </div>
+        <!-- 中间视频操作 -->
+        <div class="preview-dubbing-timeaxis">
+          <div class="m-size">
+            <!-- <i class="icon-size"></i> --><span v-text="context.videoSize"></span>
+          </div>
+          <div class="vision-player no-scene">
+            <!-- 显示视频 -->
+            <div id="vision-content" class="vision-content" style="width:750px; height:400px; background-color: #eee;">
+              <div class="vision-edit-container" style="display: none;"></div>
+              <canvas id="canvas" v-bind:width="context.canvasWidth" v-bind:height="context.canvasHeight" style="position: absolute;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%,-50%);"></canvas>
+              <!--视频隐藏-->
+              <video id="videoObj" style="display: none;"></video>
+              <!--封面图片隐藏-->
+              <img style="display: none;" id="imgFaceObj" src="" />
+              <div id="showContent" class="vision-html-container" style="
+                position: absolute; 
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%,-50%);"
+                v-bind:style="{width:context.canvasWidth+'px',height:context.canvasHeight+'px'}">
+                <!-- <img src="../../images/video/pic01.png" class="videoimg"> -->
+                <!--文本-->
+                <!-- <span parTagType="2" tagType="1" id="textShow" style="
+                display: none;
+                user-select: none; 
+                padding: 8px; 
+                line-height: 1em; 
+                white-space: nowrap; 
+                position: absolute;
+                z-index:1001"></span> -->
+                <!--字幕-->
+                <span id="subtitleShow" class="vision-view vision-text vision-grab" style="
+                display: none;
+                user-select: none; 
+                padding: 8px;
+                line-height: 1em; 
+                white-space: nowrap; 
+                overflow: hidden;
+                position: absolute; text-align: center; left: 0; right: 0;"
+                  v-bind:style="{bottom:context.canvasHeight*0.042+'px'}"></span>
+                <!--贴图-->
+                <!-- <span parTagType="2" tagType="2" id="imageShow" class="vision-view vision-pinup vision-grab" style="
+                display: none;"></span> -->
+
+                <!--音频-->
+                <audio id="play" src=""></audio>
+                <audio id="play_data" src=""></audio>
+
+                <audio v-for="item in context.videoEditInfoEdit.AudioContent" preload="load"
+                  v-bind:src="context.voiceReadUrlProject+item.Url" v-bind:id="item.Url" name="audioPlay"
+                  isplay="2"></audio>
+
+                <audio id="backAudio" src="" loop></audio>
+              </div>
+            </div>
+            <!-- 控制播放 -->
+            <div class="player-action">
+              <div class="btn-group">
+                <a v-on:click="context.playOrPause()" v-bind:class="context.videoPlay==2?'btn-stop':'btn-play'"
+                  title="播放"><i v-bind:class="context.videoPlay==2?'iconfont icon-zanting':'iconfont icon-24gf-play'"></i></a>
+                <!-- <a class="btn-stop" title="停止"><i class="icon-stop"></i></a> -->
+                <span v-show="context.videoEditInfoEdit.VideoSpeed!=''" class="speed"
+                  v-text="'X'+context.videoEditInfoEdit.VideoSpeed"></span>
+              </div>
+              <div class="player-slider">
+                <input id="videoRange" type="range" min="0" v-bind:max="context.videoRangeTime" step="0.01"
+                  parTagType="4">
+              </div>
+              <span class="timeupdate"><span id="videoTimeCurrent">00:00.00</span>/<span
+                  v-text="context.videoTime"></span></span>
+            </div>
+          </div>
+          <!-- 视频剪辑 -->
+          <div class="videoeffects f-clear">
+            <div class="f-left">
+              <!-- <a class="">剪切</a> -->
+              <a v-bind:class="context.videoEditInfoEdit.IsRunBack==1?'cur':''"
+                v-on:click="context.videoRunBackward()">倒放</a>
+              <a class="" v-on:click="context.videoSpeedChangeClick(1)">倍速+</a>
+              <a class="" v-on:click="context.videoSpeedChangeClick(2)">倍速-</a>
+            </div>
+            <div class="f-right">
+              <i class="icon-kuaitui iconfont" v-on:click="context.goTime(1)"></i>
+              <i class="icon-kuaijin iconfont" v-on:click="context.goTime(2)"></i>
+            </div>
+          </div>
+          <!-- 视频时间剪辑 -->
+          <div class="time-axis">
+            <div class="axis-side">
+              <i class="iconfont icon-shanchu" title="删除" v-on:click="context.deleteContent()"></i>
+              <ul class="category">
+                <li class="item">文本</li>
+                <li class="item">字幕</li>
+                <li class="item">贴图</li>
+                <li class="item">音频</li>
+              </ul>
+            </div>
+            <div id="axis-content" class="axis-content">
+              <!-- 时间轴 -->
+              <ul class="time-list" v-bind:style="context.timeLineWidth()">
+                <li v-for="(item,index) in context.videoTimeList" v-bind:data-time="context.formatVideoTime(item.time)"
+                  class="item" style="width:80px;">
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                </li>
+
+                <li v-for="(item,index) in context.videoTimeListFill"
+                  v-bind:data-time="context.formatVideoTime(item.time)" class="item" style="width:80px;">
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                  <span class="dial"></span>
+                </li>
+
+              </ul>
+              <!-- 文本条 -->
+              <div class="piece-list" v-bind:style="context.timeLineWidth()">
+                <div class="piece-range">
+                  <div tag="content" parTagType="1" tagType="1"
+                    v-for="(item,index) in context.videoEditInfoEdit.TextContent"
+                    v-bind:class="context.textEditIndex==index?'piece active':'piece'"
+                    v-bind:style="{left: item.ContentLeft+'px',width: item.ContentWidth +'px' }"
+                    v-bind:sindex="'text_'+index" v-bind:index="index" name="textDivContent" v-bind:text="item.Text"
+                    v-bind:startTime="item.StartTime" v-bind:duration="item.Duration" v-bind:left="item.Left"
+                    v-bind:top="item.Top" v-bind:fontstyle="item.FontStyle" v-bind:fontSize="item.FontSize"
+                    v-bind:color="item.Color" v-bind:startAnimation="item.StartAnimation"
+                    v-bind:endAnimation="item.EndAnimation">
+                    <span tag="text" parTagType="1" tagType="1" v-bind:index="index" class="text"
+                      v-text="item.Text"></span>
+                    <div tag="left" parTagType="1" tagType="1" v-bind:index="index" class="resize resize-left"></div>
+                    <div tag="right" parTagType="1" tagType="1" v-bind:index="index" class="resize resize-right"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- 字幕条 -->
+              <div class="piece-list" v-bind:style="context.timeLineWidth()">
+                <div class="piece-range">
+                  <div tag="content" parTagType="1" tagType="2"
+                    v-for="(item,index) in context.videoEditInfoEdit.SubtitleContent"
+                    v-bind:class="context.subtitleEditIndex==index?'piece active':'piece'"
+                    v-bind:style="{left: item.ContentLeft+'px',width: item.ContentWidth +'px' }"
+                    v-bind:sindex="'subtitle_'+index" v-bind:index="index" name="subtitleDivContent"
+                    v-bind:text="item.Text" v-bind:startTime="item.StartTime" v-bind:duration="item.Duration"
+                    v-bind:fontstyle="item.FontStyle" v-bind:fontSize="item.FontSize" v-bind:color="item.Color">
+                    <span tag="text" parTagType="1" tagType="2" v-bind:index="index" class="text"
+                      v-text="item.Text"></span>
+                    <div tag="left" parTagType="1" tagType="2" v-bind:index="index" class="resize resize-left"></div>
+                    <div tag="right" parTagType="1" tagType="2" v-bind:index="index" class="resize resize-right"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- 贴图条 -->
+              <div class="piece-list" v-bind:style="context.timeLineWidth()">
+                <div class="piece-range">
+                  <div tag="content" parTagType="1" tagType="3"
+                    v-for="(item,index) in context.videoEditInfoEdit.ImageContent" name="imageDivContent"
+                    v-bind:class="context.imageEditIndex==index?'piece active':'piece'"
+                    v-bind:style="{left: item.ContentLeft+'px',width: item.ContentWidth +'px' }"
+                    v-bind:sindex="'image_'+index" v-bind:index="index" v-bind:imageUrl="item.ImageUrl"
+                    v-bind:rate="item.Rate" v-bind:width="item.Width" v-bind:height="item.Height"
+                    v-bind:startTime="item.StartTime" v-bind:duration="item.Duration" v-bind:left="item.Left"
+                    v-bind:top="item.Top" v-bind:startAnimation="item.StartAnimation"
+                    v-bind:endAnimation="item.EndAnimation">
+                    <span tag="text" parTagType="1" tagType="3" v-bind:index="index" class="text"
+                      v-text="item.Name"></span>
+                    <div tag="left" parTagType="1" tagType="3" v-bind:index="index" class="resize resize-left"></div>
+                    <div tag="right" parTagType="1" tagType="3" v-bind:index="index" class="resize resize-right"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- 音频条 -->
+              <div class="piece-list" v-bind:style="context.timeLineWidth()">
+                <div class="piece-range">
+                  <div tag="content" parTagType="1" tagType="5"
+                    v-for="(item,index) in context.videoEditInfoEdit.AudioContent" name="audioDivContent"
+                    v-bind:class="context.audioEditIndex==index?'piece active':'piece'"
+                    v-bind:style="{left: item.ContentLeft+'px',width: item.ContentWidth +'px' }"
+                    v-bind:sindex="'audio_'+index" v-bind:index="index" v-bind:startTime="item.StartTime"
+                    v-bind:duration="item.Duration" v-bind:url="item.Url">
+                    <span tag="text" parTagType="1" tagType="5" v-bind:index="index" class="text"
+                      v-text="item.Name"></span>
+                  </div>
+                </div>
+              </div>
+              <!-- 控制线 -->
+              <div>
+                <div class="timeupdate-line">
+                  <div id="bar" class="bar" parTagType="3" style="left: 0px;position: absolute;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧操作 -->
+        <div class="material-box">
+          <!-- 文本 -->
+          <div v-bind:class="context.selectEditType==1?'edititem m-wordsedit show':'edititem m-wordsedit'">
+            <div class="edititeminner">
+              <ul class="m-wordlist">
+                <li>
+                  <span>字体</span>
+                  <ap-select id="fontSelect" swidth="125px" btnstyle="z-index: 1000;"
+                    v-bind:itemcallback="context.textFontSelect"></ap-select>
+                </li>
+                <li>
+                  <span>大小</span>
+                  <ap-select id="fontSizeSelect" swidth="125px" btnstyle="z-index: 999;"
+                    v-bind:itemcallback="context.textFontSizeSelect"></ap-select>
+                </li>
+                <li>
+                  <span>颜色</span>
+                  <input id="textColor" type="text" class="jscolor" style="width: 137px; vertical-align: 8px;">
+                </li>
+                <li id="textContentID">
+                  <span style="display: block;">文字内容</span>
+                  <textarea rows="2" id="textContentArea" style="width:185px;" v-model="context.textContent"
+                    data-check="required:true" maxlength="20"></textarea>
+                </li>
+              </ul>
+              <div class="f-clear">
+                <h3 class="m-textlisttitle">文字动画</h3>
+                <h4 class="m-textlisttitle sub">入场动画</h4>
+                <div class="m-textlist">
+                  <div class="list">
+                    <ul>
+                      <li v-bind:class="context.textStartAnimation==1?'cur':''"
+                        v-on:click="context.textInAnimationClick(1)">
+                        <a class="link" title="无效果">
+                          <p><img src="../../images/video/movenone.png" alt="无效果" class=""></p>
+                          <h4>无效果</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textStartAnimation==2?'cur':''"
+                        v-on:click="context.textInAnimationClick(2)" tag="a-fadein">
+                        <a class="link" title="淡入">
+                          <p><img src="../../images/video/movei.png" alt="淡入" class=""></p>
+                          <h4>淡入</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textStartAnimation==3?'cur':''"
+                        v-on:click="context.textInAnimationClick(3)" tag="a-fadeinR">
+                        <a class="link" title="从右移入">
+                          <p><img src="../../images/video/moveir.png" alt="从右移入" class=""></p>
+                          <h4>从右移入</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textStartAnimation==4?'cur':''"
+                        v-on:click="context.textInAnimationClick(4)" tag="a-fadeinL">
+                        <a class="link" title="从左移入">
+                          <p><img src="../../images/video/moveil.png" alt="从左移入" class=""></p>
+                          <h4>从左移入</h4>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <h4 class="m-textlisttitle sub">出场动画</h4>
+                <div class="m-textlist">
+                  <div class="list">
+                    <ul>
+                      <li v-bind:class="context.textEndAnimation==1?'cur':''"
+                        v-on:click="context.textOutAnimationClick(1)">
+                        <a class="link" title="无效果">
+                          <p><img src="../../images/video/movenone.png" alt="无效果" class=""></p>
+                          <h4>无效果</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textEndAnimation==2?'cur':''"
+                        v-on:click="context.textOutAnimationClick(2)" tag="a-fadeout">
+                        <a class="link" title="淡出">
+                          <p><img src="../../images/video/moveo.png" alt="淡出" class=""></p>
+                          <h4>淡出</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textEndAnimation==3?'cur':''"
+                        v-on:click="context.textOutAnimationClick(3)" tag="a-fadeoutR">
+                        <a class="link" title="从右淡出">
+                          <p><img src="../../images/video/moveor.png" alt="从右移出" class=""></p>
+                          <h4>从右移出</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.textEndAnimation==4?'cur':''"
+                        v-on:click="context.textOutAnimationClick(4)" tag="a-fadeoutL">
+                        <a class="link" title="从左淡出">
+                          <p><img src="../../images/video/moveol.png" alt="从左移出" class=""></p>
+                          <h4>从左移出</h4>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="m-savebutton" v-on:click="context.textSave()">保存</button>
+            </div>
+          </div>
+          <!-- 字幕 -->
+          <div v-bind:class="context.selectEditType==2?'edititem m-subtitleedit show':'edititem m-subtitleedit'">
+            <div class="edititeminner">
+              <ul class="m-wordlist">
+                <li>
+                  <span>字体</span>
+                  <ap-select id="fontSelectSubtitle" swidth="125px" btnstyle="z-index: 1000;"
+                    v-bind:itemcallback="context.subtitleFontSelect"></ap-select>
+                </li>
+                <li>
+                  <span>大小</span>
+                  <ap-select id="fontSizeSelectSubtitle" swidth="125px" btnstyle="z-index: 999;"
+                    v-bind:itemcallback="context.subtitleFontSizeSelect"></ap-select>
+                </li>
+                <li>
+                  <span>颜色</span>
+                  <input id="subtitleColor" type="text" class="jscolor"
+                    style="width: 137px; vertical-align: 8px;height: 25px;">
+                </li>
+                <li id="subtitleContentID">
+                  <span style="display: block;">字幕内容</span>
+                  <textarea rows="5" style="width:185px;" v-model="context.subtitleContent" maxlength="50"
+                    data-check="required:true" v-on:keydown="context.textareaDown(event)"></textarea>
+                  <!-- <p>在视频中拖动调整字幕位置</p> -->
+                </li>
+              </ul>
+              <button type="button" class="m-savebutton" v-on:click="context.subtitleSave()">保存</button>
+            </div>
+          </div>
+          <!-- 贴图 -->
+          <div v-bind:class="context.selectEditType==3?'edititem m-pictureedit show':'edititem m-pictureedit'">
+            <div class="edititeminner">
+              <div v-show="context.systemImageurl==''">
+                <div id="ImgUpload">
+                </div>
+              </div>
+
+              <div class="navs" v-show="context.systemImageurl==''">
+                <a v-for="(item,index) in context.systemImageList"
+                  v-bind:class="context.systemImageType==item.type?'active':''"
+                  v-on:click="context.systemImageTypeClick(item.type)">
+                  <span v-text="item.name"></span></a>
+              </div>
+
+              <div class="f-clear" v-show="context.systemImageurl==''"
+                v-for="(item,index) in context.systemImageListShow()">
+                <!-- <ul class="list">
+                  <li class="item">
+                    <div class="item-content">
+                      <div id="ImgUpload" class="addbtn">
+                        <a href="javascript:void(0);" class="addpic"></a>
+                      </div>
+                    </div>
+                  </li>
+                </ul> -->
+                <span v-text="item.subName"></span>
+
+                <ul class="list">
+                  <li class="item" v-for="(item_2,index_2) in item.list"
+                    v-on:click="context.systemImageClick(item_2.imageurl,item_2.imagename,item_2.width,item_2.heigth)">
+                    <div class="item-content"><img v-bind:src="item_2.imageurl==''?'':context.imgUrl+item_2.imageurl">
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div v-show="context.systemImageurl!=''">
+                <ul class="list">
+                  <li class="item">
+                    <div class="item-content">
+                      <img v-bind:src="context.systemImageurl==''?'':context.imgUrl+context.systemImageurl">
+                    </div>
+                  </li>
+                </ul>
+                <ul class="m-wordlist">
+                  <li>
+                    <span>大小</span>
+                    <input id="imageRange" type="range" v-on:change="context.changeImageRate" min="0.01" max="1"
+                      step="0.01" value="1">
+                  </li>
+                </ul>
+                <h4 class="m-textlisttitle sub"><strong>贴图动画</strong></h4>
+                <div class="m-subtab"></div>
+                <div class="sub-tab"><a>入场动画</a></div>
+                <div class="m-textlist">
+                  <div class="list">
+                    <ul>
+                      <li v-bind:class="context.systemImageInAnimation==1?'cur':''"
+                        v-on:click="context.systemImageInAnimationClick(1)">
+                        <a class="link" title="无效果">
+                          <p><img src="../../images/video/movenone.png" alt="无效果" class=""></p>
+                          <h4>无效果</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageInAnimation==2?'cur':''"
+                        v-on:click="context.systemImageInAnimationClick(2)" tag="a-fadein">
+                        <a class="link" title="淡入">
+                          <p><img src="../../images/video/movei.png" alt="淡入" class=""></p>
+                          <h4>淡入</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageInAnimation==3?'cur':''"
+                        v-on:click="context.systemImageInAnimationClick(3)" tag="a-fadeinR">
+                        <a class="link" title="从右淡入">
+                          <p><img src="../../images/video/moveir.png" alt="从右移入" class=""></p>
+                          <h4>从右移入</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageInAnimation==4?'cur':''"
+                        v-on:click="context.systemImageInAnimationClick(4)" tag="a-fadeinL">
+                        <a class="link" title="从左淡入">
+                          <p><img src="../../images/video/moveil.png" alt="从左移入" class=""></p>
+                          <h4>从左移入</h4>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="sub-tab"><a>出场动画</a></div>
+                <div class="m-textlist">
+                  <div class="list">
+                    <ul>
+                      <li v-bind:class="context.systemImageOutAnimation==1?'cur':''"
+                        v-on:click="context.systemImageOutAnimationClick(1)">
+                        <a class="link" title="无效果">
+                          <p><img src="../../images/video/movenone.png" alt="无效果" class=""></p>
+                          <h4>无效果</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageOutAnimation==2?'cur':''"
+                        v-on:click="context.systemImageOutAnimationClick(2)" tag="a-fadeout">
+                        <a class="link" title="淡出">
+                          <p><img src="../../images/video/moveo.png" alt="淡出" class=""></p>
+                          <h4>淡出</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageOutAnimation==3?'cur':''"
+                        v-on:click="context.systemImageOutAnimationClick(3)" tag="a-fadeoutR">
+                        <a class="link" title="从右淡出">
+                          <p><img src="../../images/video/moveor.png" alt="从右移出" class=""></p>
+                          <h4>从右移出</h4>
+                        </a>
+                      </li>
+                      <li v-bind:class="context.systemImageOutAnimation==4?'cur':''"
+                        v-on:click="context.systemImageOutAnimationClick(4)" tag="a-fadeoutL">
+                        <a class="link" title="从左淡出">
+                          <p><img src="../../images/video/moveol.png" alt="从左移出" class=""></p>
+                          <h4>从左移出</h4>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <button v-show="context.systemImageurl!=''" type="button" class="m-savebutton"
+                v-on:click="context.imageSave()">保存</button>
+            </div>
+          </div>
+          <!-- 滤镜 -->
+          <div v-bind:class="context.selectEditType==4?'edititem m-videoedit show':'edititem m-videoedit'">
+            <!-- 暂未开放 -->
+            <ul class="list">
+              <li v-for="(item,index) in context.filterJson" class="item" v-on:click="context.filterClick(item.value)"
+                v-bind:title="item.text">
+                <div v-bind:class="context.filterEditContent==item.value?'item-content active':'item-content'">
+                  <img v-bind:src="'../../images/video/filter'+(index==0?'':index)+'.jpg'">
+                </div>
+                <p class="f-tac" v-text="item.text"></p>
+              </li>
+              <li v-if="context.isIE">
+                <p>IE下滤镜效果不显示</p>
+              </li>
+            </ul>
+            <button type="button" class="m-savebutton" v-on:click="context.filterSave()">保存</button>
+          </div>
+          <!-- 音频 -->
+          <div v-bind:class="context.selectEditType==5?'edititem m-musicedit show':'edititem m-musicedit'">
+            <div class="edititeminner">
+              <div id="UploadAudio">
+              </div>
+              <div class="navs">
+                <a v-bind:class="context.systemAudioType==1?'active':''" v-on:click="context.systemAudioTypeClick(1)">
+                  <span>系统</span>
+                </a>
+                <a v-bind:class="context.systemAudioType==2?'active':''" v-on:click="context.systemAudioTypeClick(2)">
+                  <span>本地</span>
+                </a>
+              </div>
+              <ul class="m-musiclist" v-show="context.systemAudioType==1">
+                <li v-for="(item,index) in context.systemAudioList">
+                  <label class="f-toe name" v-bind:title="item.MaterialName" v-text="item.MaterialName"></label>
+                  <span class="time f-right" v-text="item.MaterialTimeLengthLabel"></span>
+                  <span class="operate">
+                    <i v-bind:class="item.isPlay==2?'iconfont icon-24gf-play':'iconfont icon-zanting'"
+                      v-on:click="context.audioPlay(index,item.MaterialUrl,1)"></i>
+                    <i class="iconfont icon-gou"
+                      v-on:click="context.audioSelect(item.MaterialUrl,item.MaterialName,item.MaterialTimeLength)"></i>
+                  </span>
+                </li>
+              </ul>
+              <ul class="m-musiclist" v-show="context.systemAudioType==2">
+                <li v-for="(item,index) in context.audioList">
+                  <label class="f-toe name" v-bind:title="item.MaterialName" v-text="item.MaterialName"></label>
+                  <span class="time f-right" v-text="item.MaterialTimeLengthLabel"></span>
+                  <span class="operate">
+                    <i v-bind:class="item.isPlay==2?'iconfont icon-24gf-play':'iconfont icon-zanting'"
+                      v-on:click="context.audioPlay(index,item.MaterialUrl,2)"></i>
+                    <i class="iconfont icon-gou"
+                      v-on:click="context.audioSelect(item.MaterialUrl,item.MaterialName,item.MaterialTimeLength)"></i>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧导航 -->
+        <div class="material-nav">
+          <a v-bind:class="context.selectEditType==1?'item active':'item'" v-on:click="context.editTypeClick(1)"><i
+              class="iconfont icon-wenbenkuai"></i>文本</a>
+          <a v-bind:class="context.selectEditType==2?'item active':'item'" v-on:click="context.editTypeClick(2)"><i
+              class="iconfont icon-wenben"></i>字幕</a>
+          <a v-bind:class="context.selectEditType==3?'item active':'item'" v-on:click="context.editTypeClick(3)"><i
+              class="iconfont icon-tupian"></i>贴图</a>
+          <a v-bind:class="context.selectEditType==4?'item active':'item'" v-on:click="context.editTypeClick(4)"><i
+              class="iconfont icon-lvjing"></i>滤镜</a>
+          <a v-bind:class="context.selectEditType==5?'item active':'item'" v-on:click="context.editTypeClick(5)"><i
+              class="iconfont icon-yinpin"></i>音频</a>
+        </div>
+        <div style="visibility: hidden;">
+          <!--输入文本自身的宽度-->
+          <span id="hideSpan"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 加载 -->
+    <div id="loadbox" style="display: none;" v-show="context.isLoading">
+      <div class="m-loading">
+        <div class="loadimg"></div>
+        <div class="loadtxt"><span>加载中...</span></div>
+      </div>
+      <div class="m-mark"></div>
+    </div>
+  </form>
+</body>
+
+</html>

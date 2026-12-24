@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>  
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>   
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+
+
+   <!--UI框架-->
+  <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/table/viewmodels/ap_table.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/testmanage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>  
+</head>
+<body>
+    <form>
+        <div class="ap-layout admin">
+            <ap-backheader id="backheader"></ap-backheader>
+            <div class="ap-layout ap-layout-has-sider">
+                <ap-backmenu id="backmenu"></ap-backmenu>
+                <div class="ap-layout">
+                    <div class="ap-layout-content">
+                        <div class="ap-bread f-clear">
+                            <i class="icon-map-b"></i>
+                            <span>考试监控</span>
+                        </div>
+                        <div class="ap-contentbox">
+                            <div class="m-searchbox f-clear">
+                                <div class="m-search f-left">                                  
+                                    <input type="text" v-model="context.searchEntity.planName" maxlength="50" placeholder="请输入考试计划">
+                                    <ap-select id="selStatus" swidth="150px" btnstyle="z-index: 1000" class="f-left" v-bind:itemcallback="context.search"></ap-select>
+                                    <i class="icon-search f-mgl10" v-on:click="context.search"></i>
+                                </div>
+                             </div>  
+                            <div class="m-tablebox">
+                                <div class="m-tablebox">
+                                    <table border="0" width="100%" class="ap-table">
+                                        <thead>
+                                            <tr>
+                                                <th width="150">考试计划</th>
+                                                <th width="150">考试名称</th>
+                                                <th width="200">考试时间</th>
+                                                <th width="200">考试模块</th>
+                                                <th width="60">考生数</th>
+                                                <th width="100">考试状态</th>
+                                                <th width="180">操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="(item,index) in context.list">
+                                                <td class="f-tal">
+                                                    <span class="f-toe w150" v-bind:title="item.PlanName" v-text="item.PlanName"></span>
+                                                </td>
+                                                <td class="f-tal">
+                                                    <span class="f-toe w150" v-bind:title="item.ExperimentName"  v-text="item.ExperimentName"></span>
+                                                </td>
+                                                <td class="f-tac">
+                                                    <span v-text="item.PlanTime"></span>
+                                                </td>
+                                                <td class="f-tal">
+                                                    <span class="f-toe w200" v-bind:title="item.SkillsModulesName"  v-text="item.SkillsModulesName"></span>
+                                                </td>
+
+                                                <td class="f-tal">
+                                                    <span v-text="item.StudentCount"></span>
+                                                </td>
+                                                <td class="f-tac">
+                                                    <span v-text="item.PlanStatus==3?'已结束':(item.PlanStatus==2?'进行中':'未开始')" v-bind:class="item.PlanStatus==3?'f-cred':(item.PlanStatus==2?'f-cgreen':'f-cgray')"></span>                               
+                                                </td>
+                                                <td class="f-tar">
+                                                    <div v-if="item.PlanStatus==1"> 
+                                                        <a v-on:click="context.viewClick(item.ExperimentID);">详情</a>
+                                                    </div>                                        
+                                                    <div v-else>
+                                                        <a v-on:click="context.viewClick(item.ExperimentID);">详情</a>
+                                                        <a v-on:click="context.timeClick(item.ExperimentID);">延长时间</a>
+                                                        <a v-on:click="context.vexamineeClick(item.ExperimentID);">考生监控</a>
+                                                    </div>  
+                                                </td>
+                                            </tr>
+                                            <template v-if="context.list.length == 0&&context.isRender">
+                                                <tr>
+                                                    <td colspan="7">
+                                                        <div class="m-nodata">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table> 
+                                    <div class="pager-result f-tac">
+                                        <div class="ap-pages">
+                                            <ap-pager id="pager"></ap-pager>   
+                                        </div>
+                                    </div>  
+                                </div>  
+                            </div>               
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </form>
+
+</body>
+</html>

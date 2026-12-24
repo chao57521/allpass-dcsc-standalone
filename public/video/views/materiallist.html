@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AP智能视频合成工具</title>
+    <link rel="stylesheet" href="../../ap_ui/widget/select/styles/ap_widget_select.css">
+    <link rel="stylesheet" href="../../styles/video/base.css">
+    <link rel="stylesheet" href="../../styles/video/common.css">
+    <link rel="stylesheet" href="../../styles/video/student.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/dbp/ap_dbp.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/download/ap_download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/download/ap_downloadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/utils/ap_utils.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/materiallist.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <div class="ajaxLoadDiv" id="toolsheader">
+            <div class="g-header">
+                <div class="m-logo f-left">
+                    <span class="logo f-left"></span>
+                    <em class="softname f-left">短视频营销-短视频制作</em>
+                </div>
+            </div>
+            <div class="pagetop" id="pagetopbtn"><em></em></div>
+        </div>
+
+        <div class="g-wrap f-clear">
+            <div class="g-main">
+
+                <div class="m-layertab f-clear">
+                    <a v-bind:href="'list.html?UserID='+context.userID+'&ExperimentID='+context.experimentID"
+                        style="width: 150px" class="layertab">我的作品</a>
+                    <a v-bind:href="'materiallist.html?UserID='+context.userID+'&ExperimentID='+context.experimentID"
+                        style="width: 150px" class="layertab cur">素材</a>
+                </div>
+                <div class="m-workbox">
+
+                    <div class="m-sublayertab f-clear">
+                        <a v-bind:class="{'layertab':true,'cur':context.materialInfo.MaterialType==3}"
+                            v-on:click="context.materialTypeClick(3)"><span>图片</span></a>
+                        <a v-bind:class="{'layertab':true,'cur':context.materialInfo.MaterialType==1}"
+                            v-on:click="context.materialTypeClick(1)"><span>视频</span></a>
+                        <a v-bind:class="{'layertab':true,'cur':context.materialInfo.MaterialType==2}"
+                            v-on:click="context.materialTypeClick(2)"><span>音频</span></a>
+                    </div>
+                    <div class="m-searchbox f-clear" style="padding-bottom: 5px;"
+                        v-show="context.materialInfo.MaterialType!=2">
+                        <div class="f-left">
+                            <table>
+                                <tr>
+                                    <td style="vertical-align: top; padding-top: 5px;"
+                                        v-text="context.materialInfo.MaterialType==3?'图片分类：':'视频分类：'"></td>
+                                    <td>
+                                        <ap-select id="selclassify" btnstyle="z-index: 999;margin-left:10px"
+                                            swidth="104px" v-bind:itemcallback="context.materiallist"></ap-select>
+                                    </td>
+                            </table>
+                        </div>
+                        <div class="f-right m-iconoper">
+                            <a href="javascript:void(0)" class="u-button default"
+                                v-on:click="context.manageClassify">管理分类</a>
+                            <a href="javascript:void(0)" class="u-button primary" v-on:click="context.addClassify">添加分类</a>
+                        </div>
+                    </div>
+
+                    <!-- 图片 -->
+                    <div class="m-materialtypebox" v-show="context.materialInfo.MaterialType==3">
+                        <div class="f-clear">
+                            <div class="f-clear m-materialoperate">
+                                <div class="f-left"><i class="u-checkbox icon-check"></i><span
+                                        v-text="'已选中'+context.chooseData.length+'个图片'"></span></div>
+                                <div class="f-right downmetril">
+                                    <a title="删除" v-on:click="context.deleteMaterialAll()"><i
+                                            class="iconfont icon-shanchu"></i>删除</a>
+                                    <a title="下载" v-on:click="context.download('','')"><i style="font-size: 20px;"
+                                            class="iconfont icon-xiazai"></i>下载</a>
+                                </div>
+                            </div>
+                            <ul class="material-list large">
+                                <li>
+                                    <div id="ImgUpload"></div>
+                                </li>
+                                <li v-bind:class="{'selected':item.IsChecked==1}"
+                                    v-for="(item,index) in context.materiaListEntity" v-show="context.isRender"
+                                    v-on:click="context.checkItem(index)">
+                                    <span v-show="item.IsChecked==1" class="select"><i class="icon-gou iconfont"></i></span>
+                                    <div class="thumb"
+                                        v-bind:style="{backgroundImage:'url('+context.imgUrl + item.MaterialUrl+')'}">
+                                        <div class="operate">
+                                            <i class="iconfont icon-table_move-o" style="font-size: 13px;" title="移动"
+                                                v-on:click.stop="context.selectClassify(item)"></i>
+                                            <i class="iconfont icon-shanchu" style="font-size: 13px;" title="删除"
+                                                v-if="item.IsSystem==2"
+                                                v-on:click.stop="context.deleteMaterialOne(item.MaterialID)"></i>
+                                            <i class="iconfont icon-xiazai"
+                                                v-on:click.stop="context.download(item.MaterialUrl,item.MaterialName)"
+                                                title="下载"></i>
+                                        </div>
+                                        <p class="videoname f-toe" v-bind:title="item.MaterialName"
+                                            v-text="item.MaterialName"></p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 音频 -->
+                    <div class="m-materialtypebox" v-show="context.materialInfo.MaterialType==2">
+                        <div class="f-clear">
+                            <div class="f-clear m-materialoperate">
+                                <div class="f-left"><i class="u-checkbox icon-check"></i><span
+                                        v-text="'已选中'+context.chooseData.length+'个音频'"></span></div>
+                                <div class="f-right downmetril">
+                                    <a title="删除" v-on:click="context.deleteMaterialAll()"><i
+                                            class="iconfont icon-shanchu"></i>删除</a>
+                                    <a title="下载" v-on:click="context.download('','')"><i style="font-size: 20px;"
+                                            class="iconfont icon-xiazai"></i>下载</a>
+                                </div>
+                            </div>
+                            <ul class="material-list large">
+                                <li>
+                                    <div id="UploadAudio"></div>
+                                </li>
+                                <li v-bind:class="{'selected':item.IsChecked==1}"
+                                    v-for="(item,index) in context.materiaListEntity" v-show="context.isRender"
+                                    v-on:click="context.checkItem(index)">
+                                    <span v-show="item.IsChecked==1" class="select"><i class="icon-gou iconfont"></i></span>
+                                    <div class="thumb">
+                                        <div class="audioimg" v-on:click.stop="context.audioPlayClick(index)"><img
+                                                v-bind:src="item.CoverImage"
+                                                v-bind:class="{'audiomove':item.PlayType==1}"></div>
+                                        <div class="type-icon" v-on:click.stop="context.audioPlayClick(index)"><i
+                                                class="icon-play" v-show="item.PlayType==2"></i><i class="icon-stop"
+                                                v-show="item.PlayType==1"></i></div>
+                                        <div class="duration" v-text="item.MaterialTimeLengthLabel"></div>
+                                        <div class="operate">
+                                            <i class="iconfont icon-shanchu" style="font-size: 13px;" title="删除"
+                                                v-if="item.IsSystem==2"
+                                                v-on:click.stop="context.deleteMaterialOne(item.MaterialID)"></i>
+                                            <i class="iconfont icon-xiazai"
+                                                v-on:click.stop="context.download(item.MaterialUrl,item.MaterialName)"
+                                                title="下载"></i>
+                                        </div>
+                                        <p class="videoname f-toe" v-bind:title="item.MaterialName"
+                                            v-text="item.MaterialName"></p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <audio id="mp_play" controlsList="nodownload" style="display:none" controls="controls">
+                                <source id="mp_source" src="" type="audio/mpeg" />
+                            </audio>
+                        </div>
+                    </div>
+                    <!-- 视频 -->
+                    <div class="m-materialtypebox" v-show="context.materialInfo.MaterialType==1">
+                        <div class="f-clear">
+                            <div class="f-clear m-materialoperate">
+                                <div class="f-left"><i class="u-checkbox icon-check"></i><span
+                                        v-text="'已选中'+context.chooseData.length+'个视频'"></span></div>
+                                <div class="f-right downmetril">
+                                    <a title="删除" v-on:click="context.deleteMaterialAll()"><i
+                                            class="iconfont icon-shanchu"></i>删除</a>
+                                    <a title="下载" v-on:click="context.download('','')"><i style="font-size: 20px;"
+                                            class="iconfont icon-xiazai"></i>下载</a>
+                                </div>
+                            </div>
+                            <ul class="material-list large">
+                                <li>
+                                    <!--<a class="btn-create" onclick="">
+                                    <i class="icon-add"></i>
+                                    <p>支持mp4格式<br>最大不超过20M</p>
+                                </a>-->
+                                    <div id="UploadVideo">
+                                    </div>
+                                </li>
+                                <li v-bind:class="{'selected':item.IsChecked==1}"
+                                    v-for="(item,index) in context.materiaListEntity" v-show="context.isRender"
+                                    v-on:click="context.checkItem(index)">
+                                    <span v-show="item.IsChecked==1" class="select"><i class="icon-gou iconfont"></i></span>
+                                    <div class="thumb"
+                                        v-bind:style="{backgroundImage:'url('+context.formatVideoImage(item.MaterialUrl)+')'}">
+                                        <div v-on:click.stop="context.videoPlay(item.MaterialUrl,item.Width,item.Height)"
+                                            class="type-icon"><i class="iconfont icon-shipinguanli"></i></div>
+                                        <div class="duration" v-text="item.MaterialTimeLengthLabel"></div>
+                                        <p class="videoname f-toe" v-bind:title="item.MaterialName"
+                                            v-text="item.MaterialName"></p>
+                                        <div class="operate">
+                                            <i class="iconfont icon-table_move-o" style="font-size: 13px;" title="移动"
+                                                v-on:click.stop="context.selectClassify(item)"></i>
+                                            <i class="iconfont icon-shanchu" style="font-size: 13px;" title="删除"
+                                                v-if="item.IsSystem==2"
+                                                v-on:click.stop="context.deleteMaterialOne(item.MaterialID)"></i>
+                                            <i class="iconfont icon-xiazai"
+                                                v-on:click.stop="context.download(item.MaterialUrl,item.MaterialName)"
+                                                title="下载"></i>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                    <ap-pager id="pager"></ap-pager>
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

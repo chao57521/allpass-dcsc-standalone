@@ -96,7 +96,7 @@
                                     <p class="m-hvcenter m-showbox-bg-tip"  v-show="!context.isDesignCommdity"><span>商品信息管理</span><a class="u-button default">请编辑</a></p>
                                     <div class="display-flex f-pd12" v-show="context.isDesignCommdity">
                                         <div class="img-wrapper b f-mgr10" style="width:74px; height: 74px;"><img
-                                                v-bind:src="context.imgurl+'commoditydescribe/'+context.commodityImageUrl"
+                                                v-bind:src="context.imgurl+'commoditydescribe/'+(context.commodityImageUrl||'1.jpg')"
                                                 class="m-hvcenter " /></div>
                                         <div class="m-proinfo" style="width: calc(100% - 84px);" v-show="context.isDesignCommdity">
                                             <div class="m-protitle f-toe re-m-protitle" style="width: 100%;" v-html="context.designTitle"></div>
@@ -119,7 +119,7 @@
                                 <div :class="['m-showbox-bg', context.promotionImage==''? '':'m-showbox-no-bg']" data-subTitle="2">
                                     <p class="m-hvcenter m-showbox-bg-tip" v-show="context.promotionImage==''"><span>商品促销模块管理</span><a class="u-button default">请编辑</a></p>
                                     <div v-show="context.promotionImage!=''" class="m-showpic">
-                                        <img v-bind:src="context.imgurl+context.promotionImage" />
+                                        <img v-bind:src="context.imgurl+(context.promotionImage||'commoditydescribe/1.jpg')" />
                                     </div>
                                 </div>
                             </div>
@@ -130,7 +130,7 @@
                                 <div :class="['m-showbox-bg', context.detailImage==''? '':'m-showbox-no-bg']" data-subTitle="3">
                                     <p class="m-hvcenter m-showbox-bg-tip" v-show="context.detailImage==''"><span>详情展示模块管理</span><a class="u-button default">请编辑</a></p>
                                     <div v-show="context.detailImage!=''" class="m-showpic">
-                                        <img v-bind:src="context.imgurl+context.detailImage" />
+                                        <img v-bind:src="context.imgurl+(context.detailImage||'commoditydescribe/1.jpg')" />
                                     </div>
                                 </div>
                             </div>
@@ -148,7 +148,7 @@
                                             <i class="icon-shanchu" v-if="index>3" v-on:click="context.btnDel(index)"></i>
                                         </div>
                                         <div v-show="item.DigitalShowImage!=''" class="m-showpic">
-                                            <img v-bind:src=context.imgurl+item.DigitalShowImage />
+                                            <img v-bind:src="context.imgurl+(item.DigitalShowImage||'commoditydescribe/1.jpg')" />
                                         </div>
                                     </div>
                                 </div>
@@ -164,7 +164,7 @@
                                  <div class="m-showbox-bg" data-subTitle="5">
                                      <p class="m-hvcenter  m-showbox-bg-tip" v-show="context.auxiliaryImage==''"><span>购物辅助模块管理</span><a class="u-button default">请编辑</a></p>
                                      <div v-show="context.auxiliaryImage!=''" class="m-showpic">
-                                         <img v-bind:src="context.imgurl+context.auxiliaryImage" />
+                                         <img v-bind:src="context.imgurl+(context.auxiliaryImage||'commoditydescribe/1.jpg')" />
                                      </div>
                                  </div>
                             </div>
@@ -192,7 +192,7 @@
                                     </div>
                                     <div class="display-flex">
                                         <div class="img-wrapper b f-mgr12" style="width:172px; height: 172px;"><img
-                                                v-show="context.commodityImageUrl!=''" v-bind:src="context.imgurl+'commoditydescribe/'+context.commodityImageUrl"
+                                                v-show="context.commodityImageUrl!=''" v-bind:src="context.imgurl+'commoditydescribe/'+(context.commodityImageUrl||'1.jpg')"
                                                 class="m-hvcenter " /></div>
                                         <div class="m-proinfo display-flex">
                                             <div class="item display-flex" v-for="(list,key) in context.commodityDescriptionList">

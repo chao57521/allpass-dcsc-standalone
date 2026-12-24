@@ -1,0 +1,10 @@
+<div v-bind:id="obj.id" class="uploader-box productcover upimg f-left" style="margin-left: 0px;">
+    <a class="u-button primary u-picupbtn" 
+       v-if="obj.showUploadBtn" 
+       v-on:click="_(obj.inputClick)" 
+       style=""></a>
+    <img id="loadingImg" src="../images/common/loading.gif" style="display: none;margin: -10px;">
+    <input v-show="false" v-if="obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+    <input v-show="false" v-if="!obj.multiple" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))">
+   
+</div>

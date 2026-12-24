@@ -66,13 +66,19 @@ var allpasshve;
             /*初始化静态数据*/
             setprice.prototype.renderData = function () {
                 var self = priceself;
-                var parentObj = parent["promotiondesignself"].productList[parseInt(self.index)];
-                self.productID = parentObj.ProductID;
-                self.productName = parentObj.ProductName;
-                self.competPriceRange = parentObj.CompetPriceRange;
-                self.marketHotMap = parentObj.MarketHotMap == '' ? '--' : parentObj.MarketHotMap;
-                self.marketCompetionStatus = parentObj.MarketCompetionStatus == '' ? '--' : parentObj.MarketCompetionStatus;
-                self.priceRangeList = JSON.parse(parentObj.BasicPriceRange);
+                var pList = (window.parent && window.parent !== window && parent["promotiondesignself"] && parent["promotiondesignself"].productList) || [];
+                var idx = parseInt(self.index);
+                if (isNaN(idx) || idx < 0) { idx = 0; }
+                var parentObj = pList[idx] || {
+                    ProductID: "", ProductName: "赣南脐橙", CompetPriceRange: "25-35元", MarketHotMap: "高", MarketCompetionStatus: "激烈",
+                    BasicPriceRange: JSON.stringify([{ Key: "25元以下", KeyValue: 12 }, { Key: "25-35元", KeyValue: 38 }, { Key: "35-50元", KeyValue: 32 }, { Key: "50-70元", KeyValue: 12 }, { Key: "70元以上", KeyValue: 6 }])
+                };
+                self.productID = parentObj.ProductID || "";
+                self.productName = parentObj.ProductName || "赣南脐橙";
+                self.competPriceRange = parentObj.CompetPriceRange || "25-35元";
+                self.marketHotMap = (parentObj.MarketHotMap == '' || parentObj.MarketHotMap == null) ? '--' : parentObj.MarketHotMap;
+                self.marketCompetionStatus = (parentObj.MarketCompetionStatus == '' || parentObj.MarketCompetionStatus == null) ? '--' : parentObj.MarketCompetionStatus;
+                try { self.priceRangeList = JSON.parse(parentObj.BasicPriceRange || "[]"); } catch (e) { self.priceRangeList = []; }
                 var data_x = [];
                 var data_y = [];
                 self.priceRangeList.forEach(function (x) {

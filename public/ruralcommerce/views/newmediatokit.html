@@ -101,7 +101,7 @@
                                                 <div class="uppic uppic-b border" style="width:242px;height:162px;">
                                                     <img v-if="context.isNewUpload" id="videoCover" name="coverPhoto"
                                                         width="240" height="160px" class="f-left" v-on:error="context.refreshImg()"
-                                                        v-bind:src="context.videoUrl+context.saveEntity.CoverUrl">
+                                                        v-bind:src="context.videoUrl+(context.saveEntity.CoverUrl||'shop_banner.svg')">
                                                     <img v-show="!context.isNewUpload && context.uploadStatus==-1" name="coverPhoto"
                                                         width="240" height="160px" class="f-left" src="../../images/common/upload.png">
                                                     <img v-show="!context.isNewUpload && context.uploadStatus>-1" src="../../images/common/loading.gif"

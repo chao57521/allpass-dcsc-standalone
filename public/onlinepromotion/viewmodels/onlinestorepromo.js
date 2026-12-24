@@ -164,7 +164,7 @@ var AllpassHVE;
                 self.newKeywords = self.basicInfo.keywords;
                 if (res.length > 0) {
                     if (self.basicInfo.keywords.length > 0) {
-                        res.forEach(function (p) { return self.newKeywords.filter(function (item) { return item.id == p; })[0].isActive = true; });
+                        res.forEach(function (p) { var __hit = self.newKeywords.filter(function (item) { return item.id == p; })[0]; if (__hit) { __hit.isActive = true; } });
                         self.newKeywords = self.newKeywords.filter(function (p) { return p.isActive == false; });
                     }
                 }

@@ -1,0 +1,12 @@
+<div style="padding:10px;" v-bind:id="obj.id" class="resourcebox addbtn">
+
+    <a class="u-button primary" href="javascript:void(0);" v-if="obj.showUploadBtn" v-on:click="_(obj.inputClick)">上传</a>
+
+    <a v-if="!obj.showUploadBtn">
+        <img id="loadingImg" src="../../images/common/loading.gif">
+        <br /><em style="display: block; font-size: 14px; line-height: 1;position: absolute; top: 85px;left: 0; right: 0; font-style: normal; color: #666;">上传中...</em>
+    </a>
+
+    <input v-show="false" type="file" v-bind:accept="obj.filter" v-on:change="_(obj.getFiles($event))" multiple>
+
+</div>

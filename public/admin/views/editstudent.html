@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/admin/admin.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_backheader.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_backmenu.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/editstudent.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd">
+            <div class="m-formbox">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="deitstudentform">
+                    <tbody>
+                        <tr>
+                            <th class="f-vam">学号：</th>
+                            <td>
+                                <ap-input id="studyID" type="text" style="width: 236px" maxlength="20" validate="required:true"
+                                    placeholder="用于登录使用"></ap-input>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="f-vam">姓名：</th>
+                            <td>
+                                <ap-input id="realName" type="text" style="width: 236px" maxlength="20" validate="required:true"
+                                    placeholder=""></ap-input>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="f-vam">性别：</th>
+                            <td>
+                                <div class="m-radiolist">
+                                    <span><i class="u-radio icon-radio" v-bind:class="{'icon-radiosel':context.saveEntity.SexType==1}"
+                                            v-on:click="context.radioClick(1)"></i> 男</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <span><i class="u-radio icon-radio" v-bind:class="{'icon-radiosel':context.saveEntity.SexType==2}"
+                                            v-on:click="context.radioClick(2)"></i> 女</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="f-vam">密码：</th>
+                            <td>
+                                <ap-input id="password" type="text" style="width: 236px" maxlength="20" validate="required:true"
+                                    placeholder="">
+                                </ap-input>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="f-vam">邮箱：</th>
+                            <td>
+                                <ap-input id="email" type="text" style="width: 236px" maxlength="30" placeholder="选填"></ap-input>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="f-vam">手机：</th>
+                            <td>
+                                <ap-input id="phone" type="text" style="width: 236px" maxlength="20" validate="number:true"
+                                    placeholder="选填"></ap-input>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="m-btns f-tar">
+                <ap-button id="cancelBtn" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+                <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">确定</ap-button>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

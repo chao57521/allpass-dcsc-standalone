@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AP智能视频合成工具</title>
+    <link rel="stylesheet" href="../../styles/video/base.css" />
+    <link rel="stylesheet" href="../../styles/video/common.css" />
+    <link rel="stylesheet" href="../../styles/video/video.css">
+    <link rel="stylesheet" href="../../styles/video/jquery.range.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jquery.range.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/tdrag.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/dbp/ap_dbp.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../ap_scripts/basic/videoplay.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/materialedit.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyscroll">
+    <form>
+        <div class="m-pop">
+            <div class="m-videocutbox" id="mainContainer" style="height: 400px;width: 750px;">
+                <div v-bind:style="{width:context.innerDivWidth+'px',height:context.innerDivHeight+'px'}"
+                    style="margin:0 auto;">
+                    <div class="videocropper" id="innerContainer"
+                        v-bind:style="{width:context.innerDivWidth+'px',height:context.innerDivHeight+'px'}">
+                        <video v-if="context.type==1" id="video"
+                            v-bind:style="{width:context.innerDivWidth+'px',height:context.innerDivHeight+'px'}"
+                            webkit-playsinline="true" x-webkit-airplay="true" playsinline="true"
+                            x5-video-player-type="h5" v-bind:src="context.videoUrl+context.filename"
+                            v-bind:poster="context.formatImage()"></video>
+                        <image v-bind:style="{width:context.innerDivWidth+'px',height:context.innerDivHeight+'px'}"
+                            v-if="context.type==3" v-bind:src="context.formatImage()"></image>
+                        <div id="dragContent" class="cropper-crop-box"
+                            v-bind:style="{width:context.dragWidth+'px',height:context.dragHeight+'px'}"
+                            style="left: 0px;top: 0px;">
+                            <span class="cropper-face cropper-move"></span>
+                            <span>
+                                <span class="crop-line line-w"></span>
+                                <span class="crop-line line-a"></span>
+                                <span class="crop-line line-s"></span>
+                                <span class="crop-line line-d"></span>
+                                <span class="crop-point point1"></span>
+                                <span class="crop-point point2"></span>
+                                <span class="crop-point point3"></span>
+                                <span class="crop-point point4"></span>
+                                <span class="crop-point point5"></span>
+                                <span class="crop-point point6"></span>
+                                <span class="crop-point point7"></span>
+                                <span class="crop-point point8"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-if="context.saveEntity.MaterialType==1"
+                style="width:565px;margin-left:68px;position: absolute;top: 403px;" class="f-clear">
+                <div class="f-left">
+                    <a style="font-size: 12px;color:#ccc" v-on:click="context.moveFineTuning(1,-0.01)"
+                        class="icon-kuaitui iconfont"></a>
+                    <a style="font-size: 12px;color:#ccc" v-on:click="context.moveFineTuning(1,0.01)"
+                        class="icon-kuaijin iconfont"></a>
+                </div>
+                <div class="f-right">
+                    <a style="font-size: 12px;color:#ccc" v-on:click="context.moveFineTuning(2,-0.01)"
+                        class="icon-kuaitui iconfont"></a>
+                    <a style="font-size: 12px;color:#ccc" v-on:click="context.moveFineTuning(2,0.01)"
+                        class="icon-kuaijin iconfont"></a>
+                </div>
+            </div>
+            <div class="player-action video f-clear" style="margin-top: 20px;"
+                v-if="context.saveEntity.MaterialType==1">
+                <div class="btn-group">
+                    <a v-bind:class="context.videoPlayState==2?'btn-stop':'btn-play'"
+                        v-bind:title="context.videoPlayState==1?'播放':'暂停'" v-on:click="context.play()"><i
+                            v-bind:class="context.videoPlayState==2?'icon-zanting iconfon':'icon-24gf-play iconfont'"></i></a>
+                </div>
+                <div class="m-videotimeset f-left">
+                    <input type="hidden" id="rangeInput" class="range-slider" value="0,10000" />
+                </div>
+                <span class="timeupdate" v-text="context.playTime+'/'+context.timeFormat"></span>
+            </div>
+            <div class="f-clear" style="padding-top:30px;" v-if="context.saveEntity.MaterialType==1"><i
+                    v-bind:class="context.saveEntity.IsRemoveAudio==1?'u-checkbox icon-checkboxsel':'u-checkbox'"
+                    v-on:click="context.isRemoveAudioClick()"></i> 去除视频原声</div>
+
+            <div id="imageCheck" class="f-clear" v-if="context.saveEntity.MaterialType==3" style="padding: 10px 0;">
+                <span>显示时长：</span><input v-model="context.saveEntity.Duration" type="text"
+                    data-check="required:true,pint:true,minvalue:3,maxvalue:10"
+                    style="height: 25px; line-height:25px;" />&nbsp;&nbsp;秒
+                <input type="text" style="display:none">
+            </div>
+        </div>
+        <div class="m-bottom">
+            <div class="m-btns">
+                <a class="u-button default" v-on:click="context.back">返回</a>
+                <a class="u-button primary" v-on:click="context.videoSave()">确定</a>
+            </div>
+        </div>
+
+        <div id="loadingbox" v-show="context.isVideoCut">
+            <div class="m-loading">
+                <div class="loadimg"></div>
+                <div class="loadtxt"><span>截取中...</span></div>
+            </div>
+            <div class="m-mark"></div>
+        </div>
+    </form>
+</body>
+
+</html>

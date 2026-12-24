@@ -154,12 +154,21 @@ var allpasshve;
                     if (self.FreeChannel.length > 0) {
                         self.FreeChannel = self.FreeChannel.substring(0, self.FreeChannel.length - 1);
                     }
-                    data.PaymentChannel.split(',').forEach(function (item, index) {
-                        self.PaymentChannel.push({
-                            name: self.PaymentChannelList[item].name,
-                            img: self.PaymentChannelList[item].img
-                        });
-                    });
+                    if (data.PaymentChannel != null && data.PaymentChannel !== "") {
+                        var pcList = [];
+                        try { pcList = JSON.parse(data.PaymentChannel); } catch (e) { pcList = null; }
+                        if (Array.isArray(pcList)) {
+                            pcList.forEach(function (it) {
+                                var found = self.PaymentChannelList.filter(function (x) { return x.name == (it.channelName || it.name); })[0];
+                                self.PaymentChannel.push({ name: (it && (it.channelName || it.name)) || (found ? found.name : ""), img: found ? found.img : "" });
+                            });
+                        } else {
+                            data.PaymentChannel.split(',').forEach(function (item) {
+                                var it2 = self.PaymentChannelList[Number(item)];
+                                if (it2) self.PaymentChannel.push({ name: it2.name, img: it2.img });
+                            });
+                        }
+                    }
                 }
             };
             nmmmarketprogramimage.prototype.formatimgSrc = function (item) {

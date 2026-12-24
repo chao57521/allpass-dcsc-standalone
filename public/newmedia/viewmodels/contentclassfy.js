@@ -40,7 +40,7 @@ var AllpassHVEDemo;
                 _this.curRadio = -1;
                 _this.currentVal = "";
                 _this.disRadio = false;
-                _this.ids = new ap.scripts.common.acbbcommon().getQueryString("ids");
+                _this.ids = new ap.scripts.common.acbbcommon().getQueryString("ids") || "";
                 return _this;
             }
             /*页面开始交互 用于注册初始化Vue组件*/
@@ -55,7 +55,8 @@ var AllpassHVEDemo;
                 var self = this;
                 if (self.ids.length > 0)
                     self.ids.split(',').forEach(function (id) {
-                        self.conlist.filter(function (p) { return p.id == Number(id); })[0].isActive = false;
+                        var hit = self.conlist.filter(function (p) { return p.id == Number(id); })[0];
+                        if (hit) hit.isActive = false;
                     });
                 self.conlist = self.conlist.filter(function (p) { return p.isActive == true; });
             };
