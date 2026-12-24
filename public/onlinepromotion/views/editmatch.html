@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/editmatch.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox">
+                <!--  -->
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                    <tbody>
+                        <tr>
+                            <th width="80" class="f-tal">匹配方式:</th>
+                            <td>
+                                <ul>
+                                    <li><i class="u-radio" v-bind:class="context.radioIndex==2?'icon-radiosel':''"
+                                            v-on:click="context.radioClick(2);"></i>广泛匹配</li>
+                                    <li><i class="u-radio" v-bind:class="context.radioIndex==1?'icon-radiosel':''"
+                                            v-on:click="context.radioClick(1);"></i>精准匹配</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.cancelBut">
+                取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.saveBut">保存
+            </ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

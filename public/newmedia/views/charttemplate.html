@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/charttemplate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd" style="padding: 0;">
+            <div class="m-steptab f-clear">
+                <a v-bind:class="context.step==1?'cur':''"><span>数据筛选</span></a>
+                <a v-bind:class="context.step==2?'cur':''"><span>数据可视化</span></a>
+            </div>
+            <div v-show="context.step==1">
+                <table class="ap-tableform f-mgt20">
+                    <tbody>
+                        <tr>
+                            <th>图表名称：</th>
+                            <td v-text="context.formatTypeName()"></td>
+                        </tr>
+                        <tr>
+                            <th>画像指标：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul>
+                                        <li v-for="(item,index) in context.reportList"
+                                            v-on:click="context.btnRadio(item.value)">
+                                            <i
+                                                v-bind:class="{'u-radio':true,'icon-radiosel':context.dataIndex==item.value}">
+                                            </i><span v-bind:id="'report'+index" v-text="item.text"></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>数据指标：</th>
+                            <td>
+                                <div class="m-tag">
+                                    <span v-for="(item,index) in context.dataIndexList">{{item}}</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>数据内容：</th>
+                            <td>
+                                <table class="ap-table table-border" style="width:500px;">
+                                    <thead>
+                                        <tr>
+                                            <th v-text="context.titleName"></th>
+                                            <th v-for="(item,index) in context.data_title">{{item}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th v-text="context.contentName"></th>
+                                            <td class="f-tal" v-for="(item,index) in context.data_content">{{item}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div v-show="context.step==2">
+                <table class="ap-tableform f-mgt20">
+                    <tbody>
+                        <tr>
+                            <th width="110">图表名称：</th>
+                            <td v-text="context.formatTypeName()"></td>
+                        </tr>
+                        <tr>
+                            <th>图表类型：</th>
+                            <td>
+                                <div class="m-tag charts-type">
+                                    <a v-bind:class="context.chartType==1?'cur':''"
+                                        v-on:click="context.btnChartType(1);"><i
+                                            class="iconfont icon-histogram-full"></i></a>
+                                    <a v-bind:class="context.chartType==2?'cur':''"
+                                        v-on:click="context.btnChartType(2);"><i
+                                            class="iconfont icon-zhexiantu"></i></a>
+                                    <a v-bind:class="context.chartType==3?'cur':''"
+                                        v-on:click="context.btnChartType(3);"><i class="iconfont icon-chartpie"></i></a>
+                                    <a v-bind:class="context.chartType==4?'cur':''"
+                                        v-on:click="context.btnChartType(4);"><i
+                                            class="iconfont icon-tiaoxingtu"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>数据指标：</th>
+                            <td>
+                                <div id="echartIndex" style="height:300px;width:660px"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="prevBtn" type="button" classname="u-button default" v-on:click.native="context.prevBut(2)"
+                v-show="context.step==2">上一步</ap-button>
+            <ap-button id="nextBtn" type="button" classname="u-button default" v-on:click.native="context.nextBut(1)"
+                v-show="context.step==1">下一步</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.Confrim()"
+                v-show="context.step==2">保存</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

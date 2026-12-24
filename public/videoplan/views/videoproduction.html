@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ap-widget-video/ap-widget-video.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+
+    <script>
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/videoproduction.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">短视频营销
+                    <!-- <i class="iconfont icon-layer"></i>短视频营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>内容策划</span></a>
+                <a class="cur"><span>短视频制作</span></a>
+                <a><span>短视频发布</span></a>
+                <a><span>效果分析</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <div class="m-titlebox">
+                    <div class="u-title">短视频制作</div>
+                    <!-- <div class="u-title"><em class="driver"></em>短视频制作</div> -->
+                </div>
+                <table class="ap-tableform" width="100%" id="tbVideo">
+                    <tbody>
+                        <tr>
+                            <th width="100">制作工具：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.toolOption">
+                                            <i class="u-radio" v-on:click="context.selectCategory(item.value)"
+                                                v-bind:class="context.saveEntity.Category==item.value?'icon-radiosel':''"></i>{{item.text}}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>作品上传：</th>
+                            <td>
+                                <!-- 第三方剪辑工具 -->
+                                <div v-show="context.saveEntity.Category==1" style="height:180px;">
+                                    <div class="f-clear display-flex uppicbox" style="position:relative;width:242px;height:162px;">
+                                        <div class="uppic uppic-b border" style="width:242px;height:162px;">
+                                            <img v-if="context.isNewUpload&&context.saveEntity.CoverUrl!=''" id="videoCover"
+                                                name="coverPhoto" width="240" height="160px" class="f-left" v-on:error="context.refreshImg()"
+                                                v-bind:src="context.videoUrl+context.saveEntity.CoverUrl">
+                                            <img v-show="!context.isNewUpload && context.uploadStatus==-1" name="coverPhoto"
+                                                width="240" height="160px" class="f-left" src="../../images/common/upload.png">
+                                            <img v-show="!context.isNewUpload && context.uploadStatus>-1" src="../../images/common/loading.gif"
+                                                style="margin: -75px 110px;">
+                                        </div>
+                                        <div id="videoUpload" class=""></div>
+                                        <div class="f-mgl10 upload-btns" v-show="context.isNewUpload">
+                                            <!-- <a class="u-button default" style="margin-top:83px;" v-on:click.stop="context.play();">预览</a> -->
+                                            <a class="u-button primary" v-on:click="context.reupload()" style="margin-top:125px;">重新上传</a>
+                                        </div>
+                                        <div class="play" v-show="context.isNewUpload" v-on:click.stop="context.videoPlay();"><a
+                                                class="iconfont icon-play"></a></div>
+                                    </div>
+                                    <p><small class="f-cgray">本地视频支持mp4(H264)格式，最大支持20MB</small></p>
+                                    <!-- <p><small class="f-cgray">请使用制定平台，根据提供的素材制作视频并上传</small></p> -->
+                                    <!-- <div class="f-clear display-flex uppicbox" style="position:relative;width:242px;height:162px;">
+                                        <div class="uppic uppic-b border" style="width:242px;height:162px;">
+                                            <img v-if="context.isNewUpload" id="videoCover" name="coverPhoto" width="240"
+                                                height="160px" class="f-left" v-on:error="context.refreshImg()"
+                                                v-bind:src="context.videoUrl+context.saveEntity.CoverUrl">
+                                            <img v-show="!context.isNewUpload && context.uploadStatus==-1" name="coverPhoto"
+                                                width="240" height="160px" class="f-left" src="../../images/common/upload.png">
+                                            <img v-show="!context.isNewUpload && context.uploadStatus>-1" src="../../images/common/loading.gif"
+                                                style="margin: -75px 110px;">
+                                            <div id="videoUpload" class=""></div>
+                                            <div class="f-mgl10 upload-btns" v-show="context.isNewUpload">
+                                                <a class="u-button primary" v-on:click="context.reupload()" style="margin-top:10px;">重新上传</a>
+                                            </div>
+                                            <div class="play" v-show="context.isNewUpload" v-on:click="context.videoPlay();"><a
+                                                    class="iconfont icon-play"></a></div>
+                                        </div>
+                                    </div> -->
+                                    <input type="hidden" id="hidVideo" v-model="context.saveEntity.CoverUrl"
+                                        v-bind:data-check="context.saveEntity.Category==1?'{required:true}':false"
+                                        data-checkmsg="required:'请上传作品'" target="videoUpload" />
+                                </div>
+                                <!-- 系统内置工具 -->
+                                <div v-show="context.saveEntity.Category==2" style="height:180px;">
+                                    <div class="display-flex video-set-upload">
+                                        <div class="border" v-on:click="context.toSet();">
+                                            <i class="iconfont icon-shexiangtou"></i>
+                                            <span>视频制作</span>
+                                        </div>
+                                        <span class="iconfont icon-gonggong-youjiantou"></span>
+                                        <div class="border" v-on:click="context.videoUpload();" id="uploadVideoTool"
+                                            v-show="context.videoEntity.VideoID==''">
+                                            <i class="iconfont icon-yunduanshangchuan"></i>
+                                            <span>视频上传</span>
+                                        </div>
+                                        <div class="uppic uppic-b border inner-videoupload" style="width:242px;height:162px;position: relative;"
+                                            v-if="context.videoEntity.VideoID!=''">
+                                            <a class="icon-play " v-on:click="context.videoView();"><i class="icon-24gf-playCircle "></i></a>
+                                            <img width="240" height="160px" class="f-left" v-bind:src="context.videoEntity.VideoImageUrl==''?'../../images/video/normal.png':(context.coverImageUrl+context.videoEntity.VideoImageUrl)">
+                                        </div>
+                                        <a v-show="context.videoEntity.VideoID" v-on:click="context.videoUpload()"
+                                            class="u-button primary" style="margin-top: 125px;">重新上传</a>
+                                    </div>
+                                    <input type="hidden" id="hidVideo1" v-model="context.videoEntity.VideoID"
+                                        v-bind:data-check="context.saveEntity.Category==2?'{required:true}':false"
+                                        data-checkmsg="required:'请上传作品'" target="uploadVideoTool" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">作品尺寸：</th>
+                            <td>
+                                <div class="radio-checkbox-box m">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.sizeOptions" v-bind:id="'rdSize'+index">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Size==item.value}"
+                                                v-on:click="context.btnSize('Size',item.value)"></i>{{item.text}}</li>
+                                    </ul>
+                                    <input type="hidden" id="hidSize" v-model="context.saveEntity.Size" data-check="{required:true,minvalue:1}"
+                                        data-checkmsg="minvalue:'请选择'" target="rdSize4" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">作品时长：</th>
+                            <td>
+                                <input type="text" v-model.number="context.saveEntity.VideoPeriod" style="width:80px"
+                                    maxlength="8" data-check="{required:true,type:'pint'}">秒
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">作品描述：</th>
+                            <td>
+                                <p><small class="f-cgray">请从构图、拍摄、景别、机位、拍摄内容等角度描述拍摄作品</small></p>
+                                <textarea cols="1" rows="1" style="width:92%;height:100px;" data-check="required:true"
+                                    v-model="context.saveEntity.DescriptionWork" maxlength="150" class="f-mgt10"></textarea>
+                                <small class="f-cgray">{{context.saveEntity.DescriptionWork.length}}/150</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="f-mgt20 f-tac">
+                <a class="u-button default" href="contentplan.html">上一步</a>
+                <a class="u-button primary" v-on:click="context.btnSave">保存并下一步</a>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

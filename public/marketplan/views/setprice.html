@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/setprice.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox disgset">
+                <div class="display-flex">
+                    <div>
+                        <div class="m-titlebox">
+                            <h2 class="u-title"><em class="driver"></em>当前品类的商品所在价格带（单位：元）</h2>
+                        </div>
+                        <div>
+                            <div class="echart-item-body">
+                                <div id="echartA" style="width:400px;height:360px;margin:0 auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="f-mgl50" style="flex: 1;">
+                        <div class="m-titlebox">
+                            <h2 class="u-title"><em class="driver"></em>商品价格</h2>
+                        </div>
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="tbTable">
+                            <tbody>
+                                <tr>
+                                    <th width="120">商品名称：</th>
+                                    <td><span v-text="context.productName"></span></td>
+                                </tr>
+                                <tr>
+                                    <th width="120">商品成本：</th>
+                                    <td><input type="text" style="width:150px;" v-model="context.costEstimation"
+                                            data-check="required:true,double2p:true,minvalue:0,maxvalue:9999.99">元</td>
+                                </tr>
+                                <tr>
+                                    <th width="120">竞品均价区间：</th>
+                                    <td><span v-text="context.competPriceRange"></span></td>
+                                </tr>
+                                <tr>
+                                    <th width="120">市场热度：</th>
+                                    <td><span v-text="context.marketHotMap"></span></td>
+                                </tr>
+                                <tr>
+                                    <th width="120">竞争状态：</th>
+                                    <td><span v-text="context.marketCompetionStatus"></span></td>
+                                </tr>
+                                <tr>
+                                    <th width="120">定价方法：</th>
+                                    <td>
+                                        <ap-select id="selPricingMethods" swidth="270px" btnstyle="z-index: 1500"
+                                            v-bind:itemcallback="context.btnPricing"></ap-select>
+                                        <input type="hidden" v-model="context.saveEntity.Pricing" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidPricing" target="selPricingMethods">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th width="120">建议价格上限：</th>
+                                    <td>
+                                        <div class="">
+                                            <input type="text" data-check="required:true,numberall:true,double2p:true,minvalue:0,maxvalue:9999.99"
+                                                style="width:150px;" v-model="context.priceCeiling">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th width="120">建议价格下限：</th>
+                                    <td>
+                                        <div class="">
+                                            <input type="text" data-check="required:true,numberall:true,double2p:true,minvalue:0,maxvalue:9999.99"
+                                                style="width:150px;" v-model="context.priceFloor">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- <tr>
+                                    <th width="120">价格要求：</th>
+                                    <td>
+                                        <div v-if="context.saveEntity.Pricing==''">--</div>
+                                        <div v-if="context.saveEntity.Pricing=='利润法'">商品利润率不少于50%。</div>
+                                        <div v-if="context.saveEntity.Pricing=='市场定价法'">商品价格上限小于市场价格带最高值。</div>
+                                        <div v-if="context.saveEntity.Pricing=='低价法'">商品利润率不高于50%。  </div>
+                                    </td>
+                                </tr> -->
+                                <!-- <tr>
+                                    <th width="120">价格策略备注：</th>
+                                    <td>
+                                        <div class="">
+
+                                            <textarea cols="1" rows="1"  v-model="context.saveEntity.PriceRemark"
+                                                style="width:85%;height:65px;" maxlength="40"></textarea>
+                                            <small class="f-cgray">{{context.saveEntity.PriceRemark.length}}/40</small>
+                                        </div>
+                                    </td>
+                                </tr> -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnConfirm">保存</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

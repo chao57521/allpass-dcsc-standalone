@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/textarea/viewmodels/ap_textarea.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../../js/html2canvas.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/FileSaver.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jszip/jszip.js?v=' + sessionStorage.version + '"><\/script>')
+
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/proposalwrite.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="attached">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店营销策划方案
+                    <!-- <i class="iconfont icon-layer"></i>网店营销策划方案 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>市场环境分析</span></a>
+                <a><span>商品潜力分析</span></a>
+                <a><span>网店促销设计</span></a>
+                <a><span>网店推广策划</span></a>
+                <a class="cur"><span>费用预算制定</span></a>
+            </div>
+            <div class="f-pd20 f-bgwhite" id="tdform">
+                <div class="item-livepp">
+                    <div class="m-titlebox f-clear">
+                        <h2 class="u-title f-left">费用预算</h2>
+                        <!-- <h2 class="u-title f-left"><em class="driver"></em>费用预算</h2> -->
+                        <div class="f-cgray f-left f-mgl20"><i class="iconfont icon-tishi"></i><small>具体费用项目预算数值保留小数点后两位，注意添加或删除其他预算时均需点击保存按钮保存操作</small></div>
+                    </div>
+                    <div class="f-mglr15">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" id="tbform" class="ap-table table-border f-mgt5">
+                            <thead>
+                                <tr>
+                                    <th width="">费用总项目</th>
+                                    <th width="300">费用具体项目</th>
+                                    <th width="150">具体项目费用预算（万元）</th>
+                                    <th>操作</th>
+                                    <th width="200">总项目费用预算（万元）</th>
+                                    <th width="200">总预算（万元）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template v-for="(item,index) in context.budgetList">
+                                    <tr v-for="(subitem,subindex) in item.SubInfo">
+                                        <td v-if="subindex==0&&item.BudgetName!='其他预算'" v-bind:rowspan="item.SubInfo.length"
+                                            class="f-tal">{{item.BudgetName}}</td>
+                                        <td v-if="subindex==0&&item.BudgetName=='其他预算'" v-bind:rowspan="item.SubInfo.length+1"
+                                            class="f-tal">{{item.BudgetName}}
+                                            <!-- <br> <a v-if="item.SubInfo.length<3" v-on:click="context.btnAddBudget(index,subindex)"><i
+                                                class="iconfont icon-icon_tianjia"></i>继续添加</a> -->
+                                        </td>
+                                        <td class="f-tal" v-if="item.BudgetName!='其他预算'" v-text="subitem.SubBudgetName"></td>
+                                        <td class="f-tal" v-if="item.BudgetName=='其他预算'"><input type="text" maxlength="10"
+                                                v-model="subitem.SubBudgetName" data-check="required:true" placeholder="请输入"
+                                                style="width:200px;"><small class="f-cgray">{{subitem.SubBudgetName.length}}/10</small></td>
+
+                                        <td><input type="text" placeholder="请输入" v-model="subitem.SubFeeBudget"
+                                                maxlength="10" v-on:keyup="context.bindBudgetScore(index,subindex)"
+                                                v-on:change="context.bindBudgetScore(index,subindex)" data-check="required:true,intordouble:true,minvalue:0,maxvalue:9999.99"
+                                                style="width:150px;"></td>
+                                        <td v-if="item.BudgetName!='其他预算'||subindex==0">--</td>
+                                        <td v-else="item.BudgetName=='其他预算'"><a v-on:click="context.btnDelBudget(index,subindex)">删除</a></td>
+
+                                        <td v-if="subindex==0&&item.BudgetName!='其他预算'" v-bind:rowspan="item.SubInfo.length"
+                                            v-html="item.TotalBudget"></td>
+                                        <td v-if="subindex==0&&item.BudgetName=='其他预算'" v-bind:rowspan="item.SubInfo.length+1"
+                                            v-html="item.TotalBudget"></td>
+
+                                        <td v-if="index==0&&subindex==0" v-bind:rowspan="context.budgetCount+1" v-html="context.totalBudget"></td>
+                                        <!-- <td v-if="index==0&&subindex==0" v-bind:rowspan="context.budgetCount" v-html="context.totalBudget"></td> -->
+                                    </tr>
+                                </template>
+                                <tr v-if="context.otherBudgetCount<2">
+                                    <td colspan="3" class="cols-bar">
+                                        <div><a v-on:click="context.btnAddBudget()"><i class="iconfont icon-icon_tianjia f-mgr5"></i>继续添加</a></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="storepromoplan.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.btnSave()">保存</a>
+                </div>
+            </div>
+        </div>
+        <!-- ppt上传提示 -->
+        <div class="ppt-uploader-tip-wrapper" v-show="context.ispptUpload">
+            <div class="f-mask"></div>
+            <div class="f-tac ppt-uploader-tip">
+                <div>
+                    <img src="../../images/common/loading.gif">
+                </div>
+                <span v-text="context.uploadMessage"></span>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

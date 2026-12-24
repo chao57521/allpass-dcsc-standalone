@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.6/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/promotiondesign.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店营销策划方案
+                    <!-- <i class="iconfont icon-layer"></i>网店营销策划方案 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>市场环境分析</span></a>
+                <a><span>商品潜力分析</span></a>
+                <a class="cur"><span>网店促销设计</span></a>
+                <a><span>网店推广策划</span></a>
+                <a><span>费用预算制定</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <!-- 商品分析 -->
+                <div class="item-livepp f-mgt10">
+                    <div class="m-titlebox f-clear f-mgb16">
+                        <h2 class="u-title f-left">商品定价</h2>
+                        <!-- <h2 class="u-title f-left"><em class="driver"></em>商品定价</h2> -->
+                        <!-- <div class="f-cgray f-left f-mgl20"><i class="icon icon-tishi"></i><small>此处商品定价无需考虑活动信息的影响</small></div> -->
+                    </div>
+                    <div class="f-mglr15">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-table table-border">
+                            <thead>
+                                <tr>
+                                    <th width="200">商品名称</th>
+                                    <th width="200">商品成本（元）</th>
+                                    <th width="200">定价方法</th>
+                                    <th width="200">价格范围（元）</th>
+                                    <!-- <th width="200">价格策略备注</th> -->
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item,index) in context.productList">
+                                    <td class="f-tal"><i class="iconfont icon-shangpin"></i><span v-text="item.ProductName"
+                                            class="f-mgl5"></span></td>
+                                    <td class="f-tal">
+                                        <div v-text="item.CostEstimation"></div>
+                                    </td>
+                                    <td class="f-tal">
+                                        <div v-text="item.Pricing==''?'--':item.Pricing"></div>
+                                    </td>
+                                    <td class="f-tal">
+                                        <div v-text="item.PriceRange"></div>
+                                    </td>
+                                    <!-- <td class="f-tal">
+                                        <div v-text="item.PriceRemarks" v-bind:title="item.PriceRemarks" class="line-clamp2"></div>
+                                    </td> -->
+                                    <td class="f-tal"><a v-on:click="context.btnPricing(index);">设置</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!--促销利益点设计  -->
+                <div class="item-livepp f-mgt10">
+                    <div class="m-titlebox f-clear f-mgb16">
+                        <h2 class="u-title f-left">促销利益点设计</h2>
+                        <!-- <h2 class="u-title f-left"><em class="driver"></em>促销利益点设计</h2> -->
+                        <!-- <div class="f-cgray f-left f-mgl20"><i class="icon icon-tishi"></i><small>每个商品可添加至少6个卖点，卖点间以分号隔开</small></div> -->
+                    </div>
+                    <div class="f-mglr15">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" id="tbform" class="ap-table table-border f-mgt5">
+                            <thead>
+                                <tr>
+                                    <th width="200">商品名称</th>
+                                    <!-- <th width="260">商品标题</th> -->
+                                    <th width="260">商品卖点</th>
+                                    <th width="">促销利益点</th>
+                                    <th width="200">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template v-for="(item,index) in context.productList">
+                                    <tr v-for="(subitem,subindex) in item.BenefitList">
+                                        <td v-if="subindex==0" v-bind:rowspan="item.BenefitList.length==2?2:item.BenefitList.length+1"
+                                            class="f-tal"><i class="iconfont icon-shangpin"></i><span class="f-mgl5"
+                                                v-text="item.ProductName"></span>
+                                            <div class="f-mgl20"></div>
+                                        </td>
+                                        <!-- <td v-if="subindex==0" v-bind:rowspan="item.BenefitList.length==2?2:item.BenefitList.length+1"
+                                            class="f-tal">
+                                            <textarea cols="1" rows="3" placeholder="请输入" v-model="item.ProductTitle"
+                                                maxlength="30" data-check="required:true" style="width:200px;"></textarea><small
+                                                class="f-cgray">{{item.ProductTitle.length}}/30</small>
+                                        </td> -->
+                                        <td v-if="subindex==0" v-bind:rowspan="item.BenefitList.length==2?2:item.BenefitList.length+1"
+                                            class="f-tal"><textarea cols="1" rows="3" placeholder="请输入" v-model="item.ProductSellPoint"
+                                                style="width:200px;" maxlength="30" data-check="required:true"></textarea><small
+                                                class="f-cgray">{{item.ProductSellPoint.length}}/30</small></td>
+
+                                        <!-- <td class="f-tal" v-text="context.bindBenefitInfo(subitem)"></td> -->
+                                        <td class="f-tal" v-text="subitem.PromotionBenefitInfo"></td>
+                                        <td class="f-tal"><a v-on:click="context.btnBenefitpromotion(item.ProductID,subitem.BenefitID);">编辑</a>
+                                            <a v-on:click="context.btnDelBenefit(subitem.BenefitID,index,subindex)">删除</a>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="item.BenefitList.length==1">
+                                        <td class="f-tal" colspan="2" class="cols-bar">
+                                            <div><a v-on:click="context.btnAddBenefitpromotion(item.ProductID);"><i
+                                                        class="iconfont icon-icon_tianjia f-mgr5"></i>添加</a></div>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="item.BenefitList.length==0">
+                                        <td class="f-tal"><i class="iconfont icon-shangpin"></i><span class="f-mgl5"
+                                                v-text="item.ProductName"></span>
+                                            <!-- <div class="f-mgl20"><a>添加</a></div> -->
+                                        </td>
+                                        <!-- <td class="f-tal"><textarea cols="1" rows="3" placeholder="请输入" v-model="item.ProductTitle"
+                                                maxlength="30" data-check="required:true" style="width:200px;"></textarea><small
+                                                class="f-cgray">{{item.ProductTitle.length}}/30</small></td> -->
+                                        <td class="f-tal"><textarea cols="1" rows="3" placeholder="请输入" v-model="item.ProductSellPoint"
+                                                style="width:200px;" maxlength="30" data-check="required:true"></textarea><small
+                                                class="f-cgray">{{item.ProductSellPoint.length}}/30</small></td>
+
+                                        <!-- <td class="f-tal">--</td>
+                                    <td><a>--</a></td> -->
+                                        <td class="f-tal" colspan="2">
+                                            <a v-on:click="context.btnAddBenefitpromotion(item.ProductID);"><i class="iconfont icon-icon_tianjia f-mgr5"></i>添加</a>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="productcapacityanalysis.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.btnSave()">保存并下一步</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

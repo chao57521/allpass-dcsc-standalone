@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/fullreturn.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20">
+                <div class="m-titlebox f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>跨店满返</div> -->
+                    <div class="u-title f-left">跨店满返</div>
+                    <a class="u-button default f-right" href="fullreturnlist.html"><i class="iconfont icon-chehui"></i>返回</a>
+            </div>
+                <table class="ap-tableform" width="100%" id="tbFullReduce">
+                    <tbody>
+                        <tr>
+                            <th width="100">商品添加：</th>
+                            <td>
+                                <div class="f-clear">
+                                    <a class="u-button primary" v-on:click="context.addProductClick();"><i class="iconfont icon-jiahao"></i>添加商品</a>
+                                </div>
+                                <p class="f-pdtb10">已选择商品数：<strong v-html="context.productList.length"></strong></p>
+                                <table class="ap-table table-border table-vm" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th width="100">商品主图</th>
+                                            <th>商品标题</th>
+                                            <th width="200">商品分类</th>
+                                            <th width="150">商品原价</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(item,index) in context.productList">
+                                            <td>
+                                                <div class="product-wrapper" style="margin:0 auto;">
+                                                    <img v-bind:src="context.imgurl+context.GetProductImg(item.ProductImg)">
+                                                </div>
+                                            </td>
+                                            <td class="f-tal"><span class="f-toe w300" v-bind:title="item.ProductTitle"
+                                                    v-text="item.ProductTitle"></span></td>
+                                            <td class="f-tal" v-bind:title="item.ProductClassfyName+'/'+item.ProductSubClassfyName"
+                                                v-text="item.ProductClassfyName+'/'+item.ProductSubClassfyName"></td>
+                                            <td class="f-tal" v-bind:title="context.getPriceList(item.Specification)"
+                                                v-text="context.getPriceList(item.Specification)"></td>
+                                        </tr>
+                                        <tr v-show="context.isRender&&context.productList.length==0">
+                                            <td colspan="4">暂无数据</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">满返信息：</th>
+                            <td>
+                                <div class="gradlist">
+                                    <ul>
+                                        <li v-for="(item,index) in context.gradientList">满<input type="text" v-model="item.fullNum"
+                                                maxlength="6" data-check="{required:true,pint:true}" style="width:100px;"
+                                                class="f-mgl10">返<input type="text" v-model="item.reduceNum" maxlength="6"
+                                                data-check="{required:true,pint:true}" class="f-mgl10" style="width:100px;">
+                                            <a v-if="index>0" class="iconfont icon-shanchu" v-on:click="context.btnDelGradient(index)"></a>
+                                        </li>
+                                    </ul>
+                                    <div class="f-mgt10">
+                                        <a class="u-button primary" v-on:click="context.btnAddGradient"><i class="iconfont icon-jiahao"></i>添加梯度</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">有效期：</th>
+                            <td>
+                                <div class="block">
+                                    <el-date-picker v-model="context.reduceFullTime" v-on:change="context.btnTime()"
+                                        type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+                                    </el-date-picker>&nbsp;<span id="elReduceFullTime"></span>
+
+                                    <input type="hidden" id="hidReduceFullTime" v-model="context.reduceFullTime"
+                                        data-check="{required:true}" data-checkmsg="请选择" target="elReduceFullTime" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave">确定</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

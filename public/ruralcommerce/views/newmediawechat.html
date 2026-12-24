@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/tweets/mobile.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/textarea/viewmodels/ap_textarea.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/emoticon/viewmodels/ap_emoticon.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+
+    <script>
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/newmediawechat.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <div class="m-ruralcommerce f-pd20">
+                <div class="m-titlebox f-clear">
+                    <div class="u-title f-left"><em class="driver"></em>推文发布</div>
+                    <a class="f-right u-button default" href="newmedia.html"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <div class="dist-item">
+                    <table class="ap-tableform" width="100%" id="tbWechat">
+                        <tbody>
+                            <tr>
+                                <th class="f-vt" width="100">标题：</th>
+                                <td>
+                                    <input type="text" v-model="context.saveEntity.WechatTitle" data-check="required:true"
+                                        data-checkmsg="required:'不能为空'" maxlength="20" /><small class="f-cgray">{{context.saveEntity.WechatTitle.length}}/20</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">关键词：</th>
+                                <td>
+                                    <input type="text" v-model="context.saveEntity.WechatKeyWords" data-check="required:true"
+                                        data-checkmsg="required:'不能为空'" maxlength="20" /><small class="f-cgray">{{context.saveEntity.WechatKeyWords.length}}/20</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">封面：</th>
+                                <td>
+                                    <div class="f-clear upload-aligns">
+                                        <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:300px;height:150px;"
+                                            id="divCover">
+                                            <img v-show="context.saveEntity.CoverImg!=''" name="coverPhoto" width="240"
+                                                height="160px" class="f-left" v-bind:src="context.imgurl+context.saveEntity.CoverImg">
+                                            <div id="divImgUpload"></div>
+                                        </div>
+                                        <small class="f-cgray f-left f-mgl10">
+                                            图片要求：<br>
+                                            1. 大小不超过1M；<br>
+                                            2. 支持jpg、jpeg、png；<br>
+                                            3. 建议尺寸：640px×320px。</small>
+                                    </div>
+                                    <input id="hidImgUpload" type="hidden" v-model="context.saveEntity.CoverImg"
+                                        data-check="required:true" data-checkmsg="required:'请上传封面'" target="divCover" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">摘要：</th>
+                                <td>
+                                    <textarea type="text" cols="1" rows="4" style="width:90%;" placeholder="这一刻的想法"
+                                        v-model="context.saveEntity.WechatInfo" data-check="required:true"
+                                        data-checkmsg="required:'不能为空'" maxlength="200"></textarea><small class="f-cgray">{{context.saveEntity.WechatInfo.length}}/200</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">推文创作：</th>
+                                <td>
+                                    <div class="uploader-box wbcover  f-left" v-on:click="context.btnEdit"
+                                        v-bind:class="context.isUploadSucc?'uploadsucc':'creativeimg'" id="divTweets"></div>
+                                    <div class="f-left f-mgl20 uploader-box-button" v-show="context.saveEntity.WechatContent.length>0">
+                                        <a class="u-button primary" v-on:click="context.btnView(2)">查看</a>
+                                        <a class="u-button default" v-on:click="context.btnEdit()">编辑</a>
+                                        <a class="u-button delete" v-on:click="context.articleDel">删除</a>
+                                    </div>
+                                    <input id="hidTweets" type="hidden" v-model="context.saveEntity.WechatContent.length>0?'ddd':''"
+                                        data-check="required:true" data-checkmsg="required:'请创作推文'" target="divTweets" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!--手机预览-->
+                <div class="f-mask" v-show="context.showPreview==2" style="display: none;"><a v-on:click="context.btnView(1)"
+                        class="u-closemask"></a>
+                </div>
+                <div class="m-tweetsview m-tweetsview-b" v-show="context.showPreview==2" style="display: none;">
+                    <div class="m-phonebox m-phonebox-b" style="border:none;">
+                        <div class="">
+                            <div class="">
+                                <iframe style="width:100%;height:787px;" v-bind:src="'wechattweetsreplypage.html?tweetsID='+context.tweetsId"
+                                    v-if="context.showPreview==2" v-if="context.showPreview==2" frameborder="0" class="phonecon"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave">确定</a>
+                </div>
+            </div>
+    </form>
+</body>
+
+</html>

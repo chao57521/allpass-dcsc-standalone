@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/promomanage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i> 网店推广 / 推广计划与推广单元设置 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon"> 网店推广 / 推广计划与推广单元设置
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <!-- <div class="m-layertab f-clear">
+                <a href="onlinestorepromo.html" class="layertab">任务1  商品标题优化</a>
+                <a href="promoplanandunit.html" class="layertab cur">任务2 推广计划与推广单元设置</a>
+            </div>            -->
+            <!-- <div class="f-clear ap-bread-bar f-pd10">
+                    <div class="ap-bread f-left">
+                        <i class="icon-map-b"></i> 
+                        <span>推广单元管理</span>
+                        <span>关键词/精选人群/创意设置</span>
+                    </div>
+               </div> -->
+            <div class="m-layertab f-clear" style="width:100%;">
+                <div class="f-left">
+                    <a class="layertab" v-bind:class="context.tabType==1?'cur':''" v-on:click="context.tabClick(1);">关键词</a>
+                    <a class="layertab" v-bind:class="context.tabType==2?'cur':''" v-on:click="context.tabClick(2);">精选人群</a>
+                    <a class="layertab" v-bind:class="context.tabType==3?'cur':''" v-on:click="context.tabClick(3);">创意</a>
+                </div>
+                <a class="f-right u-button default" href="promoplanandunit.html" style="margin-top:7px;margin-right:20px;"><i
+                        class="iconfont icon-chehui"></i>返回</a>
+            </div>
+            <div class="m-stuconbox">
+                <!-- 1 -->
+                <div class="f-clear" v-show="context.tabType==1">
+                    <div class="f-clear">
+                        <div class="u-tips u-tips-gray f-left" v-if="context.type==2"><i class="icon-tishi iconfont"></i><small>新建关键词无推广数据</small></div>
+                        <div class="f-right">
+                            <a class="u-button default" v-on:click="context.editoffer();">修改出价</a>
+                            <a class="u-button default" v-on:click="context.editmatch();">修改匹配方式</a>
+                            <a class="u-button delete" v-on:click="context.delKeyWords();">删除</a>
+                            <a class="u-button default" V-if="context.type!=2" v-on:click="context.resetdelKeyWords();">恢复已删除</a>
+                        </div>
+                    </div>
+                    <div class="m-tablebox">
+                        
+                        <table class="ap-table border f-mgt20">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px;" rowspan="2">
+                                        <i class="u-checkbox icon-checkbox" v-bind:class="context.allKeyWordsCheck?'icon-checkboxsel':''"
+                                            v-on:click="context.selAllKeyWords();"></i>
+                                    </th>
+                                    <th rowspan="2">关键词</th>
+                                    <th rowspan="2">匹配方式</th>
+                                    <th colspan="2">出价</th>
+                                    <th colspan="3">质量</th>
+                                    <th colspan="5">推广数据</th>
+                                </tr>
+                                <tr>
+                                    <th>PC端</th>
+                                    <th>移动端</th>
+                                    <th>相关性</th>
+                                    <th>质量分</th>
+                                    <th>展现指数</th>
+                                    <th>竞争指数</th>
+                                    <th>展现量</th>
+                                    <th>点击率（%）</th>
+                                    <th>转化率（%）</th>
+                                    <th>投入产出比（%）</th>
+                                </tr>
+                            </thead>
+                            <tbody v-if="context.keywords.length>0">
+                                <tr v-for="(item,index) in context.keywords">
+                                    <td class="f-tal">
+                                        <i class="u-checkbox icon-checkbox" v-bind:class="item.isActive?'icon-checkboxsel':''"
+                                            v-on:click="context.selKeyWords(index);"></i>
+                                    </td>
+                                    <td class="f-tal"><span v-text="item.KeyName"></span></td>
+                                    <td class="f-tal"><span v-text="item.KeyMatch"></span></td>
+                                    <td class="f-tal">
+                                        <div v-if="item.PcOffer != 0">
+                                            <span v-text="item.PcOffer"></span> 元
+                                        </div>
+                                        <a v-on:click="context.editEquipmentoffer(item,1);"><i class="iconfont icon-shezhi"></i>
+                                            <span v-text="item.PcOffer==0?'设置':'修改'"></span>
+                                        </a>
+
+                                    </td>
+                                    <td class="f-tal">
+                                        <div v-if="item.MbOffer != 0">
+                                            <span v-text="item.MbOffer"></span>元
+                                        </div>
+                                        <a v-on:click="context.editEquipmentoffer(item,2);"><i class="iconfont icon-shezhi"></i>
+                                            <span v-text="item.MbOffer==0?'设置':'修改'"></span>
+                                        </a>
+
+                                    </td>
+                                    <td class="f-tal">
+                                        <div class="relativince" style="position:relative;left:14px;top:4px;">
+                                            <div class="stick-default" style="left: 0;width:30px;">
+                                                <span v-for="(item,index) in context.sumprivince"></span>
+                                            </div>
+                                            <div class="stick-current" style="left: 0;width:30px;text-align: left;">
+                                                <span v-for="(item,index) in item.Relevan"></span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="f-tal"><span v-text="item.QualityScore==0?'-':item.QualityScore"></span></td>
+                                    <td class="f-tal"><span v-text="item.JzIndex"></span></td>
+                                    <td class="f-tal"><span v-text="item.ZxIndex"></span></td>
+                                    <td class="f-tal"><span v-text="item.Impressions"></span></td>
+                                    <td class="f-tal"><span v-text="item.ClickRate"></span></td>
+                                    <td class="f-tal"><span v-text="item.InvertRate"></span></td>
+                                    <td class="f-tal"><span v-text="item.Output"></span></td>
+                                </tr>
+                            </tbody>
+                            <tbody v-if="context.keywords.length == 0 && context.displaykeywords">
+                                <tr>
+                                    <td colspan="13">
+                                        <div class="m-nodata"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="pager-result f-tac">
+                            <div class="ap-pages">
+                                <ap-pager id="pager"></ap-pager>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="f-tac f-mgt20" v-if="context.type!=1&&context.keywords.length<13">
+                        <a class="u-button primary" v-on:click="context.addkeywords();"><i class="iconfont icon-jiahao"></i>添加关键词</a>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="f-clear" v-show="context.tabType==2">
+                    <div class="f-clear">
+                        <div class="u-tips u-tips-gray f-left" v-if="context.type==2"><i class="icon-tishi iconfont"></i><small>新建人群无推广数据</small></div>
+                        <div class="f-right">
+                            <a class="u-button default" v-on:click="context.editpremium();">修改溢价</a>
+                            <a class="u-button delete" v-on:click="context.delCrowd();">删除</a>
+                            <a class="u-button default" V-if="context.type!=2" v-on:click="context.resetdelCrowd();">恢复已删除</a>
+                        </div>
+                    </div>
+                    <table class="ap-table border f-mgt20">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;" rowspan="2">
+                                    <i class="u-checkbox icon-checkbox" v-bind:class="context.allCrowdCheck?'icon-checkboxsel':''"
+                                        v-on:click="context.selAllCrowd();"></i>
+                                </th>
+                                <th rowspan="2">推广人群</th>
+                                <th rowspan="2">人群分类</th>
+                                <th rowspan="2">溢价</th>
+                                <th colspan="4">推广数据</th>
+                            </tr>
+                            <tr>
+                                <th>展现量</th>
+                                <th>点击率（%）</th>
+                                <th>转化率（%）</th>
+                                <th>投入产出比（%）</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="context.SelectedCrowds.length>0">
+                            <tr v-for="(item,index) in context.SelectedCrowds">
+                                <td>
+                                    <i class="u-checkbox icon-checkbox" v-bind:class="item.isActive?'icon-checkboxsel':''"
+                                        v-on:click="context.selCrowd(index);"></i>
+                                </td>
+                                <td class="f-tal"><span v-text="item.CrowdName"></span><a v-if="(context.type==2&&item.CrowdType=='基础属性人群')"
+                                        v-on:click="context.btnEditCrowds(item.SelectedCrowdsID);" class="iconfont icon-edit f-mgl10"
+                                        title="编辑"></a></td>
+                                <td class="f-tal"><span v-text="item.CrowdType"></span></td>
+                                <td class="f-tal"><span v-text="item.Premium"></span></td>
+                                <td class="f-tal"><span v-text="item.Impressions"></span></td>
+                                <td class="f-tal"><span v-text="item.ClickRate"></span></td>
+                                <td class="f-tal"><span v-text="item.InvertRate"></span></td>
+                                <td class="f-tal"><span v-text="item.Output"></span></td>
+                            </tr>
+                        </tbody>
+                        <tbody v-if="context.SelectedCrowds.length == 0 && context.displaySelectedCrowds">
+                            <tr>
+                                <td colspan="12">
+                                    <div class="m-nodata"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pager-result f-tac">
+                        <div class="ap-pages">
+                            <ap-pager id="pager2"></ap-pager>
+                        </div>
+                    </div>
+                    <!-- <div class="f-tac f-mgt20" > -->
+                    <div class="f-tac f-mgt20" v-if="context.type!=1">
+                        <a class="u-button primary" v-on:click="context.addcrowd();"><i class="iconfont icon-jiahao"></i>添加人群</a>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="f-clear originality" v-show="context.tabType==3">
+                    <div class="f-clear" style="line-height: 34px;">
+                        <ul class="f-left display-flex">
+                            <li v-on:click="context.selCy(1);"><i class="u-radio" v-bind:class="context.CreativeType==1?'icon-radiosel':''"></i>优选<small
+                                    class="f-right">（推广以提升销量为目的）</small></li>
+                            <li class="f-mgl10" v-on:click="context.selCy(2);"><i class="u-radio" v-bind:class="context.CreativeType==2?'icon-radiosel':''"></i>轮播<small
+                                    class="f-right">（推广以测图为目的或新加入直通车的商品）</small>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="u-tips u-tips-gray" style="padding: 0px;" v-if="context.type==2"><i class="icon-tishi iconfont"></i><small>新建创意无推广数据</small></div>
+                    <table class="ap-table border f-mgt20">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" width="100">图片</th>
+                                <th rowspan="2" width="300">标题</th>
+                                <th rowspan="2" width="100">投放平台</th>
+                                <th colspan="4">推广数据</th>
+                                <th rowspan="2"></th>
+                            </tr>
+                            <tr>
+                                <th>展现量</th>
+                                <th>点击率（%）</th>
+                                <th>转化率（%）</th>
+                                <th>投入产出比（%）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.originalityEntity">
+                                <td width="100">
+                                    <img v-bind:src="context.creativeImageUrl(item.Image)">
+                                </td>
+                                <td width="300" class="f-tal"><span class="f-toe w300" v-text="item.Title" v-bind:title="item.Title"></span></td>
+                                <td class="f-tal" width="100" v-text="item.Platform"></td>
+                                <td class="f-tal"><span v-text="item.Impressions"></span></td>
+                                <td class="f-tal"><span v-text="item.ClickRate"></span></td>
+                                <td class="f-tal"><span v-text="item.InvertRate"></span></td>
+                                <td class="f-tal"><span v-text="item.Output"></span></td>
+                                <td class="f-tal"><a v-on:click="context.DelCreatice(item)" v-bind:style="item.DataType==1?'opacity: 0.2':''">删除</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-if="context.originalityEntity.length == 0 && context.displayoriginality">
+                            <tr>
+                                <td colspan="12">
+                                    <div class="m-nodata"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pager-result f-tac">
+                        <div class="ap-pages">
+                            <ap-pager id="pager3"></ap-pager>
+                        </div>
+                    </div>
+                    <div class="f-tac f-mgt20" v-if="context.type!=1">
+                        <a class="u-button primary" v-on:click="context.addIdeas();"><i class="iconfont icon-jiahao"></i>添加创意</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

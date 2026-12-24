@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>山东省高考技能测试电子商务类专业考试平台</title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/productcapacityanalysis.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <!-- <i class="iconfont icon-layer"></i>网店营销策划方案 -->
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店营销策划方案
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>市场环境分析</span></a>
+                <a class="cur"><span>商品潜力分析</span></a>
+                <a><span>网店促销设计</span></a>
+                <a><span>网店推广策划</span></a>
+                <a><span>费用预算制定</span></a>
+            </div>
+            <div class="m-stuconbox" id="tbForm">
+                <!-- 竞品分析 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox">
+                        <!-- <h2 class="u-title"><em class="driver"></em>竞品分析</h2> -->
+                        <h2 class="u-title">竞品分析</h2>
+                    </div>
+                    <div class="display-flex flex-con-wrapper f-pd20 f-mgt10">
+                        <div class="match-list f-mglr15">
+                            <div class="item compete-item compete-item-border" v-bind:class="index==1?'':''"
+                                v-for="(item,index) in context.competGoodsList">
+                                <div class="m-dstitle" v-text="item.GoodsName"></div>
+                                <!-- <div class=""> -->
+                                <div class="price-list border-left compete-product-price">
+                                    <dl v-for="(val,row) in item.ShopInfo"> <dt v-text="val.Key+'：'"></dt>
+                                        <dd v-text="val.KeyValue"></dd>
+                                    </dl>
+
+                                </div>
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="compare">
+                            <img src="../../images/common/compare.png">
+                        </div>
+                        <div class="f-clear f-mglr15" style="display: flex;justify-content: center;flex-direction: column;">
+                            <p class="f-mgt10"><b>竞品均价区间：</b></p>
+                            <div class="f-mgt10">
+                                <div class="compete-item f-mgt20" v-for="(item,index) in context.competGoodsList">
+                                    <dl class=""><dt v-text="item.GoodsName+'均价'" class="f-toe f-tar" v-bind:title="item.GoodsName+'均价'"></dt>
+                                        <dd>
+                                            <select v-bind:id="'selPriceRange'+(index+1)" v-on:change="context.btnShopPrice($event,index)">
+                                                <option value="请选择" hidden>请选择</option>
+                                                <option v-for="(val,row) in item.AvgPriceOption" v-text="val" v-bind:value="(row+1)"
+                                                    v-bind:selected="item.PriceRange==val"></option>
+                                            </select>
+                                            <!-- <input v-bind:id="'hidPriceRange'+(index+1)" type="hidden" v-model="item.PriceRange=='请选择'?'':item.PriceRange"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" v-bind:target="'selPriceRange'+(index+1)"> -->
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 目标市场定位分析-->
+                <div class="item-livepp f-mgt10">
+                    <div class="m-titlebox f-clear">
+                        <!-- <h2 class="u-title f-left"><em class="driver"></em>目标人群分析</h2> -->
+                        <h2 class="u-title f-left" >目标人群分析</h2>
+                        <!-- <div class="f-cgray f-left f-mgl20"><i class="iconfont icon-tishi"></i> <small>除用户性别外，各维度上选择占比Top3的选项</small></div> -->
+                        <a class="u-button primary f-right" v-on:click="context.btnUserAnalysis();">用户情报分析</a>
+                    </div>
+                    <!-- <div class="f-clear">
+                        <div class="f-right">
+                            <a class="u-button primary f-right" v-on:click="context.btnUserAnalysis();">用户情报分析</a>
+                        </div>
+                    </div> -->
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform f-mgt10 evaluate-deal-table">
+                        <tbody>
+                            <tr>
+                                <th>性别：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.sexList" v-on:click="context.btnRadio('Sex',item.text)">
+                                                <i v-bind:class="{'u-radio':true,'icon-radiosel':context.saveCrowdEntity.Sex==item.text}">
+                                                </i><span v-bind:id="'sex'+index" v-text="item.text"></span>
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.Sex" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidSex" v-bind:target="'sex'+(context.sexList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>年龄：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.ageList" v-on:click="context.btnCheck('Age',item.value)">
+                                                <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveCrowdEntity.Age.indexOf(item.value)>-1}">
+                                                </i><span v-bind:id="'age'+index" v-text="item.value"></span>
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.Age" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidAge" v-bind:target="'age'+(context.ageList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>职业：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.occupationList" v-on:click="context.btnCheck('Occupation',item.value)">
+                                                <i class="u-checkbox" class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveCrowdEntity.Occupation.indexOf(item.value)>-1}"></i></i><span
+                                                    v-bind:id="'occupation'+index" v-text="item.value">
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.Occupation" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidOccupation" v-bind:target="'occupation'+(context.occupationList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>购买力：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.purchaseList" v-on:click="context.btnCheck('Purchase',item.value)">
+                                                <i class="u-checkbox" class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveCrowdEntity.Purchase.indexOf(item.value)>-1}"></i></i><span
+                                                    v-bind:id="'purchase'+index" v-text="item.value">
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.Purchase" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidPurchase" v-bind:target="'purchase'+(context.purchaseList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>用户兴趣：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.interestList" v-on:click="context.btnCheck('Interest',item.value)">
+                                                <i class="u-checkbox" class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveCrowdEntity.Interest.indexOf(item.value)>-1}"></i></i><span
+                                                    v-bind:id="'interest'+index" v-text="item.value">
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.Interest" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidInterest" v-bind:target="'interest'+(context.interestList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th width="120">媒介使用偏好：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col8">
+                                        <ul class="display-flex ">
+                                            <li v-for="(item,index) in context.mediaPreferenceList" v-on:click="context.btnCheck('MediaPreference',item.text)">
+                                                <i class="u-checkbox" class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveCrowdEntity.MediaPreference.indexOf(item.text)>-1}"></i></i><span
+                                                    v-bind:id="'mediaPreference'+index" v-text="item.text">
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.saveCrowdEntity.MediaPreference"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" id="hidMediaPreference"
+                                            v-bind:target="'mediaPreference'+(context.mediaPreferenceList.length-1)">
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 市场潜力分析 -->
+                <div class="item-livepp f-mgt10">
+                    <div class="m-titlebox f-clear">
+                        <h2 class="u-title f-left" >市场潜力分析</h2>
+                        <!-- <h2 class="u-title f-left"><em class="driver"></em>市场潜力分析</h2> -->
+                        <a class="u-button primary f-right" v-on:click="context.btnMarketProductAnalysis();">商品情报分析</a>
+                    </div>
+                    <div class="marketpotent f-clear display-flex f-mglr15 f-mgt20">
+                        <dl v-for="(item,index) in context.marketGoodsList" class="f-mgt20">
+                            <dt>
+                                <img v-bind:src="context.imgurl+'marketplan/'+ item.ImgUrl">
+                            </dt>
+                            <dd style="margin-left:5px;">
+                                <h3><b v-text="item.GoodsName"></b></h3>
+                                <div class="f-mgt10 display-flex" style="align-items:center;">
+                                    <span>市场热度: </span>
+                                    <select v-bind:id="'selNeed'+(index+1)" v-on:change="context.btnMarketHot($event, index)"
+                                        style="background-color: white;min-width: 128px;height:33px;line-height: 26px;margin-left:5px;">
+                                        <option value="请选择" hidden>请选择</option>
+                                        <option v-for="option in context.needOption" v-text="option.text" v-bind:value="option.value"
+                                            v-bind:selected="item.MarketHotMap==option.text">
+                                        </option>
+                                    </select>
+                                    <!-- <input v-bind:id="'hideselNeed'+(index+1)" type="hidden" v-model="item.MarketHotMap == 0?'':item.MarketHotMap"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" v-bind:target="'selNeed'+(index+1)"> -->
+                                </div>
+                                <div class="f-mgt10 display-flex" style="align-items:center;">
+                                    <span>竞争状态: </span>
+                                    <select v-bind:id="'compeStatus'+(index+1)" v-on:change="context.btnMarketCompetition($event, index)"
+                                        style="background-color: white;min-width: 128px;height:33px;line-height: 26px;margin-left:5px;">
+                                        <option value="请选择" hidden>请选择</option>
+                                        <option v-for="option in context.compeStatusOption" v-text="option.text"
+                                            v-bind:value="option.value" v-bind:selected="item.MarketCompetionStatus==option.text">
+                                        </option>
+                                    </select>
+                                    <!-- <input v-bind:id="'hidecompeStatus'+(index+1)" type="hidden" v-model="item.MarketCompetionStatus == 0?'':item.MarketCompetionStatus"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" v-bind:target="'compeStatus'+(index+1)"> -->
+                                </div>
+                            </dd>
+                        </dl>
+                    </div>
+                    <div class="f-mgt20 f-tac">
+                        <a class="u-button default" href="marketanalysis.html">上一步</a>
+                        <a class="u-button primary" v-on:click="context.btnSave()">保存并下一步</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

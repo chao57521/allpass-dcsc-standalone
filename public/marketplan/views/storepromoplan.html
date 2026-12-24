@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/storepromoplan.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">网店营销策划方案
+                    <!-- <i class="iconfont icon-layer"></i>网店营销策划方案 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>市场环境分析</span></a>
+                <a><span>商品潜力分析</span></a>
+                <a><span>网店促销设计</span></a>
+                <a class="cur"><span>网店推广策划</span></a>
+                <a><span>费用预算制定</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <!-- 推广策略设计 -->
+                <div class="item-livepp" id="tbForm">
+                    <div class="m-titlebox f-mgb16">
+                        <!-- <h2 class="u-title"><em class="driver"></em>推广策略设计</h2> -->
+                        <h2 class="u-title">推广策略设计</h2>
+                    </div>
+                    <div class="tag-title-box f-mglr15">
+                        <div class="m-titlebox">
+                            <h2 class="u-title2">推广目标</h2>
+                        </div>
+                        <div class="radio-checkbox-box col5 f-mgt10">
+                            <ul class="f-clear">
+                                <li v-for="(item,index) in context.promotionTargetList" v-on:click="context.btnCheck('PromotionTarget',item.text)">
+                                    <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PromotionTarget.indexOf(item.text)>-1}">
+                                    </i><span v-bind:id="'promotionTarget'+index" v-text="item.text"></span>
+                                </li>
+                            </ul>
+                            <input type="hidden" v-model="context.saveEntity.PromotionTarget" data-check="required:true"
+                                data-checkmsg="required:'请选择'" id="hidPromotionTarget" v-bind:target="'promotionTarget'+(context.promotionTargetList.length-1)">
+                        </div>
+                    </div>
+                    <div class="tag-title-box f-mglr15 f-mgt20">
+                        <div class="m-titlebox">
+                            <h2 class="u-title2">推广方式</h2>
+                        </div>
+                        <div>
+                            <div class="u-tag-title inner f-mgt10"><span style="background-color: #2778ff;">站内推广</span></div>
+                            <div class="radio-checkbox-box col5 f-pd10 border" style="flex:1;">
+                                <div class="m-titlebox f-clear">
+                                    <h2 class="u-title2 f-left"><em class="driver"></em>免费</h2>
+                                    <a class="u-button primary f-right" v-on:click="context.btnFreeOnsite();">免费渠道情报分析</a>
+                                </div>
+                                <ul class="f-clear f-mgt10">
+                                    <li v-for="(item,index) in context.onsiteFreeList" v-on:click="context.btnCheck('OnsiteFree',item.text)">
+                                        <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.OnsiteFree.indexOf(item.text)>-1}">
+                                        </i><span v-bind:id="'onsiteFree'+index" v-text="item.text"></span>
+                                    </li>
+                                </ul>
+                                <input type="hidden" v-model="context.saveEntity.OnsiteFree" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidOnsiteFree" v-bind:target="'onsiteFree'+(context.onsiteFreeList.length-1)">
+                                <div class="m-titlebox f-clear f-mgt10">
+                                    <h2 class="u-title2 f-left"><em class="driver"></em>付费</h2>
+                                    <a class="u-button primary f-right" v-on:click="context.btnOnsite();">付费渠道情报分析</a>
+                                </div>
+                                <ul class="f-clear">
+                                    <li v-for="(item,index) in context.onsitePayList" v-on:click="context.btnCheck('OnsitePay',item.text)">
+                                        <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.OnsitePay.indexOf(item.text)>-1}">
+                                        </i><span v-bind:id="'onsitePay'+index" v-text="item.text"></span>
+                                    </li>
+                                </ul>
+                                <input type="hidden" v-model="context.saveEntity.OnsitePay" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidOnsitePay" v-bind:target="'onsitePay'+(context.onsitePayList.length-1)">
+
+                            </div>
+                        </div>
+                        <div class="f-mgt20">
+                            <div class="u-tag-title outside"><span style="background-color: #2778ff;">站外推广</span></div>
+                            <div class="radio-checkbox-box col5 f-pd10 border" style="flex:1;">
+                                <div class="m-titlebox f-clear">
+                                    <h2 class="u-title2 f-left"><em class="driver"></em>免费</h2>
+                                    <a class="u-button primary f-right" v-on:click="context.btnFreeOutsite();">免费渠道情报分析</a>
+                                </div>
+                                <ul class="f-clear f-mgt10">
+                                    <li v-for="(item,index) in context.outsiteFreeList" v-on:click="context.btnCheck('OutsiteFree',item.text)">
+                                        <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.OutsiteFree.indexOf(item.text)>-1}">
+                                        </i><span v-bind:id="'outsiteFree'+index" v-text="item.text"></span>
+                                    </li>
+                                </ul>
+                                <input type="hidden" v-model="context.saveEntity.OutsiteFree" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidOutsiteFree" v-bind:target="'outsiteFree'+(context.outsiteFreeList.length-1)">
+                                <div class="m-titlebox f-clear f-mgt10">
+                                    <h2 class="u-title2 f-left"><em class="driver"></em>付费</h2>
+                                    <a class="u-button primary f-right" v-on:click="context.btnOutsite();">付费渠道情报分析</a>
+                                </div>
+                                <ul class="f-clear">
+                                    <li v-for="(item,index) in context.outsitePayList" v-on:click="context.btnCheck('OutsitePay',item.text)">
+                                        <i class="u-checkbox" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.OutsitePay.indexOf(item.text)>-1}">
+                                        </i><span v-bind:id="'outsitePay'+index" v-text="item.text"></span>
+                                    </li>
+                                </ul>
+                                <input type="hidden" v-model="context.saveEntity.OutsitePay" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidOutsitePay" v-bind:target="'outsitePay'+(context.outsitePayList.length-1)">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="promotiondesign.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.btnSave()">保存并下一步</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

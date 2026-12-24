@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/newmediared.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <div class="m-ruralcommerce f-pd20">
+                <div class="m-titlebox f-clear">
+                    <div class="u-title f-left"><em class="driver"></em>发布笔记</div>
+                    <a class="f-right u-button default" href="newmedia.html"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <div class="dist-item">
+                    <table class="ap-tableform" width="100%" id="tbRed">
+                        <tbody>
+                            <tr>
+                                <th class="f-vt" width="100">图片编辑：</th>
+                                <td>
+                                    <div class="display-flex">
+                                        <ul class="red-piclist f-clear">
+                                            <li v-for="(picitem,picindex) in context.piclist"><img v-bind:src="context.imgurl+picitem.picUrl"><a
+                                                    class="iconfont icon-closel" v-on:click="context.btnDelPic(picindex)"></a></li>
+                                            <!-- <li class="f-clear">
+                                                <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:170px;height:170px;"></div>
+                                                <small class="f-cgray f-left f-mgl10">最多支持上传9张图片</small>
+                                            </li> -->
+
+                                            <li class="long-uploadbox" v-if="context.piclist.length<9">
+                                                <div class="uploader-box wbcover upimg f-left" style="margin-left:0;width:170px;height:170px;">
+                                                    <div id="divImgUpload"></div>
+                                                </div>
+                                                <small class="f-cgray f-left f-mgl10">
+                                                    图片要求：<br>
+                                                    1. 每张大小不超过1M；<br>
+                                                    2. 支持jpg、jpeg、png；<br>
+                                                    3. 最多支持上传9张图片。</small>
+                                                <input id="hidImg" type="hidden" v-model="context.picMessage"
+                                                    data-check="required:true" data-checkmsg="required:'请至少添加1张图片'"
+                                                    target="divImgUpload" />
+                                            </li>
+
+
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">标题：</th>
+                                <td>
+                                    <input type="text" v-model="context.saveEntity.RedTitle" maxlength="20" data-check="required:true"
+                                        placeholder="请输入内容,可能会有更多赞哦~">
+                                    <small class="f-cgray">{{context.saveEntity.RedTitle.length}}/20</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">正文：</th>
+                                <td>
+                                    <textarea cols="1" rows="6" v-model="context.saveEntity.RedContent" maxlength="1000"
+                                        data-check="required:true" style="width:90%;" placeholder="这一刻的想法"></textarea>
+                                    <small class="f-cgray">{{context.saveEntity.RedContent.length}}/1000</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="f-vt" width="100">话题：</th>
+                                <td>
+                                    <div class="f-clear">
+                                        <input type="text" v-model="context.label" minlength="1" maxlength="8">
+                                        <ap-input type="hidden" id="hidLabel" validate="required:true" checkmsg="required:'请至少添加1个标签'"
+                                            target="LabelTips"></ap-input>
+                                        <a class="u-button primary" v-on:click="context.btnAddLabel" id="LabelTips">保存</a>
+                                    </div>
+                                    <div class="m-tag f-mgt10">
+                                        <a v-for="(item,index) in context.labelList">{{item}}<i class="iconfotn icon-closel"
+                                                v-on:click="context.btnDelLabel(index)"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

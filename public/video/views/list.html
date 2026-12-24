@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AP智能视频合成工具</title>
+    <!-- <link rel="stylesheet" href="../../videoiconfont/iconfont.css"> -->
+    <link rel="stylesheet" href="../../ap_ui/widget/select/styles/ap_widget_select.css">
+    <link rel="stylesheet" href="../../styles/video/base.css">
+    <link rel="stylesheet" href="../../styles/video/common.css">
+    <link rel="stylesheet" href="../../styles/video/student.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/download/ap_download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/download/ap_downloadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/utils/ap_utils.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--框架公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbenum.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <script>
+        document.write('<script src="../viewmodels/list.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body>
+    <form>
+        <!--头部内容-->
+        <div class="ajaxLoadDiv" id="toolsheader">
+            <div class="g-header">
+                <div class="m-logo f-left">
+                    <span class="logo f-left"></span>
+                    <em class="softname f-left">短视频营销-短视频制作</em>
+                </div>
+            </div>
+            <div class="pagetop" id="pagetopbtn"><em></em></div>
+        </div>
+        <div class="g-wrap f-clear">
+            <div class="g-main">
+
+                <div class="m-layertab f-clear">
+                    <a v-bind:href="'list.html?UserID='+context.userID+'&ExperimentID='+context.experimentID" style="width: 150px;"
+                        class="layertab cur">我的作品</a>
+                    <a v-bind:href="'materiallist.html?UserID='+context.userID+'&ExperimentID='+context.experimentID"
+                        style="width: 150px" class="layertab">素材</a>
+                </div>
+
+                <div class="m-workbox">
+                    <div class="m-searchbox f-clear">
+                        <div class="f-left">
+                            <table>
+                                <tr>
+                                    <td>作品分类：</td>
+                                    <td>
+                                        <ap-select id="selclassify" btnstyle="z-index: 999;" swidth="104px"
+                                            v-bind:itemcallback="context.GetVideoList"></ap-select>
+                                    </td>
+                                    <td>状态：</td>
+                                    <td>
+                                        <ap-select id="selvideostate" btnstyle="z-index: 999;" swidth="104px"
+                                            v-bind:itemcallback="context.GetVideoList"></ap-select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="f-left m-search">
+                            <input type="text" placeholder="请输入作品名称" class="searchtxt" v-model="context.videoName"
+                                maxlength="10" v-on:keydown.13="context.GetVideoList">
+                            <i class="icon-search" v-on:click="context.GetVideoList"></i>
+                            <input type="text" style="display:none">
+                        </div>
+                        <div class="f-right m-iconoper">
+                            <a href="javascript:void(0)" class="u-button default" v-on:click="context.classifyPage(1)">管理分类</a>
+                            <a href="javascript:void(0)" class="u-button primary" v-on:click="context.classifyPage(2)">添加分类</a>
+                        </div>
+                    </div>
+                    <div class="f-clear">
+                        <ul class="work-list">
+                            <li class="item">
+                                <a class="btn-create"><img src="../../images/video/add.png" alt="新建作品" v-on:click="context.addvideo">
+                                    <p>赶快点击我添加你的新作品</p>
+                                </a>
+                            </li>
+                            <li class="item" v-for="(item,index) in context.videoList">
+                                <div class="video" v-bind:style="{'backgroundImage': 'url('+(item.VideoImageUrl==''?'../../images/video/normal.png':(context.coverImageUrl+item.VideoImageUrl))+')'}">
+                                    <span v-bind:class="{'status':true,'status-1':item.VideoState==1,'status-2':item.VideoState==2,'status-3':item.VideoState==3}"><i
+                                            class="icon-edit"></i><span v-text="item.VideoState==1?'编辑中':item.VideoState==2?'制作中':'已完成'"></span></span>
+                                    <span class="duration"><span v-text="item.VideoTimeLengthLabel"></span></span>
+                                    <!--<div class="cover"><canvas width="1280px" height="720px"></canvas></div>-->
+
+                                    <div v-if="item.VideoState==3" v-on:click="context.videoView(item.VideoID,item.VideoWidth,item.VideoHeight)"
+                                        class="type-icon"><i class="iconfont icon-shipinguanli"></i><i class="icon-stop" style="display: none;"></i></div>
+                                </div>
+                                <div class="attr">
+                                    <div class="name">
+                                        <span class="readonly" v-bind:title="item.VideoName"><input v-bind:id="'videoID'+item.VideoID"
+                                                type="text" v-model="item.VideoName" maxlength="10" v-bind:disabled="item.IsEditVideoName==2"></span>
+                                        <a class="btn-edit"><i v-show='item.IsEditVideoName==2' class="icon-edit"
+                                                v-on:click="item.IsEditVideoName=1" title="编辑"></i><i v-show='item.IsEditVideoName==1'
+                                                class="iconfont icon-closel" title="取消" v-on:click="context.cancelVideoName(item.OriginalVideoName,index)"></i><i
+                                                v-show='item.IsEditVideoName==1' class="icon-gou iconfont" title="确定"
+                                                v-on:click="context.saveVideoName(item.VideoName,item.VideoID,index)"></i></a>
+                                    </div>
+                                    <span class="size"><span v-text="item.VideoWidth+'px'"></span>*<span v-text="item.VideoHeight+'px'"></span></span>
+                                </div>
+                                <div class="footer">
+                                    <span class="time" v-text="context.getDateTime(item.UpdateDate)"></span>
+                                    <div class="tools">
+                                        <i class="icon-shanchu iconfont" title="删除" v-on:click="context.deleteVideo(item.VideoID)"></i>
+                                        <i class="iconfont icon-table_move-o" title="移动" v-on:click="context.moveClassify(item.VideoID,item.ClassifyID)"></i>
+                                        <i class="icon-edit" title="编辑" v-on:click="context.updateVideoState(item.VideoID)"></i>
+                                        <i class="iconfont icon-xiazai" v-show="item.VideoState==3" v-on:click="context.download(item.VideoUrl,item.VideoName)"
+                                            title="下载"></i>
+                                        <!-- <i class="icon-share" title="分享" v-show="item.VideoState==3"></i>                                         -->
+
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <ap-pager id="pager"></ap-pager>
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

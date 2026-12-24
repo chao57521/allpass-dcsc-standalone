@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/editcrowd.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox">
+                <div style="width:100%;" class="sub-tab f-tac f-clear">
+                    <div class="f-right"><a class="u-button primary" v-on:click="context.viewPortrait();">查看平台人群画像</a>
+                    </div>
+                </div>
+                <!--  -->
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform m-formbox1"
+                    style="table-layout: fixed;">
+                    <colgroup>
+                        <col width="130">
+                        <col width="1000">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <th width="130"><em class="f-cred">* </em>名称：</th>
+                            <td><input type="text" style="width:200px;" maxlength="30" data-check="required:true,maxlength:30"
+                                    v-model="context.saveEntity.CrowdName"></td>
+                        </tr>
+                        <tr>
+                            <th width="130"><em class="f-cred">* </em>溢价：</th>
+                            <td><input type="text" style="width:200px;" data-check="required:true,numberall:true,int:true,minvalue:1,maxvalue:1000"
+                                    v-model="context.saveEntity.Premium">%
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>类目笔单价：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.UnitPriceCheck">
+                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item.id,1)"
+                                                v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.unitPriceIds.indexOf(item.id)>-1}">
+                                            </i>
+                                            <span v-bind:id="'Price'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,1)"></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <input type="hidden" v-model="context.unitPriceIds" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidePrice" v-bind:target="'Price'+(context.UnitPriceCheck.length-1)">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>性别：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.SexCheck">
+                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item.id,2)"
+                                                v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.sexIds.indexOf(item.id)>-1}">
+                                            </i>
+                                            <span v-bind:id="'Sex'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,2)"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.sexIds" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideSex" v-bind:target="'Sex'+(context.SexCheck.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>年龄：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.AgeCheck">
+                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item.id,3)"
+                                                v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.ageIds.indexOf(item.id)>-1}">
+                                            </i><span v-bind:id="'Age'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,3)"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.ageIds" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideAge" v-bind:target="'Age'+(context.AgeCheck.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>月均消费额度：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.QuotaCheck" style="width: 110px;"><i class="u-checkbox icon-checkbox"
+                                                v-on:click="context.selectMuilt(item.id,4)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.quotaIds.indexOf(item.id)>-1}">
+                                            </i><span v-bind:id="'Quota'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,4)"></span></li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.quotaIds" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideQuota" v-bind:target="'Quota'+(context.QuotaCheck.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>用户常驻城市级别：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.CityLevelCheck">
+                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item.id,5)"
+                                                v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.cityLevelIds.indexOf(item.id)>-1}"></i>
+                                            <span v-bind:id="'City'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,5)"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.cityLevelIds" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideCity" v-bind:target="'City'+(context.CityLevelCheck.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>职业：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item,index) in context.OccupationCheck">
+                                            <i class="u-checkbox icon-checkbox" v-on:click="context.selectMuilt(item.id,6)"
+                                                v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.occupationIds.indexOf(item.id)>-1}">
+                                            </i><span v-bind:id="'Occupation'+index" v-text="item.value" v-on:click="context.selectMuilt(item.id,6)"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.occupationIds" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideOccupation" v-bind:target="'Occupation'+(context.OccupationCheck.length-1)">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.cancelBut">
+                取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnSave">保存
+            </ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '"><\/script>') 
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')   
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/effectanalysis.js?v="' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">短视频营销
+                    <!-- <i class="iconfont icon-layer"></i>短视频营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>内容策划</span></a>
+                <a><span>短视频制作</span></a>
+                <a><span>短视频发布</span></a>
+                <a class="cur"><span>效果分析</span></a>
+            </div>
+            <div class="m-stuconbox" id="tbVideo">
+                <div class="m-titlebox f-mgb16">
+                    <div class="u-title">播放数据</div>
+                    <!-- <div class="u-title"><em class="driver"></em>播放数据</div> -->
+                </div>
+                <table class="ap-table table-border" width="100%">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th class="f-tal" v-for="(item,index) in context.platNameList" v-text="item" class="f-tac"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>播放量</td>
+                            <td class="f-tal" v-for="(item,index) in context.platPlayList" v-text="item"></td>
+                        </tr>
+                        <tr>
+                            <td>推荐量</td>
+                            <td class="f-tal" v-for="(item,index) in context.platRecomendList" v-text="item"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="ap-tableform f-mgt20" width="100%">
+                    <tbody>
+                        <tr>
+                            <td width="180">播放量最高的平台为：</td>
+                            <td>
+                                <div class="radio-checkbox-box s">
+                                    <ul class="f-clear">
+                                        <li v-for="(item,index) in context.platList" v-bind:id="'rdPlayHigh'+index">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.PlayHigh==item.value}"
+                                                v-on:click="context.btnRadio(item.value,'PlayHigh')"></i>{{item.value}}</li>
+                                    </ul>
+                                    <input type="hidden" id="hidPlayHigh" v-model="context.saveEntity.PlayHigh"
+                                        data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="rdPlayHigh6" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="180">推荐量最高的平台为：</td>
+                            <td>
+                                <div class="radio-checkbox-box s">
+                                    <ul class="f-clear">
+                                        <li v-for="(item,index) in context.platList" v-bind:id="'rdRecommendHigh'+index">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.RecommendHigh==item.value}"
+                                                v-on:click="context.btnRadio(item.value,'RecommendHigh')"></i>{{item.value}}</li>
+                                    </ul>
+                                    <input type="hidden" id="hidRecommendHigh" v-model="context.saveEntity.RecommendHigh"
+                                        data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="rdRecommendHigh6" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="180">荐播率低于20%的平台有：</td>
+                            <td>
+                                <div class="radio-checkbox-box s">
+                                    <ul class="f-clear">
+                                        <li v-for="(item,index) in context.platList" v-bind:id="'PlatformLow'+index">
+                                            <i v-on:click="context.btnCheck(item.value,1)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PlatformLow.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                        <li id="PlatformLow7"><i v-on:click="context.btnCheck('无',1)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PlatformLow.indexOf('无')>-1}"></i>无</li>
+                                        <input id="hidPlatformLow" type="hidden" v-model="context.saveEntity.PlatformLow"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="PlatformLow7" />
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="240">荐播率低于20%的原因可能包括：</td>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul class="f-clear">
+                                        <li v-bind:style="index==1?'width:100px;':(index==3?'width:150px;':'')" v-for="(item,index) in context.platformLowReasonList"
+                                            v-bind:id="'PlatformLowReason'+index">
+                                            <i v-on:click="context.btnCheck(item.value,2)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PlatformLowReason.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                        <input id="hidPlatformLowReason" type="hidden" v-model="context.saveEntity.PlatformLowReason"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="PlatformLowReason4" />
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- 流量 -->
+                <div class="m-titlebox f-mgb16">
+                    <div class="u-title">流量数据</div>
+                    <!-- <div class="u-title"><em class="driver"></em>流量数据</div> -->
+                </div>
+                <div class="display-flex">
+                    <div class="data-content">
+                        <div class="flex-con echart-item">
+                            <div class="echart-item-hd">流量来源分布</div>
+                            <div class="display-flex">
+                                <div id="echartA" style="height:280px;width:400px;margin:0 auto;"></div>
+                                <ul>
+                                    <li><b>同城：</b><br>用户在同城页更多是根据短视频封面和标题来选择感兴趣的短视频。</li>
+                                    <li><b>粉丝：</b><br>指从关注页中获得的流量。</li>
+                                    <li><b>其他：</b><br>其他流量来源一般来自第三方公众平台，如其他社交平台等。</li>
+                                    <li><b>视频推荐：</b><br>指发布平台本身的流量推荐。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="data-side f-mgl20">
+                        <div class="item-flow">
+                            <b>流量来源占比最低的是</b>
+                            <ap-select id="selFlowRateLow" swidth="100px" v-bind:itemcallback="context.btnFlowRateLow"
+                                btnstyle="z-index: 1000" class="f-vm f-mgl10"></ap-select>
+                            <input id="hidFlowRateLow" type="hidden" v-model="context.saveEntity.FlowRateLow"
+                                data-check="{required:true,minvalue:1}" data-checkmsg="required:'请选择'" target="selFlowRateLow" />
+                        </div>
+                        <div class="item-flow f-mgt10">
+                            <b>针对占比最低的流量来源，流量提升举措：</b><br>
+                            <ul class="f-mgt10 flow-list">
+                                <li v-for="(item,index) in context.flowRatePromotionList" v-bind:id="'FlowRatePromotion'+index">
+                                    <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.FlowRatePromotion==item.value}"
+                                        v-on:click="context.btnRadio(item.value,'FlowRatePromotion')"></i>{{item.value}}</li>
+                            </ul>
+                            <input type="hidden" id="hidFlowRatePromotion" v-model="context.saveEntity.FlowRatePromotion"
+                                data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="FlowRatePromotion3" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 互动 -->
+                <div class="m-titlebox f-mgb16">
+                    <div class="u-title">互动数据</div>
+                    <!-- <div class="u-title"><em class="driver"></em>互动数据</div> -->
+                </div>
+                <div class="display-flex">
+                    <div class="data-content">
+                        <div class="m-titlebox">
+                            <div class="u-title2" style="line-height: 48px;">互动数据概览</div>
+                        </div>
+                        <ul class="f-clear interact-data-list">
+                            <li v-for="(item,index) in context.interactDataList"><strong>{{item.value}}</strong>{{item.name}}</li>
+                        </ul>
+                        <div class="m-titlebox">
+                            <div class="u-title2" style="line-height: 48px;">互动数据概览</div>
+                        </div>
+                        <div class="flex-con echart-item">
+                            <div class="echart-item-hd">作品评论分析</div>
+                            <div class="display-flex">
+                                <div id="echartB" style="height:280px;width:400px;margin:0 auto;"></div>
+                                <table class="ap-table f-mgt10">
+                                    <thead>
+                                        <tr>
+                                            <th>评论</th>
+                                            <th>点赞数</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(item,index) in context.commentList">
+                                            <td class="f-tal">{{item.comment}}</td>
+                                            <td><span>{{item.alikenum}}</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="data-side f-mgl20 f-lightblue">
+                        <div class="item-flow f-mgt10">
+                            <b>请基于抖音播放平台的数据完成互动数据分析</b><br>
+                            <ul class="f-mgt10 flow-list">
+                                <li>短视频点赞数：<ap-select id="selAlike" swidth="100px" v-bind:itemcallback="context.btnAlike"
+                                        btnstyle="z-index: 1000" class="f-vm "></ap-select>
+                                    平均点赞</li><input id="hidAlike" type="hidden" v-model="context.saveEntity.Alike"
+                                    data-check="{required:true,minvalue:1}" data-checkmsg="required:'请选择'" target="selAlike" />
+                                <li>短视频评论数：<ap-select id="selCommentNum" swidth="100px" v-bind:itemcallback="context.btnCommentNum"
+                                        btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                    平均评论</li><input id="hidCommentNum" type="hidden" v-model="context.saveEntity.CommentNum"
+                                    data-check="{required:true,minvalue:1}" data-checkmsg="required:'请选择'" target="selCommentNum" />
+                                <li>短视频转发数：<ap-select id="selFoward" swidth="100px" v-bind:itemcallback="context.btnFoward"
+                                        btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                    平均转发</li><input id="hidFoward" type="hidden" v-model="context.saveEntity.Foward"
+                                    data-check="{required:true,minvalue:1}" data-checkmsg="required:'请选择'" target="selFoward" />
+                                <li>短视频点赞率：<input type="text" placeholder="请输入数值" maxlength="6" v-model="context.saveEntity.AlikeRate"
+                                        data-check="required:true,intordouble:true" style="width:110px;">%<small class="f-cgray f-mgl10">请保留两位小数</small></li>
+                                <li>短视频评论率：<input type="text" placeholder="请输入数值" maxlength="6" v-model="context.saveEntity.CommentRate"
+                                        data-check="required:true,intordouble:true" style="width:110px;">%<small class="f-cgray f-mgl10">请保留两位小数</small></li>
+                                <li>短视频转发率：<input type="text" placeholder="请输入数值" maxlength="6" v-model="context.saveEntity.FowardRate"
+                                        data-check="required:true,intordouble:true" style="width:110px;">%<small class="f-cgray f-mgl10">请保留两位小数</small></li>
+                            </ul>
+                        </div>
+                        <div class="item-flow f-mgt10">
+                            <b>用户的作品质量满意度评价：</b><br>
+                            <div class="radio-checkbox-box col3">
+                                <ul class="f-clear">
+                                    <li v-for="(item,index) in context.satisfactionList" v-bind:id="'Satisfaction'+index">
+                                        <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Satisfaction==item.value}"
+                                            v-on:click="context.btnRadio(item.value,'Satisfaction')"></i>{{item.value}}</li>
+                                </ul>
+                                <input type="hidden" id="hidSatisfaction" v-model="context.saveEntity.Satisfaction"
+                                    data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="Satisfaction2" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 转化 -->
+                <div class="m-titlebox f-mgb16">
+                    <div class="u-title">转化数据</div>
+                    <!-- <div class="u-title"><em class="driver"></em>转化数据</div> -->
+                </div>
+                <div class="display-flex">
+                    <div class="data-content">
+                        <div class="flex-con echart-item">
+                            <div class="echart-item-hd">付费广告推广漏斗转化模型</div>
+                            <div class="display-flex">
+                                <div id="echartC" style="height:280px;width:400px;margin:0 auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="data-side f-mgl20 f-lightblue">
+                        <div class="item-flow f-mgt10">
+                            <b>请基于抖音播放平台的数据完成互动数据分析</b><br>
+                            <ul class="f-mgt10">
+                                <li>商品成交转化率：<input type="text" placeholder="请输入数值" maxlength="6" v-model="context.saveEntity.ExchangeRate"
+                                        data-check="required:true,intordouble:true" style="width:110px;">%<small class="f-cgray f-mgl10">请保留两位小数</small></li>
+                            </ul>
+                        </div>
+                        <div class="item-flow f-mgt10">
+                            <b id="bExchangePromotion">商品转化率提升措施：</b><br>
+                            <ul class="f-clear flow-list">
+                                <li v-for="(item,index) in context.exchangePromotionList" v-bind:id="'ExchangePromotion'+index">
+                                    <i v-on:click="context.btnCheck(item.value,3)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.ExchangePromotion.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                <input id="hidExchangePromotion" type="hidden" v-model="context.saveEntity.ExchangePromotion"
+                                    data-check="required:true" data-checkmsg="required:'请选择'" target="bExchangePromotion" />
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac btns">
+                    <a class="u-button default" href="videopublish.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="StuRightOperate" class="ajaxLoadDiv"></div>
+
+    </form>
+
+
+</body>
+
+</html>

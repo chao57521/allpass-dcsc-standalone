@@ -28,7 +28,7 @@ var AllpassHVEDemo;
                 var _this = _super.call(this, businessName) || this;
                 //private VideoReadUrl: any = acbbBasicConfig.GetPluginValueVideo("videoread");
                 _this.VideoReadUrl = commonFunction.getOss_base_video_file_url();
-                _this.videourl = new ap.scripts.common.acbbcommon().getQueryString("videourl");
+                _this.videourl = new ap.scripts.common.acbbcommon().getQueryString("videourl") || "";
                 _this.isUploadSuc = false;
                 _this.video = "";
                 return _this;

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/sendoutgoods.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <style>
+        .popper__arrow{display: none!important}
+    </style>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox sendoutgoods">
+                <table class="ap-tableform" id="tableform">
+                    <tbody>
+                        <tr>
+                            <th align="right" width="120">快递公司：</th>
+                            <td>
+                                <ap-select id="selExpress" swidth="140px" v-bind:itemcallback="context.btnExpress" btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                <input type="hidden" id="hidExpress" v-model="context.operationInfo.CompanyName" data-check="{required:true}"
+                                    data-checkmsg="请选择" target="selExpress" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">收件人信息：</th>
+                            <td v-text="context.orderInfo.ReceivdMessage"></td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">寄件人信息：</th>
+                            <td v-text="context.orderInfo.SendMessage"></td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">寄件方式：</th>
+                            <td v-text="context.orderInfo.ShipWay"></td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">预约寄件时间：</th>
+                            <td>
+                                <el-date-picker id="spanBeginDate" v-model="context.operationInfo.DeliveryTime" type="datetime" v-on:change="context.btnChangeHanlder()" placeholder="选择日期">
+                                </el-date-picker >
+                                <input type="hidden" id="hidBeginDate" v-model="context.operationInfo.DeliveryTime" data-check="{required:true}"
+                                    data-checkmsg="请选择" target="spanBeginDate" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">物品信息：</th>
+                            <td>
+                                <div class="radio-checkbox-box col7">
+                                    <ul>
+                                        <li style="width: 12%;"><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='日用品'}"
+                                                v-on:click="context.btnRadio('ItemInfo','日用品')"></i>日用品</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='食品'}"
+                                                v-on:click="context.btnRadio('ItemInfo','食品')"></i>食品</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='文件'}"
+                                                v-on:click="context.btnRadio('ItemInfo','文件')"></i>文件</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='衣物'}"
+                                                v-on:click="context.btnRadio('ItemInfo','衣物')"></i>衣物</li>
+                                        <li style="width: 15%;"><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='数码产品'}"
+                                                v-on:click="context.btnRadio('ItemInfo','数码产品')"></i>数码产品</li>
+                                        <li id="ItemInfo1"><i class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.ItemInfo=='其他'}"
+                                                v-on:click="context.btnRadio('ItemInfo','其他')"></i>其他</li>
+                                    </ul>
+                                    <input id="hidItemInfo" type="hidden" v-model="context.operationInfo.ItemInfo"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" target="ItemInfo1" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">是否打印快递单：</th>
+                            <td>
+                                <div class="radio-checkbox-box col6">
+                                    <ul>
+                                        <li style="width: 12%;"><i class="u-radio" class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.IsPrint==1}"
+                                                v-on:click="context.btnRadio('IsPrint',1)"></i>是</li>
+                                        <li style="width: 12%;" id="IsPrint1"><i class="u-radio" class="u-radio" v-bind:class="{'icon-radiosel':context.operationInfo.IsPrint==2}"
+                                                v-on:click="context.btnRadio('IsPrint',2)"></i>否</li>
+                                    </ul>
+                                    <input id="hidIsPrint" type="hidden" v-model="context.operationInfo.IsPrint==0?'':context.operationInfo.IsPrint"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" target="IsPrint1" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnConfirm">确定</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

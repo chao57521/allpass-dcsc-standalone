@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>') 
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/creativegroup.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-pd20 f-mgl20" id="tbCreativeGroup">
+                <div class="m-titlebox f-clear">
+                    <div class="u-title f-left">拼团基本信息</div>
+                    <a class="u-button default f-right" v-on:click="context.btnReturn();"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th width="80">活动名称：</th>
+                            <td>
+                                <input type="text" v-model="context.saveEntity.ActivityName" data-check="required:true"
+                                    maxlength="10">
+                                <small class="f-cgray"><small class="f-cgray"><em v-text="context.saveEntity.ActivityName.length"
+                                            style="font-style:normal;"></em>/10</small></small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">开团时长：</th>
+                            <td>
+                                <input type="text" data-check="required:true,intordouble:true,minvalue:0.1" v-model="context.groupDuration"
+                                    maxlength="5" style="width:125px;" target="spanDuration">
+                                <ap-select id="selUnit" swidth="80px" btnstyle="z-index: 1000" class="f-vm"></ap-select>
+                                <span id="spanDuration"></span>
+                                <!-- <div class="radio-checkbox-box col3">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DayType==1}"
+                                                v-on:click="context.btnDayType(1)"></i><input type="text" id="txtDay"
+                                                v-bind:disabled="context.saveEntity.DayType!=1" v-model="context.groupNumDay"
+                                                maxlength="5" v-bind:data-check="context.saveEntity.DayType==1?'required:true,number:true':null"
+                                                placeholder="请输入数字" style="width:100px;margin-left:5px;">天</li>
+                                        <li id="DayType2"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DayType==2}"
+                                                v-on:click="context.btnDayType(2)"></i><input type="text" id="txtHour"
+                                                v-bind:disabled="context.saveEntity.DayType!=2" v-model="context.groupNumHour"
+                                                maxlength="5" v-bind:data-check="context.saveEntity.DayType==2?'required:true,number:true':null"
+                                                placeholder="请输入数字" style="width:100px;margin-left:5px;">小时</li>
+                                        <input type="hidden" v-model="context.saveEntity.DayType==0?'':context.saveEntity.DayType"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" id="hidDayType"
+                                            target="DayType2">
+                                    </ul>
+                                </div> -->
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">成团人数：</th>
+                            <td>
+                                <input type="text" v-model="context.groupNum" maxlength="5" data-check="required:true,pint:true,minvalue:2"
+                                    style="width:125px;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">拼团类型：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul>
+                                        <li v-for="(item,index) in context.groupTypeList" v-bind:id="'GroupType'+index">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.GroupType==item.key}"
+                                                v-on:click="context.btnRadio(item.key,'GroupType')"></i>{{item.value}}</li>
+                                    </ul>
+                                    <input type="hidden" id="hidGroupType" v-model="context.saveEntity.GroupType"
+                                        data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="GroupType2" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="m-titlebox f-clear">
+                    <div class="u-title f-left">优惠信息</div>
+                </div>
+                <table class="ap-table table-border table-vm limitpurchase f-mgt10" width="100%">
+                    <thead>
+                        <tr>
+                            <th width="">商品标题</th>
+                            <th width="100">商品原价</th>
+                            <th width="200">活动价格</th>
+                            <th width="200">活动次数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template v-for="(item,index) in context.productList">
+                            <tr v-for="(subitem,subindex) in item.PriceList">
+                                <td v-if="subindex==0" v-bind:rowspan="item.PriceList.length" class="f-tal"><span class="f-toe w100"
+                                        v-bind:title="item.ProductTitle" v-text="item.ProductTitle"></span></td>
+                                <td v-text="subitem.OrginPrice"></td>
+                                <td> <input type="text" style="width:100px;" v-model="subitem.AtivePrice" data-check="required:true,intordouble:true"
+                                        data-checkmsg="required:'不能为空'" maxlength="5"></td>
+                                <td> <input type="text" style="width:100px;" v-model="subitem.LimitNum" data-check="required:true,pint:true"
+                                        data-checkmsg="required:'不能为空'" maxlength="5"></td>
+                            </tr>
+                        </template>
+                        <tr v-show="context.isRender&&context.productList.length==0">
+                            <td colspan="4">暂无数据</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="m-titlebox f-mgt10 f-clear">
+                    <div class="u-title f-left">限制类型</div>
+                </div>
+                <table class="ap-tableform" width="100%">
+                    <tbody>
+                        <tr>
+                            <th width="100">限制用户类型：</th>
+                            <td>
+                                <div class="radio-checkbox-box col5">
+                                    <ul>
+                                        <ul>
+                                            <li v-for="(item,index) in context.limitUserTypeList" v-bind:id="'LimitUserType'+index">
+                                                <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.LimitUserType==item.key}"
+                                                    v-on:click="context.btnRadio(item.key,'LimitUserType')"></i>{{item.value}}</li>
+                                        </ul>
+                                        <input type="hidden" id="hidLimitUserType" v-model="context.saveEntity.LimitUserType"
+                                            data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'"
+                                            target="LimitUserType2" />
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">用户开团次数限制：</th>
+                            <td>
+                                <input type="text" v-model="context.openGroupNum" maxlength="5" data-check="required:true,pint:true"
+                                    style="width:100px;">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">用户参团次数限制：</th>
+                            <td>
+                                <input type="text" v-model="context.joinGroupNum" maxlength="5" data-check="required:true,pint:true"
+                                    style="width:100px;">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

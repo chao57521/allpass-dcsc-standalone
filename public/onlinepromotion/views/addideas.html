@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/addideas.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <input type="text" style="display:none;">
+        <div class="f-layerpd">
+            <div class="m-formbox ideas display-flex" id="">
+                <div class="ideas-container">
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th style="width: 80;" class="f-tal">创意图片：</th>
+                                <td>
+                                    <div class="img-wrapper">
+                                        <img v-bind:src="context.imgurl+context.coverUrl" style="st">
+                                        <!-- <div class="upload-img m-vcenter-hcenter" v-on:click="context.editCover();"
+                                            v-text="context.isUpload?'更换图片':'上传图片'"></div> -->
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width: 80;" class="f-tal">创意标题：</th>
+                                <td>
+                                    <div class="f-clear">
+                                        <small>根据提供的创意选词来源编辑创意标题</small>
+                                    </div>
+                                    <div class="f-clear">
+                                        <input type="text" placeholder="" maxlength="25" v-model="context.ideaTitle"
+                                            data-check="required:true" data-checkmsg="required:'不能为空'" style="width: 580px;">
+                                        <small class="f-cgray">{{context.ideaTitle.length}}/25</small>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width: 80;" class="f-tal">创意选词来源：</th>
+                                <td>
+                                    <div class="sell-points tags">
+                                        <span v-for="(item,index) in context.sellPoints" v-text="item"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width: 80;" class="f-tal">投放平台：</th>
+                                <td>
+                                    <ul class="display-flex">
+                                        <li v-on:click="context.selectMuilt(1)" style="display:flex; align-items: center;"><i
+                                                class="u-checkbox icon-checkbox" v-bind:class="context.isSelected(1)?'icon-checkboxsel':''"></i><span
+                                                id="plat1">PC端</span></li>
+                                        <li class="f-mgl20" v-on:click="context.selectMuilt(2)" style="display:flex; align-items: center;"><i
+                                                class="u-checkbox icon-checkbox" v-bind:class="context.isSelected(2)?'icon-checkboxsel':''"></i><span
+                                                id="plat2">移动端</span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.hideplat" data-check="required:true"
+                                        data-checkmsg="required:'请选择'" id="hideplat" target="plat2">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ideas-view border-left">
+                    <div class="m-titlebox">
+                        <h2 class="u-title"><em class="driver"></em>创意预览</h2>
+                    </div>
+                    <div class="m-titlebox">
+                        <h2 class="u-title2">图片创意</h2>
+                    </div>
+                    <dl class="display-flex">
+                        <dt>
+                            <!-- <img v-bind:src="context.coverUrl"> -->
+                            <img v-bind:src="context.imgurl+context.coverUrl">
+                        </dt>
+                        <dd class="f-mgl20">
+                            <h3 v-text="context.ideaTitle">正宗山东烟台红富士苹果水果新鲜冰糖心</h3>
+                            <div class="price-shop">
+                                <span>69.9元（示例价格）</span><br>
+                                <span>进店&gt;&gt;</span>
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="m-btns f-tar">
+            <ap-button classname="u-button default" id="cancelBtn" text="取消" v-on:click.native="context.cancelClick">
+            </ap-button>
+            <ap-button classname="u-button primary" id="saveBtn" text="保存" v-on:click.native="context.saveBut">
+            </ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

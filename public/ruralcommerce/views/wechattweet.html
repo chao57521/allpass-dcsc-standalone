@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../styles/core/base.css">
+    <link rel="stylesheet" href="../../styles/core/common.css">
+    <link rel="stylesheet" href="../../styles/tweets/common.css" />
+    <link rel="stylesheet" href="../../styles/tweets/stu.css">
+    <link rel="stylesheet" href="../../styles/tweets/mobile.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+    <!--编辑器样式-->
+    <link rel="stylesheet" href="../../ap_scripts/promotioneditor/css/editor-min.css" />
+
+    <!--编辑器插件-->
+    <script type="text/javascript" src="../../ap_scripts/promotioneditor/js/jquery-1.10.2.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/promotioneditor/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/promotioneditor/ueditor/ueditor.all.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/promotioneditor/ueditor/lang/zh-cn/zh-cn.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/promotioneditor/js/uniedit2.js"></script>
+
+    <!--UI框架-->
+    <script type="text/javascript" src="../../ap_scripts/basic/vue2.0/vue.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/axios.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_page.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_ui.js"></script>
+
+    <!--基础js-->
+    <script type="text/javascript" src="../../ap_scripts/basic/signalr.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/jsencrypt.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/base64.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/Thread.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/lodash-min.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/scroll/viewmodels/ap_scroll.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/validate/viewmodels/ap_validate.js"></script>
+    <script type="text/javascript" src="../../ap_utility/template/ap_template.js"></script>
+
+    <!--数据埋点和上传-->
+    <script type="text/javascript" src="../../ap_utility/db/ap_db.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajax.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajaxpackage.js"></script>
+    <script type="text/javascript" src="../../ap_utility/dbp/ap_dbp.js"></script>
+    <script type="text/javascript" src="../../ap_utility/upload/ap_upload.js"></script>
+    <script type="text/javascript" src="../../ap_utility/upload/ap_uploadpackage.js"></script>
+
+    <!--框架公共方法-->
+    <script type="text/javascript" src="../../ap_scripts/common/acbbcommon.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbconfig.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbenum.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/loginentity.js"></script>
+
+    <!--弹出层-->
+    <script type="text/javascript" src="../../ap_scripts/basic/layer/layer.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.art.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/ap_widget_dialog.js"></script>
+
+    <!--项目公共方法-->
+    <script type="text/javascript" src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js"></script>
+    <script type="text/javascript" src="../../ap_utility/signalr/scripts/acbbSignalR.js"></script>
+    <script type="text/javascript" src="../../js/commonfunction.js"></script>
+    <script type="text/javascript" src="../../js/commonenum.js"></script>
+    <script type="text/javascript" src="../../js/commonjson.js"></script>
+
+    <script type="text/javascript" src="../../js/tweettemplate.js"></script>
+    <script type="text/javascript" src="../viewmodels/wechattweet.js"></script>
+</head>
+
+<body>
+    <form>
+        <!--商城头部开始-->
+        <div class="m-header">
+            <div class="g-wrap">
+                <div class="lhead">
+                    <h3 class="shoph3"><i class="icon-tweets"></i><span v-text="context.addEditName"></span></h3>
+                </div>
+                <div class="rhead f-mgt10">
+                    <div class="rheadcont">
+                        <div class="btns f-right">
+                            <!-- <button type="button" class="u-button f-corg" v-on:click="context.setUp()"><i
+                                                            class="icon-baseset"></i>设置</button> -->
+
+                            <button type="button" class="u-button f-orgborder2" v-on:click="context.previewTweets(2)">
+                                <!--<i class="icon-view"></i>-->预览
+                            </button>
+                            <button type="button" class="u-button f-orgborder2" v-on:click="context.saveTweets(1)">
+                                <!--<i class="icon-baseset"></i>-->保存
+                            </button>
+                            <button type="button" class="u-button f-corg2" v-on:click="context.saveTweets(2)">
+                                <!--<i class="icon-save"></i>-->提交
+                            </button>
+                            <!-- <button type="button" class="u-button" v-on:click="context.returnTweetsaManage()" style="margin:0;"><i class="icon-backbtn"></i>返回</button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--商城头部结束-->
+
+        <div class="g-content">
+            <div class="main" style="position:relative;">
+                <div class="wxeditor">
+                    <div class="clearfix innerwxedit">
+                        <!--L S-->
+                        <div class="left clearfix">
+                            <div class="tabbox clearfix">
+                                <ul class="tabs">
+                                    <li v-for="(item,index) in context.tweetData">
+                                        <a v-bind:class="{'current':context.showLeftTabClass ==(index+1)}" v-on:click="context.leftMenu(index+1)">
+                                            <i v-bind:class="item.Icon"></i>
+                                            <span v-text="item.TypeName"></span>
+                                        </a>
+                                    </li>
+                                </ul><em class="fr"></em>
+                            </div>
+                            <!--左侧菜单结束-->
+                            <div class="tplcontent">
+                                <!--标题上导航开始-->
+                                <div v-for="(item,index) in context.tweetData" class="innertab" style="display:none;"
+                                    v-show="context.showLeftTabClass ==(index+1)">
+                                    <a v-for="(topTab,number) in item.Template" v-on:click="context.topMenu(number+1)"
+                                        v-bind:class="{'cur':context.showTopTabClass==(number+1)}">{{topTab.TypeName}}</a>
+                                </div>
+                                <!--标题上导航结束-->
+                                <div class="tmpcontscroll" id="tweetsTmpcontscroll">
+                                    <!--标题开始-->
+                                    <div v-for="(item,index) in context.tweetData" class="tab_con" v-bind:class="{'dn':context.showLeftTabClass !=(index+1)}">
+                                        <!--框线标题开始-->
+                                        <ul v-for="(topTab,number) in item.Template" class="content clearfix" style="display:none;"
+                                            v-show="context.showTopTabClass==(number+1) && context.showLeftTabClass ==(index+1)">
+                                            <li v-for="(temp,i) in topTab.Template" v-on:click="context.addHtml(index,number,i)">
+                                                <div class="itembox" v-html="temp.Template">
+                                                </div>
+                                            </li>
+                                        </ul>
+                                        <!--框线标题结束-->
+                                    </div>
+                                </div>
+                            </div>
+                            <!--左侧选择内容 E-->
+                        </div>
+                        <!--L E-->
+                        <!--编辑器开始-->
+                        <div class="right" id="editHeight">
+                            <div id="bdeditor">
+                                <script id="editor" type="text/plain">
+
+
+
+                                </script>
+                            </div>
+
+                            <div class="mediabox">
+                                <div class="m-vcenter-hcenter"><a><i class="iconfont icon-fenlei"></i></a></div>
+                                <div id="ImgUpload"></div>
+                                <!-- <a v-on:click="context.imgUpload(0)"><i class="icon-pic"></i>图片</a> -->
+                                <!-- <a v-show="false" v-on:click="context.imgUpload(3)"><i class="icon-music"></i>音频</a>
+                                <a v-show="false" v-on:click="context.imgUpload(2)"><i class="icon-video"></i>视频</a> -->
+                                <!-- <a v-if="context.tweetsOrSoftText==context.softTextType.推文" v-on:click="context.smallProgram()"><i class="icon-program"></i>小程序</a> -->
+                            </div>
+                        </div>
+                        <!--编辑器结束-->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--手机预览-->
+        <div class="f-mask" v-if="context.showPreview==2"><a v-on:click="context.previewTweets(1)" class="u-closemask"></a></div>
+        <div class="m-tweetsview m-tweetsview-b" v-show="context.showPreview==2">
+            <div class="m-phonebox m-phonebox-b">
+                <div class="">
+                    <div class="">
+                        <iframe style="width:100%;height:787px;" v-bind:src="'wechattweetsreplypage.html?userid='+context.userid+'&experimentID='+context.experimentID"
+                            v-if="context.showPreview==2" frameborder="0" class="phonecon"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" name="name" id="tvpreviewClick" v-on:click="context.tvpreview" value="" />
+        <!--通知-->
+        <!-- <ap-notice id="notice"></ap-notice> -->
+        <div id="jzarthide" class="jzart-mask" id="jzart3987mask" v-show="context.publishIsShow" style="z-index: 999998; opacity: 0.4; background: rgb(0, 0, 0);display: none;"></div>
+        <div id="jzartbox" class="jzart jzart-anim jzart-dialog" v-show="context.publishIsShow" style="z-index: 1000002; top: 35%;left: calc(50% - 130px);display: none;">
+            <div class="jzart-top">
+                <a class="jzart-top-close4" href="javascript:void(0);" title="关闭" v-on:click="context.close()"></a>
+                <div class="jzart-top-title">保存成功</div>
+            </div>
+            <div class="jzart-content jzart-padding" style="padding: 10px 0 0 0;left:20px;">
+                <div class="m-selectbox"><span>提交该推文作为考核作品</span></div>
+            </div>
+            <div class="jzart-content jzart-padding" style="padding: 5px 0 15px 0;left:20px; color:#999;">
+                <div class="m-selectbox" style="font-size:12px;"><i v-on:click="context.publichClick()" class="u-checkbox"
+                        id="jzartboxcheck"></i><span>不再显示此消息</span></div>
+            </div>
+            <div class="jzart-bottom" style="padding: 0 0 20px 0;">
+                <a class="art-cancel" href="javascript:void(0);" v-on:click="context.close()">否</a>
+                <a class="art-ok" href="javascript:void(0);" v-on:click="context.publish()">是</a>
+            </div>
+        </div>
+
+        <!--实验结束通知-->
+        <div style="display: none;" v-show='context.experimentStatus==2&&context.IsView==2' id="experimentNotice" class="m-maskbox">
+            <div class="m-tipbox">
+                <i class="icon-over"></i>
+                <p v-text="context.isManual?'交卷成功':'实验已结束，系统自动提交'"></p>
+            </div>
+            <div class="m-mask"></div>
+        </div>
+
+    </form>
+</body>
+
+</html>

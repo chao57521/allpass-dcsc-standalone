@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/creativecyclepurchase.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>农产品电商运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce limitpurchase f-pd20 f-mgl20">
+                <div class="m-titlebox f-clear">
+                    <div class="u-title f-left"><em class="driver"></em>周期购设置</div>
+                    <a class="u-button default f-right" v-on:click="context.btnReturn();"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <table class="ap-tableform" width="100%" id="tbCreativeCycle">
+                    <tbody>
+                        <tr>
+                            <th width="100">配送周期：</th>
+                            <td>
+                                <div class="radio-checkbox-box col6">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeliveryCycle==1}"
+                                                v-on:click="context.btnDeliveryCycle(1)"></i>每日一期</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeliveryCycle==2}"
+                                                v-on:click="context.btnDeliveryCycle(2)"></i>每周一期</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeliveryCycle==3}"
+                                                v-on:click="context.btnDeliveryCycle(3)"></i>每月一期</li>
+                                        <li style="width:45%">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeliveryCycle==4}"
+                                                v-on:click="context.btnDeliveryCycle(4)"></i>自定义
+                                            <span v-show="context.saveEntity.DeliveryCycle==4">
+                                                <input type="text" id="elDeliveryTypeDate" maxlength="5" v-model="context.saveEntity.Cycle"
+                                                    v-bind:data-check="context.saveEntity.DeliveryCycle==4?'required:true,pint:true':null"
+                                                    style="width:125px;">日/期
+                                                <!-- <el-date-picker style="width:150px" v-bind:editable="false"
+                                                    v-bind:disabled="context.saveEntity.DeliveryCycle!=4" v-model="context.saveEntity.Cycle"
+                                                    type="date" placeholder="选择日期">
+                                                </el-date-picker> -->
+                                                <small class="f-cgray">例如半月一期即为15日/期</small>
+                                                <!-- <input type="hidden" id="hidDeliveryTypeDate" v-model="context.saveEntity.Cycle"
+                                                    v-bind:data-check="context.saveEntity.DeliveryCycle==4?'required:true':null"
+                                                    data-checkmsg="请选择" target="elDeliveryTypeDate" /> -->
+                                            </span>
+                                            <span id="DeliveryCycle4"></span>
+                                        </li>
+                                        <input type="hidden" v-model="context.saveEntity.DeliveryCycle==0?'':context.saveEntity.DeliveryCycle"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" id="hidDeliveryCycle"
+                                            target="DeliveryCycle4">
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">配送模式：</th>
+                            <td>
+                                <p><small class="f-cgray">注：商家可选择多个日期，买家从中选择一个</small></p>
+                                <div class="radio-checkbox-box col6">
+                                    <ul>
+                                        <li v-for="(item,index) in context.deliveryModeList" v-bind:id="'DeliveryMode'+index">
+                                            <i v-on:click="context.btnCheck(item.key)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.DeliveryMode.indexOf(item.key)>-1}"></i>{{item.value}}</li>
+                                        <input id="hidDeliveryMode" type="hidden" v-model="context.saveEntity.DeliveryMode"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" v-bind:target="'DeliveryMode'+(context.deliveryModeList.length-1)" />
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">提前支付：</th>
+                            <td>
+                                买家需提前
+                                <input type="text" maxlength="5" v-model="context.payDay" data-check="required:true,pint:true"
+                                    style="width:125px;">天，并在
+                                <input type="text" maxlength="5" v-model="context.payTime" data-check="required:true,pint:true"
+                                    style="width:125px;">时前下单支付，才能在最近的配送时间配送
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">顺延时效：</th>
+                            <td>
+                                买家需提前
+                                <input type="text" maxlength="5" v-model="context.deferredDay" data-check="required:true,pint:true"
+                                    style="width:125px;">天顺延或取消顺延
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">顺延次数：</th>
+                            <td>
+                                <div class="radio-checkbox-box col6">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeferredType==2}"
+                                                v-on:click="context.btnDeferredType(2)"></i>不限制</li>
+                                        <li class="l"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.DeferredType==1}"
+                                                v-on:click="context.btnDeferredType(1)"></i>限制
+                                            <span v-show="context.saveEntity.DeferredType==1">
+                                                <input id="txtDeferredNum" type="text" maxlength="5" v-bind:disabled="context.saveEntity.DeferredType!=1"
+                                                    v-model="context.deferredNum" v-bind:data-check="context.saveEntity.DeferredType==1?'required:true,pint:true':null"
+                                                    placeholder="顺延次数" style="width:125px;">次
+                                            </span>
+                                            <span id="DeferredType2"></span>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" v-model="context.saveEntity.DeferredType==0?'':context.saveEntity.DeferredType"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" id="hidDeferredType"
+                                        target="DeferredType2">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">配送件数限制：</th>
+                            <td>
+                                <input type="text" maxlength="5" v-model="context.limitNum" data-check="required:true,pint:true"
+                                    style="width:125px;">
+                                <small class="f-cgray">请填写一天最多配送件数</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">运费设置：</th>
+                            <td>
+                                <ul>
+                                    <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.FreighType==1}"
+                                            v-on:click="context.btnFreighType(1)"></i>统一运费
+                                        <span v-show="context.saveEntity.FreighType==1"><input type="text"
+                                                v-bind:disabled="context.saveEntity.FreighType!=1" id="txtFreighPrice"
+                                                v-model="context.freighPrice" v-bind:data-check="context.saveEntity.FreighType==1?'required:true,intordouble:true':null"
+                                                style="width:125px;">元
+                                        </span></li>
+                                    <li class="f-mgt10"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.FreighType==2}"
+                                            v-on:click="context.btnFreighType(2)"></i>满包邮
+                                        <span v-show="context.saveEntity.FreighType==2">
+                                            <input id="elFreighPost" type="text" v-model="context.freighPost"
+                                                v-bind:data-check="context.saveEntity.FreighType==2?'required:true,intordouble:true':null"
+                                                placeholder="包邮门槛" style="width:125px;">元
+                                        </span>
+                                        <span id="FreighType2"></span>
+                                    </li>
+                                    <input type="hidden" id="hidFreighPost" v-model="context.freighPost"
+                                        v-bind:data-check="context.saveEntity.FreighType==2?'required:true':null"
+                                        data-checkmsg="请选择" target="elFreighPost" />
+                                </ul>
+                                <input type="hidden" v-model="context.saveEntity.FreighType==0?'':context.saveEntity.FreighType"
+                                    data-check="required:true" data-checkmsg="required:'请选择'" id="hidFreighType" target="FreighType2">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+
+</body>
+
+</html>

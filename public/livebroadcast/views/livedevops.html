@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery-3.3.1.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts-wordcloud.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/livedevops.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">直播营销
+                    <!-- <i class="iconfont icon-layer"></i>直播营销 -->
+                </div>
+                <!-- 右边栏 -->
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>直播策划</span></a>
+                <a><span>直播执行</span></a>
+                <a class="cur"><span>直播运维</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <div class="m-titlebox f-mgb16">
+                    <div class="u-title">订单处理</div>
+                    <!-- <div class="u-title"><em class="driver"></em>订单处理</div> -->
+                </div>
+                <div class="m-tablebox">
+                    <table border="0" width="100%" class="ap-table">
+                        <thead>
+                            <tr>
+                                <th width="250">订单信息</th>
+                                <th>订单场景</th>
+                                <th width="150">订单状态</th>
+                                <th width="150">处理措施</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.orderlist">
+                                <td class="f-tal">
+                                    <div v-html="item.OrderTitle"></div>
+                                </td>
+                                <td class="f-tal">
+                                    <div class="w500 f-toe" v-html="item.OrderScen" v-bind:title="item.OrderScen"></div>
+                                </td>
+                                <td class="f-tal">
+                                    <span v-text="item.OrderStatus"></span>
+                                </td>
+                                <td class="f-tal">
+                                    <select v-on:change="context.btnOrderDeal($event,index)">
+                                        <option v-for="option in context.optionList" v-text="option.text" v-bind:value="option.value"
+                                            v-bind:selected="item.MeasureStatus==option.text"></option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="m-titlebox f-mgt16">
+                    <div class="u-title">弹幕数据分析</div>
+                    <!-- <div class="u-title"><em class="driver"></em>弹幕数据分析</div> -->
+                </div>
+                <div class="" id="divConfirmOrder">
+                    <div class="m-titlebox">
+                        <div class="u-title2 f-tac" style="line-height: 48px;">弹幕粉丝数据</div>
+                    </div>
+                    <div class="display-flex ">
+                        <div class="flex-con">
+                            <div id="echartA" style="height:300px;width:500px;margin:0 auto;"></div>
+                        </div>
+                        <div class="flex-con">
+                            <div id="echartB" style="height:300px;width:500px;margin:0 auto;"></div>
+                        </div>
+                    </div>
+                    <div>数据解读：非首次发言观众占本场直播发言观众的 <input type="text" v-model="context.historySpokesmanRate" data-check="required:true,double2p:true"
+                            style="width:80px;" maxlength="6" />%，商品相关弹幕占本场直播弹幕的比例是 <input type="text" v-model="context.barrageProductRate"
+                            data-check="required:true,double2p:true" maxlength="6" style="width:80px;" />%</div>
+                    <div class="border-bottom f-pdtb20"></div>
+                    <div class="display-flex">
+                        <div class="flex-con">
+                            <div class="m-titlebox">
+                                <div class="u-title2 f-tac" style="line-height: 48px;">弹幕词云</div>
+                            </div>
+                            <div id="echartC" style="height:300px;width:500px;"></div>
+                            <div style="padding-left: 50px;">
+                                <div>数据解读：<span class="f-cgray">请根据弹幕词云，提炼提及频率最高的3个词汇</span></div>
+                                <div class="f-mgt10">
+                                    <span v-for="(item,index) in context.hotWordsList">{{'热词'+(index+1) }}
+                                        <input type="text" style="width:80px;" v-model="item.WordsRate" data-check="required:true"
+                                            maxlength="10" /></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-con">
+                            <div class="m-titlebox">
+                                <div class="u-title2 f-tac" style="line-height: 48px;">弹幕商品需求清单</div>
+                            </div>
+                            <div id="echartD" style="height:300px;width:100%;margin:0 auto;"></div>
+                            <div style="padding-left: 20px;">
+                                <div>数据解读：<span class="f-cgray">请根据弹幕商品需求清单，提炼提及频率最高的6个商品</span></div>
+                                <div class="f-mgt10">
+                                    <span>商品1 <input type="text" v-model="context.productTopList[0].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                    <span class="f-mgl5">商品2 <input type="text" v-model="context.productTopList[1].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                    <span class="f-mgl5">商品3 <input type="text" v-model="context.productTopList[2].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                </div>
+                                <div class="f-mgt10">
+                                    <span>商品4 <input type="text" v-model="context.productTopList[3].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                    <span class="f-mgl5">商品5 <input type="text" v-model="context.productTopList[4].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                    <span class="f-mgl5">商品6 <input type="text" v-model="context.productTopList[5].ProductName"
+                                            data-check="required:true" maxlength="10" style="width:80px;" /></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-bottom f-pdtb20"></div>
+                </div>
+
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" v-on:click="context.btnBefore()">上一步</a>
+                    <a class="u-button primary" v-on:click="context.btnSave()">保存</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

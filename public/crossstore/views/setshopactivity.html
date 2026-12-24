@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/setshopactivity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20 laybox" style="position: relative;">
+            <div class="m-formbox">
+                <table class="ap-tableform" width="100%" id="tbFullReduce">
+                    <tbody>
+                        <tr>
+                            <th width="80">活动名称：</th>
+                            <td>
+                                <input type="text" v-model="context.saveEntity.ActivityName" maxlength="15" data-check="required:true"
+                                    placeholder="请输入">
+                                <small class="f-cgray"><em v-text="context.saveEntity.ActivityName.length" style="font-style:normal;"></em>/15</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">活动时间：</th>
+                            <td>
+                                <div class="block">
+                                    <el-date-picker v-model="context.reduceFullTime" v-on:change="context.btnTime()" type="daterange" range-separator="至"
+                                        start-placeholder="开始日期" end-placeholder="结束日期">
+                                    </el-date-picker>&nbsp;<span id="elReduceFullTime"></span>
+
+                                    <input type="hidden" id="hidReduceFullTime" v-model="context.reduceFullTime"
+                                        data-check="{required:true}" data-checkmsg="请选择" target="elReduceFullTime" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">活动规则：</th>
+                            <td class="cross-rule">
+                                <dl class="display-flex">
+                                    <dt>优惠方式：</dt>
+                                    <dd>
+                                        <span><i class="u-radio" v-bind:class="context.saveEntity.CouponWay==1?'icon-radiosel':''"
+                                                v-on:click="context.btnCouponWay(1);"></i>单品折扣</span>
+                                        <span><i class="u-radio" v-bind:class="context.saveEntity.CouponWay==2?'icon-radiosel':''"
+                                                v-on:click="context.btnCouponWay(2);"></i>满立减</span>
+                                        <span id="CouponWay2"><i class="u-radio" v-bind:class="context.saveEntity.CouponWay==3?'icon-radiosel':''"
+                                                v-on:click="context.btnCouponWay(3);"></i>优惠券</span>
+                                    </dd>
+                                    <input type="hidden" id="hidCouponWay" v-model="context.saveEntity.CouponWay==0?'':context.saveEntity.CouponWay"
+                                        data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="CouponWay2" />
+                                </dl>
+                                <dl class="display-flex">
+                                    <dt>具体折扣：</dt>
+                                    <dd v-if="context.saveEntity.CouponWay==1"><input type="text" maxlength="5"
+                                            v-bind:data-check="context.saveEntity.CouponWay==1?'required:true,doublep:true,minvalue:0.1,maxvalue:9.9':null"
+                                            v-model="context.disCount" placeholder="例：8" style="width:100px;">折</dd>
+                                    <dd v-if="context.saveEntity.CouponWay==2" id="divCouponWay2">
+                                        <div><i class="u-radio" v-bind:class="context.fullReduceEntity.ReduceType==1?'icon-radiosel':''"
+                                                v-on:click="context.btnReduceType(1);"></i>满立减<span v-show="context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==1">：满$
+                                                <input type="text" placeholder="例：100" maxlength="5" v-bind:data-check="(context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==1)?'required:true,pint:true':null"
+                                                    v-model="context.fullReduceEntity.FullPrice" style="width:100px;">减$
+                                                <input type="text" placeholder="例：10" maxlength="5" v-bind:data-check="(context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==1)?'required:true,pint:true':null"
+                                                    v-model="context.fullReduceEntity.DisCountPrice" style="width:100px;"></span></div>
+                                        <div><i class="u-radio" v-bind:class="context.fullReduceEntity.ReduceType==2?'icon-radiosel':''"
+                                                v-on:click="context.btnReduceType(2);"></i>满件折<span v-show="context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==2">：满<input
+                                                    type="text" placeholder="例：2" maxlength="5" v-bind:data-check="(context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==2)?'required:true,pint:true':null"
+                                                    v-model="context.fullReduceEntity.FullPrice" style="width:100px;">件，打<input
+                                                    type="text" placeholder="例：8" v-bind:data-check="(context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==2)?'required:true,doublep:true,minvalue:0.1,maxvalue:9.9':null"
+                                                    v-model="context.fullReduceEntity.DisCountPrice" style="width:100px">折</span></div>
+                                        <div id="divReduceType"><i class="u-radio" v-bind:class="context.fullReduceEntity.ReduceType==3?'icon-radiosel':''"
+                                                v-on:click="context.btnReduceType(3);"></i>满包邮<span v-show="context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==3">：满<input
+                                                    type="text" placeholder="例：2" v-bind:data-check="(context.saveEntity.CouponWay==2&&context.fullReduceEntity.ReduceType==3)?'required:true,pint:true,minvalue:1':null"
+                                                    v-model="context.fullReduceEntity.DisCountPrice" style="width:100px;">件包邮</span></div>
+                                    </dd>
+                                    <input type="hidden" id="hidCouponWay" v-model="context.fullReduceEntity.ReduceType==0?'':context.fullReduceEntity.ReduceType"
+                                        v-bind:data-check="context.saveEntity.CouponWay==2?'required:true':null"
+                                        data-checkmsg="required:'请选择'" target="divReduceType" />
+
+                                    <dd v-if="context.saveEntity.CouponWay==3">
+                                        <div>优惠券面额：$<input type="text" placeholder="例：2" v-bind:data-check="context.saveEntity.CouponWay==3?'required:true,pint:true,minvalue:1':null"
+                                                v-model="context.couponEntity.CouponValue" style="width:100px;"></div>
+                                        <div>使用门槛：
+                                            <span style="padding-right:60px;" id="spanUseLimit"><i class="u-radio"
+                                                    v-bind:class="context.couponEntity.Threshold==1?'icon-radiosel':''"
+                                                    v-on:click="context.btnThreshold(1);"></i>满$<input type="text" placeholder="例：100" maxlength="5" v-bind:disabled="(context.saveEntity.CouponWay==3&&context.couponEntity.Threshold!=1)"
+                                                    v-bind:data-check="(context.saveEntity.CouponWay==3&&context.couponEntity.Threshold==1)?'required:true,pint:true':null"
+                                                    v-model="context.thresholdValue" style="width:100px;">可用
+                                            </span>
+                                            <span id="spanThreshold"><i class="u-radio" v-bind:class="context.couponEntity.Threshold==2?'icon-radiosel':''"
+                                                    v-on:click="context.btnThreshold(2);"></i>无门槛</span>
+                                            <input type="hidden" id="hidThreshold" v-model="context.couponEntity.Threshold==0?'':context.couponEntity.Threshold"
+                                                v-bind:data-check="context.saveEntity.CouponWay==3?'required:true':null"
+                                                data-checkmsg="required:'请选择'" target="spanThreshold" />
+                                        </div>
+                                        <div>发放张数：<input type="text" placeholder="例：1000" maxlength="8" v-model="context.couponEntity.CouponNum"
+                                                v-bind:data-check="context.saveEntity.CouponWay==3?'required:true,pint:true':null"
+                                                style="width:100px;">张</div>
+                                        <div>领取限制：
+                                            <span style="padding-right:60px;" id="spanlimitlingqu"><i class="u-radio"
+                                                    v-bind:class="context.couponEntity.Limit==1?'icon-radiosel':''"
+                                                    v-on:click="context.btnLimit(1);"></i>每人限领<span v-show="context.saveEntity.CouponWay==3&&context.couponEntity.Limit==1"><input
+                                                        type="text" placeholder="例：2" maxlength="5" v-bind:data-check="(context.saveEntity.CouponWay==3&&context.couponEntity.Limit==1)?'required:true,pint:true':null"
+                                                        v-model="context.limitNum" style="width:100px;">张</span></span>
+                                            <span id="spanLimit"><i class="u-radio" v-bind:class="context.couponEntity.Limit==2?'icon-radiosel':''"
+                                                    v-on:click="context.btnLimit(2);"></i>无限制</span>
+
+                                            <input type="hidden" id="hidLimit" v-model="context.couponEntity.Limit==0?'':context.couponEntity.Limit"
+                                                v-bind:data-check="context.saveEntity.CouponWay==3?'required:true':null"
+                                                data-checkmsg="required:'请选择'" target="spanLimit" />
+                                        </div>
+                                    </dd>
+                                </dl>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="80">活动商品：</th>
+                            <td>
+                                <table class="ap-table table-border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 40px;text-align: center;" ><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckAll()}"
+                                                    v-on:click="context.checkAll"></i></th>
+                                            <th>商品ID</th>
+                                            <th>商品标题</th>
+                                            <th>商品原价($)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(item,index) in context.productList">
+                                            <td><i v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.isCheckOne(item.ProductID)}"
+                                                    v-on:click="context.checkOne(item.ProductID)"></i></td>
+                                            <td class="f-tal" v-text="item.ProductNum"></td>
+                                            <td class="f-tal"><span class="f-toe w300" v-text="item.ProductTitle"
+                                                    v-bind:title="item.ProductTitle"></span></td>
+                                            <td class="f-tal" v-text="item.Price"></td>
+                                        </tr>
+                                        <tr v-show="context.isRender&&context.productList.length==0">
+                                            <td colspan="4">
+                                                <div class="m-nodata s f-mgl0" style="width: 120px;height: 160px;"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnConfirm">确定</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

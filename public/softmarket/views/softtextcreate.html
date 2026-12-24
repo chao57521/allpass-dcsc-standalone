@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/tweets/mobile.css?v=' + sessionStorage.version + '">')
+    </script>
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        // document.write('<script src="../../ap_scripts/jquery/jquery-3.3.1.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_utility/upload/ap_upload.js"' + sessionStorage.version + '><\/script>')
+        document.write('<script type="text/javascript" src="../../ap_utility/upload/ap_uploadpackage.js"' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+
+        document.write('<script src="../../js/download.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../viewmodels/softtextcreate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body id="testdescription">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">软文营销
+                    <!-- <i class="iconfont icon-layer"></i>软文营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear re-steptab">
+                <a><span>目标用户分析</span></a>
+                <a><span>软文策划</span></a>
+                <a class="cur"><span>软文创作与发布</span></a>
+            </div>
+            <div class="m-stuconbox">
+
+                <!-- 软文创作 -->
+                <div class="item-livepp">
+                    <div class="m-titlebox">
+                        <h2 class="u-title">软文创作</h2>
+                        <!-- <h2 class="u-title"><em class="driver"></em>软文创作</h2> -->
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th width="120">软文标题：</th>
+                                <td>
+                                    <p class="f-cgray">请根据商品信息创作软文标题</p>
+
+                                    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform">
+                                        <tbody>
+                                            <tr>
+                                                <th width="80">标题内容：</th>
+                                                <td>
+                                                    <input type="text" v-model="context.saveEntity.TitleContent"
+                                                        data-check="required:true" data-checkmsg="required:'不能为空'"
+                                                        maxlength="20" /><small class="f-cgray">{{context.saveEntity.TitleContent.length}}/20</small>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>软文封面：</th>
+                                <td>
+                                    <div class="f-clear display-flex uppicbox f-left" style="position:relative;width:242px;height:162px;">
+                                        <div class="uppic uppic-b border" style="width:242px;height:162px;" id="divCover">
+                                            <img name="coverPhoto" width="240" height="160px" class="f-left" v-bind:src="context.saveEntity.ArticleImage==''?'../../images/common/upload.png':context.imgUrl">
+                                        </div>
+                                        <div id="ImgUpload"></div>
+                                    </div>
+                                    <!-- <div class="uploader-box wbcover upimg f-left"></div> -->
+                                    <p class="f-left f-mgl20 f-cgray">
+                                        <small>支持JPG、PNG、JPEG格式，<br>上传图片尺寸要求：640px×320px，<br>最大支持1M</small>
+                                    </p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>软文作品：</th>
+                                <td>
+                                    <div><i class="iconfont icon-fileword f-cpurple"></i>&nbsp;Word模板已内置在系统中</div>
+                                    <div class="uploader-box wbcover f-left" v-on:click="context.articleEdit"
+                                        v-bind:class="context.isUploadSucc?'uploadsucc':''"></div>
+                                    <div class="f-left f-mgl20 uploader-box-button" v-if="context.saveEntity.ArticleWorkContent.length>0">
+                                        <a class="u-button primary" v-on:click="context.articleSearch(2)">查看</a>
+                                        <a class="u-button default" v-on:click="context.articleEdit">编辑</a>
+                                        <a class="u-button delete" v-on:click="context.articleDel">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="m-titlebox">
+                        <h2 class="u-title">软文发布</h2>
+                        <!-- <h2 class="u-title"><em class="driver"></em>软文发布</h2> -->
+                    </div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th width="120">发布时间：</th>
+                                <td>
+                                    <input type="time" style="width: 150px;" data-check="required:true" data-checkmsg="required:'请选择'"
+                                        v-model="context.saveEntity.PublishDate">
+                                    <span class="f-cgray">请根据图表选择合适的发布时间</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <td>
+                                    <div class="flex-con-wrapper f-pd20">
+                                        <div class="echart-item" style="width:100%;">
+                                            <div class="echart-item-hd">软文阅读时段统计分析</div>
+                                            <div id="echartA" style="height:400px;width:1200px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>传播平台：</th>
+                                <td>
+                                    <p class="f-cgray">请根据图表选择最合适的两个传播平台</p>
+                                    <div class="display-flex flex-con-wrapper">
+                                        <div class="flex-con">
+                                            <div class="echart-item" style="width:100%;">
+                                                <div class="echart-item-hd">软文传播平台类型统计分析占比</div>
+                                                <div id="echartB" style="height:400px;width:1000px;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="w200 f-pd20">
+                                            <div class="radio-checkbox-box nofloat">
+                                                <ul class="display-flex">
+
+                                                    <li v-for="(item,index) in context.PublishPlatform" v-bind:id="'AuxiliaryContent'+index">
+                                                        <i v-on:click="context.btnAuxiliaryContent(item.id)" v-bind:id="'Platform' + index"
+                                                            v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PublishPlatform.indexOf(item.id)>-1}"></i><label
+                                                            v-bind:id="'labPlatform' + index" v-text="item.value"></label></li>
+
+                                                    <!-- <li v-for="(item, index) in context.PublishPlatform" :key="index"
+                                                        v-on:click="context.selectMuilt(item.id)">
+                                                        <i class="u-checkbox icon-checkbox"
+                                                            v-bind:class="context.isSelected(item.id)?'icon-checkboxsel':''"></i><span
+                                                            v-bind:id="'Platform' + index"
+                                                            v-text="item.value"></span></a>
+                                                    </li> -->
+                                                </ul>
+                                                <input type="hidden" v-model="context.hidePlatform" data-check="required:true"
+                                                    data-checkmsg="required:'请选择'" id="hidePlatform" v-bind:target="'labPlatform'+(context.PublishPlatform.length-1)">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!--手机预览-->
+                <div class="f-mask" v-show="context.showPreview==2" style="display: none;"><a v-on:click="context.articleSearch(1)"
+                        class="u-closemask"></a>
+                </div>
+                <div class="m-tweetsview m-tweetsview-b" v-show="context.showPreview==2" style="display: none;">
+                    <div class="m-phonebox m-phonebox-b" style="border:none;">
+                        <div class="">
+                            <div class="">
+                                <iframe style="width:100%;height:calc(100vh - 40px);" v-bind:src="'tweetsreplypage.html?tweetsID='+context.tweetsId"
+                                    v-if="context.showPreview==2" frameborder="0" class="phonecon"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button default" href="softtextplan.html">上一步</a>
+                    <a class="u-button primary" v-on:click="context.save">保存</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</body>
+
+</html>

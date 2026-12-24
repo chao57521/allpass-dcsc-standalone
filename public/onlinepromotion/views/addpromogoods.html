@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../viewmodels/addpromogoods.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd">
+            <div class="m-formbox prtform" id="">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="ap-table">
+                    <tr>
+                        <td width="56%" class="prtSelBox">
+                            <div class="m-demo">
+                                <table border="0" cellspacing="0" cellpadding="0" style="table-layout: fixed;">
+                                    <colgroup>
+                                        <col width="40">
+                                        <col width="450">
+                                        <col width="100">
+                                        <col width="100">
+                                        <col width="150">
+                                    </colgroup>
+                                    <tr>
+                                        <th class="check"><i class="u-checkbox icon-checkbox"
+                                                v-bind:class="{'icon-checkboxsel':context.selectall}"
+                                                v-on:click="context.checkAll"></i></th>
+                                        <th width="450" class="f-tac">商品名称</th>
+                                        <th width="100" class="f-tac">销量</th>
+                                        <th width="100" class="f-tac">库存</th>
+                                        <th width="150" class="f-tac">发布日期</th>
+                                    </tr>
+                                </table>
+                                <div class="m-tablehei" style="height:430px;overflow-y:auto;overflow-x: hidden;">
+                                    <table border="0" cellspacing="0" cellpadding="0" class="ap-table"
+                                        style="table-layout: fixed;">
+                                        <colgroup>
+                                            <col width="40">
+                                            <col width="450">
+                                            <col width="100">
+                                            <col width="100">
+                                            <col width="150">
+                                        </colgroup>
+                                        <tr v-for="(item,index) in context.promoUnitList">
+                                            <td class="check"><i class="u-checkbox icon-checkbox"
+                                                    style="margin-left:7px;" v-bind:class="context.selPromoStyle(item)"
+                                                    v-on:click="context.checkOne(index)"></i></td>
+                                            <td class="f-tal" width="450">
+                                                <dl class="display-flex">
+                                                    <dt><img v-bind:src="context.imgurl + item.Image">
+                                                    </dt>
+                                                    <dd class="f-mgl10">
+                                                        <p v-text="item.Title"></p>
+                                                        <small class="u-price" v-text="item.Price+'元'"
+                                                            style="font-size: 12px;"></small>
+                                                    </dd>
+                                                </dl>
+                                            </td>
+                                            <td v-text="item.Sales" width="100"></td>
+                                            <td v-text="item.Inventory" width="100"></td>
+                                            <td v-text="item.PublishDate" width="150"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns f-tar">
+            <ap-button id="cancelBtn" classname="u-button default" text="取消" v-on:click.native="context.cancelClick">
+            </ap-button>
+            <ap-button id="saveBtn" classname="u-button primary" text="保存" v-on:click.native="context.saveBut">
+            </ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

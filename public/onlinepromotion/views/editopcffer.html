@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/editopcffer.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20" id="checkDiv">
+            <div class="m-formbox">
+                <div>当前关键词：<strong class="f-mgr10">{{context.keywordsData.KeyName}}</strong></div>
+                <div class="f-bglightpurple display-flex offerfn f-mgt10">
+                    <div>当前实际出价</div>
+                    <!-- <div>0.03元</div> -->
+                    <div>=</div>
+                    <div>{{context.keywordsData.Offer}}元<br><small class="f-cgray">当前出价</small></div>
+                    <div>*</div>
+                    <div>当前时间分时折扣</div>
+                </div>
+                <div class="f-bglightpurple display-flex offerfn f-mgt10" v-if="context.datatype==2">
+                    <div>综合排名得分</div>
+                    <div>=</div>
+                    <div>质量分<br></div>
+                    <div>*</div>
+                    <div>当前出价</div>
+                    <div v-if="context.QualityScoreInfo!=''">=</div>
+                    <div v-if="context.QualityScoreInfo!=''" v-text="context.QualityScoreInfo"></div>
+                </div>
+                <!--  -->
+                <div class="m-titlebox f-mgt20">
+                    <h2 class="u-title"><em class="driver"></em>建议出价</h2>
+                </div>
+                <table cellpadding="0" cellspacing="0" border="1" width="100%" id="" class="ap-table ap-table-border">
+                    <tbody>
+                        <tr v-bind:class="context.radioIndex==1?'active':''">
+                            <td style="width: 100px;" class="f-tal"><i class="u-radio"
+                                    v-bind:class="context.radioIndex==1?'icon-radiosel':''"
+                                    v-on:click="context.radioClick(1);"></i>{{context.keywordsData.Home}}元</td>
+                            <td style="width: 200px;"><span>{{context.kind==1?"预估PC端排名":"预估移动端排名"}}</span></td>
+                            <td class="f-tal"><strong>{{context.kind==1?"第1-3页":"1-6"}}</strong></td>
+                        </tr>
+                        <tr v-bind:class="context.radioIndex==2?'active':''">
+                            <td style="width: 100px;" class="f-tal"><i class="u-radio"
+                                    v-bind:class="context.radioIndex==2?'icon-radiosel':''"
+                                    v-on:click="context.radioClick(2);"></i>{{context.keywordsData.Four}}元</td>
+                            <td><span>{{context.kind==1?"预估PC端排名":"预估移动端排名"}}</span></td>
+                            <td class="f-tal"><strong>{{context.kind==1?"第4页":"7-12"}}</strong></td>
+                        </tr>
+                        <tr v-bind:class="context.radioIndex==3?'active':''">
+                            <td style="width: 100px;" class="f-tal"><i class="u-radio"
+                                    v-bind:class="context.radioIndex==3?'icon-radiosel':''"
+                                    v-on:click="context.radioClick(3);"></i>{{context.keywordsData.Five}}元</td>
+                            <td><span>{{context.kind==1?"预估PC端排名":"预估移动端排名"}}</span></td>
+                            <td class="f-tal"><strong>{{context.kind==1?"第5页":"13-15"}}</strong></td>
+                        </tr>
+                        <tr v-bind:class="context.radioIndex==4?'active':''">
+                            <td style="width: 100px;" class="f-tal"><i class="u-radio"
+                                    v-bind:class="context.radioIndex==4?'icon-radiosel':''"
+                                    v-on:click="context.radioClick(4);"></i>{{context.keywordsData.After}}元</td>
+                            <td><span>{{context.kind==1?"预估PC端排名":"预估移动端排名"}}</span></td>
+                            <td class="f-tal"><strong>{{context.kind==1?"5页以后":"16-20"}}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="f-mgt20">
+                    <li>
+                        <i class="u-radio" v-on:click="context.radioClick(5)"
+                            v-bind:class="context.radioIndex==5?'icon-radiosel':''"></i>自定义出价：
+                        <input type="text" v-if="context.radioIndex==5" style="width: 120px;"
+                            data-check="required:true,double2pminus:true,minvalue:0.05,maxvalue:99.99"
+                            v-on:change="context.handleOffer();" v-model="context.offer" v-on:click="context.radioClick(5)"><span
+                            v-if="context.radioIndex==5">元</span></br>
+                        <small class="f-cgray" style="margin-left: 100px;" v-if="context.radioIndex==5">请输入0.05~99.99之间的数字</small>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="f-mgt20" v-if="context.datatype==2">
+                    <li>
+                        综合排名得分：
+                        <input type="text" style="width: 125px;" maxlength="6" data-check="required:true,minvalue:0.01,double2pminus:true" v-model="context.QualityScore">
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.cancelBut">
+                取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.saveBut">保存
+            </ap-button>
+        </div>
+        <input type="text" style="display:none">
+    </form>
+</body>
+
+</html>

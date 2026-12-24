@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title></title>
+    <link rel="stylesheet" href="../../styles/core/base.css" />
+    <link rel="stylesheet" href="../../styles/tweets/common.css" />
+    <link rel="stylesheet" href="../../styles/tweets/video.css">
+    <link rel="stylesheet" href="../../iconfont/iconfont.css">
+
+    <!--UI框架-->
+    <script type="text/javascript" src="../../ap_scripts/basic/vue2.0/vue.min.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_page.js"></script>
+    <script type="text/javascript" src="../../ap_core/ap_ui.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/axios.js"></script>
+
+    <script type="text/javascript" src="../../ap_utility/template/ap_template.js"></script>
+
+    <!--基础js-->
+    <script type="text/javascript" src="../../ap_scripts/basic/signalr.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/jsencrypt.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/base64.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/Thread.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/basic/lodash-min.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/select/viewmodels/ap_select.js"></script>
+    <script type="text/javascript" src="../../ap_ui/widget/pager/viewmodels/ap_pager.js"></script>
+
+    <!--数据埋点和上传-->
+    <script type="text/javascript" src="../../ap_utility/db/ap_db.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajax.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ajax/ap_ajaxpackage.js"></script>
+    <script type="text/javascript" src="../../ap_utility/dbp/ap_dbp.js"></script>
+
+    <script type="text/javascript" src="../../ap_utility/upload/ap_upload.js"></script>
+    <script type="text/javascript" src="../../ap_utility/upload/ap_uploadpackage.js"></script>
+    <script type="text/javascript" src="../../ap_utility/ap-widget-video/ap-widget-video.js"></script>
+
+
+    <!--框架公共方法-->
+    <script type="text/javascript" src="../../ap_scripts/common/acbbcommon.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbconfig.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/acbbenum.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/common/loginentity.js"></script>
+
+    <!--弹出层-->
+    <script type="text/javascript" src="../../ap_scripts/basic/layer/layer.min.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/jz.art.js"></script>
+    <script type="text/javascript" src="../../ap_scripts/dialog/ap_widget_dialog.js"></script>
+
+    <!--项目公共方法-->
+    <script type="text/javascript" src="../../js/commonenum.js"></script>
+    <script type="text/javascript" src="../../js/commonfunction.js"></script>
+
+    <script type="text/javascript" src="../../js/commonjson.js"></script>
+
+    <script type="text/javascript" src="../viewmodels/materialselect.js"></script>
+    <style>
+        .material-list.picshow li img {
+            width: 160px;
+            height: 106px;
+            display: block;
+        }
+        .material-list li:hover{
+            transform: scale(1);
+        }
+
+    </style>
+</head>
+
+<body class="bodyscroll">
+    <form>
+        <div class="m-pop">
+            <!-- <div class="f-clear">
+                <div class="sub-tab f-left">
+                    <a v-bind:class="{'cur':context.materialInfo.MaterialType==1}" v-on:click="context.materialTypeClick(1)"><span>视频</span></a>
+                    <a v-bind:class="{'cur':context.materialInfo.MaterialType==3}" v-on:click="context.materialTypeClick(3)"><span>图片</span></a>
+                </div>                
+            </div> -->
+            <div class="f-clear" style="display:none;">
+                <table>
+                    <tr>
+                        <td style="vertical-align: top; padding-top: 5px;"
+                            v-text="context.materialInfo.MaterialType==1?'图片分类':'视频分类'"></td>
+                        <td>
+                            <ap-select id="selclassify" btnstyle="z-index: 999;margin-left:10px" swidth="104px"
+                                v-bind:itemcallback="context.Materiallist"></ap-select>
+                        </td>
+                </table>
+            </div>
+            <div class="f-clear">
+                <!--图片-->
+                <ul class="material-list material-list-product picshow" v-if="context.materialInfo.MaterialType==3">
+                    <!-- <li v-show="context.isUpLoad">
+                        <div id="ImgUpload" class="resourcebox addbtn">
+                            <a href="javascript:void(0);" class="addpic"></a>
+                        </div>
+                    </li> -->
+
+                    <li v-if="context.materialInfo.MaterialType==3&&context.isRender"
+                        v-bind:class="{'selected':context.articleMaterial.isChecked==1}"
+                        v-on:click="context.checkitem()">
+                        <span class="select"><i class="icon-gou"></i></span>
+                        <div class="display-flex product-info">
+                            <div>
+                                <img v-if="context.articleMaterial.GoodsImageUrl !='' "
+                                    v-bind:src="context.imgUrl + context.articleMaterial.GoodsImageUrl" />
+                            </div>
+                            <div class="f-pd10 product-info-right f-mgl10">
+                                <h3 v-if="context.articleMaterial.GoodsTitle != '' ">
+                                    <p v-text="context.articleMaterial.GoodsTitle"></p>
+                                </h3>
+                                <small v-if="context.articleMaterial.StoreName != '' ">
+                                    <p v-text="context.articleMaterial.StoreName"></p>
+                                </small>
+                                <div class="product-info-bottom f-clear">
+                                    <strong class="u-price f-left" v-if="context.articleMaterial.GoodsPriceType==2">
+                                        <p v-text="'￥' + context.articleMaterial.GoodsPrice"></p>
+                                    </strong>
+                                    <a class="u-button primary f-right f-mgr10"
+                                        v-if="context.articleMaterial.Purchase ==2">购买</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- <li v-for="(item,index) in context.materiaListEntity"
+                        v-if="context.materialInfo.MaterialType==3&&context.isRender" v-bind:title="item.MaterialName"
+                        v-bind:class="{'selected':item.isChecked==1}" v-on:click="context.checkitem(index)">
+                        <span class="select"><i class="icon-gou"></i></span>
+                        <div class="display-flex product-info">
+                            <div>
+                                <img v-bind:src="context.base_img_file_url + item.MaterialUrl" />
+                            </div>
+                            <div class="f-pd10 product-info-right f-mgl10">
+                                <h3>表，利用提供的商品信息，设置要素，用于针对商品的软文营销</h3>
+                                <small>店铺名称</small>
+                                <div class="product-info-bottom f-clear">
+                                    <strong class="u-price">￥300.00</strong>
+                                    <a class="u-button gray f-right f-mgr10">购买</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li> -->
+                </ul>
+                <!--视频-->
+                <!-- <ul class="material-list" v-if="context.materialInfo.MaterialType==1">
+                    <li>
+                        <div id="UploadVideo">
+                        </div>
+                    </li>
+                    <li class="" v-for="(item,index) in context.materiaListEntity"
+                        v-if="context.materialInfo.MaterialType==2&&context.isRender" v-bind:title="item.MaterialName"
+                        v-bind:class="{'selected':item.isChecked==1}" v-on:click="context.checkitem(index)">
+                        <span class="select"><i class="icon-confirm"></i></span>
+                        <div class="thumb"
+                            v-bind:style="{backgroundImage:'url('+context.formatVideoImage(item.MaterialUrl)+')'}">
+                            <div v-on:click.stop="context.videoplay(item.MaterialUrl,item.Width,item.Height)"
+                                class="type-icon"><i class="icon-video"></i></div>
+                            <div class="duration" v-text="item.MaterialTimeLengthLabel"></div>
+                        </div>
+                    </li>
+                </ul> -->
+
+                <!-- <div class="f-clear" v-if="context.materialInfo.MaterialType==2">
+                    <ul class="material-list">
+                        <li>
+                            <div id="UploadAudio"></div>
+                        </li>
+                        <li v-bind:class="{'selected':item.isChecked==1}"
+                            v-for="(item,index) in context.materiaListEntity" v-on:click="context.checkitem(index)">
+                            <span v-show="item.isChecked==1" class="select"><i class="icon-confirm"></i></span>
+                            <div class="thumb">
+                                <div class="audioimg" v-on:click.stop="context.audioplayClick(index)"><img
+                                        src="..\..\images\common\audio07.png"
+                                        v-bind:class="{'audiomove':item.playType==1}"></div>
+                                <div class="type-icon" v-on:click.stop="context.audioplayClick(index)"><i
+                                        class="icon-play" v-show="item.playType==2"></i><i class="icon-stop"
+                                        v-show="item.playType==1"></i></div>
+                                <div class="duration" v-text="context.timeParse(item.PlaybackTime)"></div>
+                                <p class="videoname f-toe" v-bind:title="item.MaterialName" v-text="item.MaterialName">
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                    <audio id="mp_play" controlsList="nodownload" style="display:none" controls="controls">
+                        <source id="mp_source" src="" type="audio/mpeg" />
+                    </audio>
+                </div> -->
+
+
+                <!-- <div class="m-materialtypebox" v-show="context.materialInfo.MaterialType==3">
+                    
+                </div> -->
+            </div>
+            <ap-pager id="pager"></ap-pager>
+        </div>
+        <div class="m-bottom">
+            <div class="m-btns">
+                <a class="u-button default" onclick="parent.Dialog.Close();">取消</a>
+                <a class="u-button f-corg" v-on:click="context.saveBut()">保存</a>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

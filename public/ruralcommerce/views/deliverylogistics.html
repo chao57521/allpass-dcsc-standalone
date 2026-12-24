@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        // document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="'+sessionStorage.version+'><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/deliverylogistics.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd delivery" style="padding:0;">
+            <div class="m-steptab f-clear">
+                <a><span>发货仓选择</span></a>
+                <a class="cur"><span>物流设置</span></a>
+                <a><span>确认发货</span></a>
+            </div>
+            <!-- 发货仓选择 -->
+            <div class="f-pd20">
+                <div class="m-titlebox">
+                    <h2 class="u-title2"><em class="driver"></em>订单详情</h2>
+                </div>
+                <div class="f-lightblue orderlist f-pd10">
+                    <ul>
+                        <li>商品名称：<span class="f-toe w350" v-text="context.productInfo.ProductTitle">陕西猕猴桃</span></li>
+                        <li v-text="'商品数量：'+context.productInfo.OrderNum"></li>
+                        <li v-text="'承诺送达时间：'+context.bindDeliveryTime(context.productInfo.DeliveryTime)"></li>
+                        <li v-text="'是否承诺产地直供：'+(context.productInfo.Promise.indexOf('2')>-1?'是':'否')"></li>
+                        <li v-text="'收货地址：'+context.productInfo.ReceiveAddress" style="width:100%;"></li>
+                    </ul>
+                </div>
+                <!-- 物流设置 -->
+                <div id="tableform2">
+                    <div class="m-titlebox">
+                        <h2 class="u-title2"><em class="driver"></em>物流设置</h2>
+                    </div>
+                    <table class="ap-table table-border" width="100%">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>快递服务</th>
+                                <th>适用条件</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Delivery==1}"
+                                        v-on:click="context.btnDelivery(1)"></i></td>
+                                <td>顺丰特惠</td>
+                                <td class="f-tal">当天取件，两天内达（部分偏远地区除外，需2-4天）</td>
+
+                            </tr>
+                            <tr>
+                                <td><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Delivery==2}"
+                                        v-on:click="context.btnDelivery(2)"></i></td>
+                                <td>顺丰标快</td>
+                                <td class="f-tal">当天取件，次日达</td>
+
+                            </tr>
+                            <tr>
+                                <td><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Delivery==3}"
+                                        v-on:click="context.btnDelivery(3)"></i></td>
+                                <td>顺丰即日</td>
+                                <td class="f-tal">当天取件，当天送达</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="ap-tableform" width="100%">
+                        <tbody>
+                            <tr>
+                                <th width="100">特殊要求：</th>
+                                <td>
+                                    <div class="radio-checkbox-box col5">
+                                        <ul class="f-clear">
+                                            <li v-for="(item,index) in context.specialRequireList" v-bind:id="'SpecialRequire'+index">
+                                                <i v-on:click="context.btnCheck(item.value)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.SpecialRequire.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                            <input id="hidSpecialRequire" type="hidden" v-model="context.saveEntity.SpecialRequire"
+                                                data-check="required:true" data-checkmsg="required:'请选择'" v-bind:target="'SpecialRequire'+(context.specialRequireList.length-1)" />
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="m-btns">
+            <a class="u-button default" v-on:click="context.btnBefore();">上一步</a>
+            <a class="u-button primary" v-on:click="context.btnComfrim();">确定并下一步</a>
+        </div>
+
+    </form>
+</body>
+
+</html>

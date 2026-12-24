@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/liveedit.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">农产品电商运营
+                    <!-- <i class="iconfont icon-layer"></i>农产品电商运营 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce limitpurchase f-pd20 f-mgl20">
+                <div class="m-titlebox f-mgt10 f-clear">
+                    <!-- <div class="u-title f-left"><em class="driver"></em>创建直播</div> -->
+                    <div class="u-title f-left">创建直播</div>
+                    <a class="u-button default f-right" href="livelist.html"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <table class="ap-tableform f-mgt10" width="100%" id="tbLivePromotion">
+                    <tbody>
+                        <tr>
+                            <th width="100">画面方向：</th>
+                            <td>
+                                <div class="radio-checkbox-box col3">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Direction==1}"
+                                                v-on:click="context.btnDirection(1)"></i>横屏</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.Direction==2}"
+                                                v-on:click="context.btnDirection(2)"></i>竖屏<span style="margin-left:40px;"
+                                                id="Direction1"></span></li>
+                                    </ul>
+                                    <input type="hidden" id="hidDirection" v-model="context.saveEntity.Direction"
+                                        data-check="{required:true,minvalue:1}" data-checkmsg="minvalue:'请选择'" target="Direction1" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">封面图：</th>
+                            <td>
+                                <div class="f-clear">
+                                    <div class="uploader-box wbcover upimg f-left" id="divCoverImg" style="margin-left:0;width:150px;height:120px;">
+                                        <img v-show="context.saveEntity.CoverImg!=''" name="coverPhoto" class="f-left"
+                                            v-bind:src="context.imgurl+context.saveEntity.CoverImg">
+                                        <div id="ImgUploadCoverImg"></div>
+                                        <input id="hidCoverImg" type="hidden" v-model="context.saveEntity.CoverImg"
+                                            data-check="required:true" data-checkmsg="required:'请上传图片'" target="divCoverImg" />
+                                    </div>
+                                    <small class="f-cgray f-left f-mgl10">
+                                        图片要求：<br>
+                                        1. 大小不超过1M；<br>
+                                        2. 支持jpg、jpeg、png；<br>
+                                        3. 建议尺寸：800px*800px。</small>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">直播标题：</th>
+                            <td>
+                                <input type="text" v-model="context.saveEntity.LiveTitle" data-check="required:true"
+                                    maxlength="15">
+                                <small class="f-cgray"><em v-text="context.saveEntity.LiveTitle.length" style="font-style:normal;"></em>/15</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">主播：</th>
+                            <td>
+                                <input type="text" v-model="context.saveEntity.Anchor" data-check="required:true"
+                                    maxlength="6" style="width:125px;">
+                                <small class="f-cgray"><em v-text="context.saveEntity.Anchor.length" style="font-style:normal;"></em>/6</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">直播标签：</th>
+                            <td>
+                                <div class="">
+                                    <input type="text" v-model="context.label" minlength="1" maxlength="8" placeholder="请输入直播标签">
+                                    <ap-input type="hidden" id="hidLabel" validate="required:true" checkmsg="required:'请至少添加1个标签'"
+                                        target="LabelTips"></ap-input>
+                                    <a class="u-button primary s" v-on:click="context.btnAddLabel" id="LabelTips">保存</a>
+                                </div>
+                                <div class="m-tag f-mgt10">
+                                    <a v-for="(item,index) in context.labelList">{{item}}<i class="iconfotn icon-closel"
+                                            v-on:click="context.btnDelLabel(index)"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">直播时间：</th>
+                            <td>
+                                <el-date-picker v-model="context.liveDate" v-on:change="context.btnDateTime()" format="yyyy-MM-dd HH:mm"
+                                    type="datetimerange" range-separator="至" start-placeholder="开始时间" end-placeholder="截止时间">
+                                </el-date-picker>&nbsp;<span id="elLiveDate"></span>
+                                <input type="hidden" id="hidLiveDate" v-model="context.liveDate" data-check="{required:true}"
+                                    data-checkmsg="请选择" target="elLiveDate" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="100">添加宝贝：</th>
+                            <td>
+                                <a class="u-button primary" v-on:click="context.btnAddProduct();" id="aProduct"><i
+                                        class="iconfont icon-jiahao"></i>点击添加</a>
+                                <input type="hidden" id="hidProduct" v-model="context.productValidate" data-check="{required:true}"
+                                    data-checkmsg="required:'请至少添加1个宝贝'" target="aProduct" />
+                                <div class="m-livelist f-mgt20">
+                                    <ul class="m-materialpics display-flex">
+                                        <li class="goods s" v-for="(item,index) in context.productList">
+                                            <div class="goods-wrapper">
+                                                <img v-bind:src="context.imgurl+context.GetProductImg(item.ProductImg)" />
+                                            </div>
+                                            <i class="iconfotn icon-closel" v-on:click="context.btnDelProduct(index)"></i>
+                                            <div class="f-toe w150 goods-title" v-bind:title="item.ProductTitle" v-text="item.ProductTitle"></div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="f-mgt20 f-tac">
+                    <a class="u-button primary" v-on:click="context.btnSave()">确定</a>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</body>
+
+</html>

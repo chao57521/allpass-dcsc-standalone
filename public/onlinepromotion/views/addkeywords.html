@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/pager/viewmodels/ap_pager.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jquery.signalR-1.1.4.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/signalr/scripts/acbbSignalR.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonjson.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/addkeywords.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd">
+            <div class="m-formbox keywordform" id="">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="ap-table">
+                    <tr>
+                        <td width="56%" class="prtSelBox noborder">
+                            <div class="m-demo">
+                                <div class="f-clear">
+                                    <div class="f-left">数据下载：<i class="iconfont icon-excel"></i>
+                                        <a v-on:click="context.downkeywords">推广单元关键词表.xls</a>
+                                        <span style="color: red;">（点击左侧链接，下载文件）</span>
+                                    </div>
+                                        <div class="f-right m-search">
+                                        <input type="text"
+                                            onkeydown="if(event.keyCode==13){event.keyCode=0;event.returnValue=false;}"
+                                            maxlength="50" placeholder="搜索关键词" style="width: 150px;"
+                                            v-model="context.PromoKeyWords.search">
+                                        <i class="u-search icon-search iconfont"
+                                            v-on:click="context.searchResult()"></i>
+                                    </div>
+                                </div>
+                                <table style="table-layout: fixed;" class="ap-table table-border f-mgt20">
+                                    <tr>
+                                        <th class="f-tac" class="check" width="45"><i class="u-checkbox icon-checkbox"
+                                            v-bind:class="{'icon-checkboxsel':context.isCheckAllChoose()}"
+                                            v-on:click="context.checkAll"></i></th>
+                                        <th width="130" class="f-tal">关键词</th>
+                                        <th width="80" class="f-tal">相关性</th>
+                                        <th width="80" class="f-tac">质量分</th>
+                                        <th width="80" class="f-tal">展现指数</th>
+                                        <th width="80" class="f-tal">竞争指数</th>
+                                        <th width="90" class="f-tal">点击率（%）</th>
+                                        <th width="142" class="f-tal">市场平均出价（元）</th>
+                                    </tr>
+                                </table>
+                                <div class="m-tablehei" style="height:500px;overflow-y:auto;overflow-x: hidden;">
+                                    <table style="table-layout: fixed;" class="ap-table table-border">
+                                        <tr v-for="(item,index) in context.keyWordEntity">
+                                            <td class="check" width="47">
+                                                <i class="u-checkbox icon-checkbox"
+                                                    v-bind:class="context.selStyle(item)"
+                                                    v-on:click="context.checkLeftOne(index)"
+                                                   ></i>
+                                            </td>
+                                            <td class="f-tal" width="130">
+                                                <span v-text="item.KeyName" class="f-toe keyword" v-bind:title="item.KeyName" style="width:120px;"></span>
+                                            </td>
+                                            <td  class="f-tal" width="80">
+                                                <div class="relativince" style="position:relative;left:16px;top:4px;">
+                                                    <div class="stick-default" style="left: 0;width:30px; top: -6px">
+                                                        <span v-for="(item,index) in context.sumprivince"></span>
+                                                    </div>
+                                                    <div class="stick-current" style="left: 0;width:30px;text-align: left; top: -6px;">
+                                                        <span v-for="(item,index) in item.Relevan"></span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td v-text="item.QualityScore" width="80"></td>
+                                            <td  class="f-tal" v-text="item.JzIndex" width="80"></td>
+                                            <td  class="f-tal" v-text="item.ZxIndex" width="80"></td>
+                                            <td  class="f-tal" v-text="item.ClickRate" width="90"></td>
+                                            <td  class="f-tal" v-text="item.AverageBid" width="137"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+
+                             
+                                <ap-pager id="pager"></ap-pager>
+                            </div>
+                        </td>
+                        <td align="center" style="padding:0 5px;vertical-align: middle;" width="4%" class="noborder">
+                            <span class="stuChange" v-on:click="context.changeToRight">&gt;&gt;</span>
+                            <!-- <span class="stuChange" v-on:click="context.changeToLeft">&lt;&lt;</span> -->
+                        </td>
+                        <td width="40%" class="prtSelBox noborder" valign="top">
+                            <div class="stuSel f-clear" style="padding: 8px 5px;">
+                                <h2 class="f-left">已选关键词，（还可以选<strong>{{context.rightCount}}</strong>个）</h2>
+                                <a class="f-right" style="margin-right: 20px;" v-on:click="context.delAllRight">移除选中</a>
+                            </div>
+                            <div class="m-demo">
+                                <div class="m-tablehei" style="height:550px;overflow-y:auto">
+                                    <table border="0" cellspacing="0" cellpadding="0" class="ap-table table-border">
+                                        <tr v-for="(item,index) in context.keywordHaveEntity">
+                                            <td class="check" width="40"><i class="u-checkbox icon-checkbox"
+                                                    v-bind:class="{'icon-checkboxsel':item.IsChecked}"
+                                                    v-on:click="context.checkRightOne(index)"></i></td>
+                                            <td class="f-tal" width="200">
+                                                <span v-text="item.KeyName"></span>
+                                            </td>
+                                            <td><a v-on:click="context.delRightOne(index)">移除</a></td>
+                                        </tr>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns f-tar">
+            <ap-button classname="u-button default" id="cancelBtn" text="取消" v-on:click.native="context.cancelClick">
+            </ap-button>
+            <ap-button classname="u-button primary" id="saveBtn" text="保存" v-on:click.native="context.saveBut">
+            </ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

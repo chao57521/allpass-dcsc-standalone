@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>') 
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/examproduct.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>电子商务物流
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <div class="m-ruralcommerce f-pd20 f-mgl20">
+                <div class="m-titlebox f-clear">
+                    <h2 class="u-title f-left"><em class="driver"></em>入库核对</h2>
+                    <small class="f-mgl20 f-left">选择合适工具扫描货物，并与入库单核对</small>
+                    <a class="f-right u-button default" onclick="window.location.href='warehousingmanage.html'">
+                        <i class="iconfont icon-chehui"></i>返回
+                    </a>
+                </div>
+                <div class="display-flex" id="divform">
+                    <div class="scan-products border f-pd20">
+                        <img src="../../images/student/products.jpg">
+                    </div>
+                    <div class="f-mgl20 scan-list">
+                        <h2 class="u-title2">扫描工具：</h2>
+                        <ul class="device-list  f-clear f-mgt20">
+                            <li v-bind:id="'ScanTool'+index" class="item" v-for="(item,index) in context.deviceList"
+                                v-on:click="context.btnScan(item.id);" v-bind:class="context.saveEntity.ScanTool==item.id?'selected':''">
+                                <span class="select" v-show="context.saveEntity.ScanTool==item.id"><i class="iconfont"
+                                        v-bind:class="context.saveEntity.ScanTool==item.id?'icon-gou':''"></i></span>
+                                <div class="imgbox">
+                                    <img v-bind:src="item.url">
+                                </div>
+                            </li>
+                            <input id="hidScanTool" type="hidden" v-model="context.saveEntity.ScanTool==0?'':context.saveEntity.ScanTool"
+                                data-check="required:true" data-checkmsg="required:'请选择'" target="ScanTool2" />
+                        </ul>
+                        <div class="f-tac f-mgt20">
+                            <a class="u-button" v-bind:class="context.saveEntity.ScanTool==0?'gray':'primary'" v-on:click="context.btnScanInfo();">开始扫描</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 扫描结果 -->
+                <div class="scan-result border f-pd20 f-mgt20 f-lightblue" v-show="context.isScanResShow">
+                    <h2 class="u-title2">扫描结果：</h2>
+                    <div class="loading f-tac" v-show="!context.isLoadingShow">
+                        <img src="../../images/common/loading.gif">
+                    </div>
+                    <div v-show="context.isLoadingShow">
+                        <div v-html="context.scanInfo"></div>
+                    </div>
+                </div>
+                <!-- 入库单 -->
+                <div class="border f-mgt20 f-pd20 warehousing-box">
+                    <div class="m-titlebox">
+                        <h2 class="u-title f-tac">商品入库单</h2>
+                    </div>
+                    <div class="f-clear">
+                        <div class="f-left" v-text="'供应商：'+context.supplier"></div>
+                        <div class="f-right" v-text="context.stockTime"></div>
+                    </div>
+                    <table class="ap-table table-border f-mgt10">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>商品名称及编码</th>
+                                <th width="200">规格</th>
+                                <th width="150">单位</th>
+                                <th width="150">单价（￥）</th>
+                                <th width="150">数量</th>
+                                <th width="150">总计（￥）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item,index) in context.productList">
+                                <td v-text="index+1"></td>
+                                <td v-text="item.ProductName" class="f-tal"></td>
+                                <td v-text="item.Specification" class="f-tal"></td>
+                                <td class="f-tal" v-text="item.UnitName"></td>
+                                <td class="f-tal" v-text="item.Price"></td>
+                                <td class="f-tal" v-text="item.Cnt"></td>
+                                <td class="f-tal" v-text="item.TotalNum"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7">
+                                    <div class="f-clear">
+                                        <span class="f-left">合计</span>
+                                        <span class="f-right f-tac" v-text="context.sumPrice" style="display: block;width:140px;"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!--  -->
+                <table class="ap-tableform" id="tableform">
+                    <tbody>
+                        <tr>
+                            <th width="120">是否可以入库：</th>
+                            <td>
+                                <ul class="display-flex">
+                                    <li><i class="u-radio" v-bind:class="context.saveEntity.IsStock=='是'?'icon-radiosel':''"
+                                            v-on:click="context.btnRadio('是');"></i>是</li>
+                                    <li class="f-mgl20" id="IsStock1">
+                                        <i class="u-radio" v-bind:class="context.saveEntity.IsStock=='否'?'icon-radiosel':''"
+                                            v-on:click="context.btnRadio('否');"></i>否
+                                        <ap-select id="selReason" swidth="140px" btnstyle="z-index: 1000" class="f-vm"
+                                            v-show="context.saveEntity.IsStock=='否'" v-bind:itemcallback="context.btnReson"></ap-select>
+                                        <input id="hidNotStock" type="hidden" v-model="context.saveEntity.NotStock"
+                                            v-bind:data-check="context.saveEntity.IsStock=='否'?'required:true':null"
+                                            data-checkmsg="required:'请选择'" target="selReason" />
+                                    </li>
+                                    <input id="hidIsStock" type="hidden" v-model="context.saveEntity.IsStock"
+                                        data-check="required:true" data-checkmsg="required:'请选择'" target="IsStock1" />
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">详细说明：</th>
+                            <td>
+                                <textarea cols="1" rows="3" maxlength="30" v-model="context.saveEntity.DetailInfo"
+                                    data-check="required:true" placeholder="请输入" style="width:100%;"></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="f-tac f-mgt20">
+                    <a class="u-button primary" v-on:click="context.btnSave();">确定</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

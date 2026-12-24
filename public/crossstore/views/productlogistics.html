@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/menu/viewmodels/ap_menu.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/commonhtml.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')  
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/download.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../viewmodels/productlogistics.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+</head>
+
+<body id="app">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <i class="iconfont icon-layer"></i>跨境店铺运营
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="display-flex g-wrap ruralcommerce">
+            <ap-menu id="menu"></ap-menu>
+            <div class="m-ruralcommerce f-mgl20">
+                <div class="f-clear f-pd10 f-lightblue" v-if="context.type==2">
+                    <a class="u-button default f-right" href="productmainten.html"><i class="iconfont icon-chehui"></i>返回</a>
+                </div>
+                <div class="m-steptab f-clear">
+                    <a><span>商品基本信息</span></a>
+                    <a><span>价格与库存</span></a>
+                    <a><span>详细描述</span></a>
+                    <a class="cur"><span>物流</span></a>
+                </div>
+                <div class="f-pd20" id="tableform">
+                    <table class="ap-tableform">
+                        <tbody>
+                            <tr>
+                                <th width="100">发货方式：</th>
+                                <td>
+                                    <div class="radio-checkbox-box">
+                                        <ul>
+                                            <li><i class="u-radio" v-bind:class="context.producInfoEntity.DeliveryWay=='海外仓'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('DeliveryWay','海外仓');"></i>海外仓</li>
+                                            <li id="liDeliveryWay"><i class="u-radio" v-bind:class="context.producInfoEntity.DeliveryWay=='自发货'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('DeliveryWay','自发货');"></i>自发货</li>
+                                        </ul>
+                                        <input type="hidden" id="hidDeliveryWay" v-model="context.producInfoEntity.DeliveryWay"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="liDeliveryWay" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>运输方式：</th>
+                                <td>
+
+                                    <div class="">
+                                        <div v-show="context.producInfoEntity.DeliveryWay=='海外仓'"><strong>头程：</strong></div>
+                                        <ul class="f-clear">
+                                            <li class="l"><i class="u-radio" v-bind:class="context.producInfoEntity.ShipWay=='邮政小包'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('ShipWay','邮政小包');"></i>邮政小包（e邮宝，中国邮政小包，新加坡邮政小包等）</li>
+                                            <li class="l"><i class="u-radio" v-bind:class="context.producInfoEntity.ShipWay=='专线物流'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('ShipWay','专线物流');"></i>专线物流（南美专线、欧美专线、俄罗斯专线等）</li>
+                                            <li class="l"><i class="u-radio" v-bind:class="context.producInfoEntity.ShipWay=='国际快递'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('ShipWay','国际快递');"></i>国际快递（顺丰国际、国际EMS、UPS等）<span
+                                                    style="margin-left:20px;" id="liShipWay"></span></li>
+                                        </ul>
+                                        <input type="hidden" id="hidShipWay" v-model="context.producInfoEntity.ShipWay"
+                                            data-check="required:true" data-checkmsg="required:'请选择'" target="liShipWay" />
+                                    </div>
+                                    <div class="radio-checkbox-box" v-show="context.producInfoEntity.DeliveryWay=='海外仓'">
+                                        <div><strong>尾程：</strong></div>
+                                        <ul class="f-clear">
+                                            <li>目的国服务商</li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th width="100">邮费：</th>
+                                <td>
+                                    <div class="radio-checkbox-box">
+                                        <ul>
+                                            <li><i class="u-radio" v-bind:class="context.producInfoEntity.PostageWay=='标准运费'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('PostageWay','标准运费');"></i>标准运费</li>
+                                            <li><i class="u-radio" v-bind:class="context.producInfoEntity.PostageWay=='卖家承担'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('PostageWay','卖家承担');"></i>卖家承担</li>
+                                            <li class="l">
+                                                <i class="u-radio" v-bind:class="context.producInfoEntity.PostageWay=='自定义运费'?'icon-radiosel':''"
+                                                    v-on:click="context.btnRadio('PostageWay','自定义运费');"></i>自定义运费
+                                                <input type="text" id="txtPostageFee" placeholder="请输入内容" v-model="context.postageFee"
+                                                    maxlength="6" v-bind:data-check="context.producInfoEntity.PostageWay=='自定义运费'?'required:true,intordouble:true,maxvalue:99.99':null"
+                                                    style="width:120px;" v-show="context.producInfoEntity.PostageWay=='自定义运费'">
+                                                <span v-show="context.producInfoEntity.PostageWay=='自定义运费'">美元</span>
+                                                <span id="spanPostage"></span>
+                                            </li>
+                                        </ul>
+                                        <input type="hidden" v-model="context.producInfoEntity.PostageWay" data-check="required:true"
+                                            data-checkmsg="required:'请选择'" id="hidPostageWay" target="spanPostage">
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="f-mgt20 f-tac">
+                        <a class="u-button default" v-on:click="context.btnBeforeStep()">上一步</a>
+                        <a class="u-button primary" v-on:click="context.btnNextStep()">发布并上架商品</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/reservedeal.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <style>
+        .el-popper .popper__arrow{opacity: 0;}
+        .el-popper .popper__arrow::after{display: none;}
+    </style>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox sendoutgoods">
+                <table class="ap-tableform" id="tableform">
+                    <tbody>
+                        <tr>
+                            <th align="right" width="120">退换货申请处理：</th>
+                            <td>
+                                <div class="radio-checkbox-box col6">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.ApplyWay=='同意'}"
+                                                v-on:click="context.btnApplyWay('同意')"></i>同意</li>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.ApplyWay=='拒绝'}"
+                                                v-on:click="context.btnApplyWay('拒绝')"></i>拒绝</li>
+                                    </ul>
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th align="right" width="120">处理方式：</th>
+                            <td>
+                                <!-- 同意 -->
+                                <div v-show="context.saveEntity.ApplyWay=='同意'">
+                                    <ul>
+                                        <li><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.HandlerWay=='退款'}"
+                                                v-on:click="context.btnRadio('HandlerWay','退款')"></i>退款<span class="f-mgl20"
+                                                v-text="'退款金额：￥'+context.operationInfo.OrderPrice"></span></li>
+                                        <li id="liHandlerWay"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.HandlerWay=='换货发出'}"
+                                                v-on:click="context.btnRadio('HandlerWay','换货发出')"></i>换货发出
+
+                                            <span class="f-mgl20" v-show="context.saveEntity.HandlerWay=='换货发出'">换货单号：<input
+                                                    type="text" maxlength="20" v-model="context.swapOrder" readonly="readonly"
+                                                    v-bind:data-check="context.saveEntity.HandlerWay=='换货发出'?'required:true':null"
+                                                    placeholder="点击输入框自动录入" v-on:click="context.btnAutoSwapOrder()"
+                                                    v-model="context.swapOrder"></span></li>
+                                    </ul>
+                                    <input id="hidHandlerWay" type="hidden" v-model="context.saveEntity.HandlerWay"
+                                        v-bind:data-check="context.saveEntity.ApplyWay=='同意'?'required:true':null"
+                                        data-checkmsg="required:'请选择'" target="liHandlerWay" />
+                                </div>
+                                <!-- 不同意 -->
+                                <div v-show="context.saveEntity.ApplyWay=='拒绝'" id="applyWayRefuse">
+                                    <ul>
+                                        <li>
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.refuseHanlder=='退回货物'}"
+                                                v-on:click="context.btnRefuseHanlder('退回货物')"></i>退回货物
+                                            <div v-show="context.refuseHanlder=='退回货物'">
+                                                <div class="f-mgl20" v-text="'收件人信息：'+context.operationInfo.ReceivdMessage"></div>
+                                                <div class="f-mgl20" v-text="'寄件人信息：'+context.operationInfo.SendMessage"></div>
+                                                <div class="f-mgl20" v-text="'寄件方式：'+context.operationInfo.ShipWay"></div>
+                                                <div class="f-mgl20">预约寄件时间：
+                                                    <el-date-picker v-model="context.refuseDate" v-on:change="context.btnChangeHanlder()"
+                                                        type="datetime" placeholder="选择日期" id="spanBeginDate">
+                                                    </el-date-picker>
+                                                    <input type="hidden" id="hidBeginDate" v-model="context.refuseDate"
+                                                        v-bind:data-check="context.refuseHanlder=='退回货物'?'required:true':null"
+                                                        data-checkmsg="请选择" target="spanBeginDate" />
+                                                </div>
+                                                <div class="f-mgl20" v-text="'物品信息：'+context.operationInfo.GoodsInfo"></div>
+                                            </div>
+                                        </li>
+                                        <li class="f-mgt10" id="liHandlerWayRefuse">
+                                            <i class="u-radio" v-bind:class="{'icon-radiosel':context.refuseHanlder=='其他'}"
+                                                v-on:click="context.btnRefuseHanlder('其他')"></i>其他 <input type="text"
+                                                placeholder="" v-show="context.refuseHanlder=='其他'" maxlength="15"
+                                                v-bind:data-check="context.refuseHanlder=='其他'?'required:true':null"
+                                                v-model="context.refuseOther"></li>
+                                    </ul>
+                                    <input id="hidHandlerWayRefuse" type="hidden" v-model="context.refuseHanlder"
+                                        v-bind:data-check="context.saveEntity.ApplyWay=='拒绝'?'required:true':null"
+                                        data-checkmsg="required:'请选择'" target="liHandlerWayRefuse" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnConfirm">确定</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

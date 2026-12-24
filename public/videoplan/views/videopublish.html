@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="icon shortcut bookmark" type="image/png" href="../../favicon.ico">
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/element.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/header/viewmodels/ap_header.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/com/rightsidebar/viewmodels/ap_rightsidebar.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/echarts/echarts3.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')   
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_upload.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/upload/ap_uploadpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/element.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/videopublish.js?v="' + sessionStorage.version + '"><\/script>')
+    </script>
+
+
+</head>
+
+<body id="app" class="two-float-bar">
+    <form>
+        <!--头部开始-->
+        <ap-header id="header"></ap-header>
+        <div class="m-examsteptitle">
+            <div class="g-wrap f-clear">
+                <div class="f-left">
+                    <img src="../../images/common/title-tag.png" alt="" class="title-icon">短视频营销
+                    <!-- <i class="iconfont icon-layer"></i>短视频营销 -->
+                </div>
+                <ap-rightsidebar id="rightsidebar"></ap-rightsidebar>
+            </div>
+        </div>
+        <!--头部结束-->
+        <div class="g-content">
+            <div class="m-steptab f-clear  re-steptab">
+                <a><span>内容策划</span></a>
+                <a><span>短视频制作</span></a>
+                <a class="cur"><span>短视频发布</span></a>
+                <a><span>效果分析</span></a>
+            </div>
+            <div class="m-stuconbox">
+                <div class=" display-flex">
+                    <div class="guide-publish border-right">
+                        <div class="m-titlebox">
+                            <div class="u-title">短视频发布指引</div>
+                            <!-- <div class="u-title"><em class="driver"></em>短视频发布指引</div> -->
+                        </div>
+                        <div class="f-tac f-mgt20">
+                            <div class="m-tab">
+                                <a v-bind:class="context.guideType==1?'active':''" v-on:click="context.btnGuide(1);">视频封面</a>
+                                <a v-bind:class="context.guideType==2?'active':''" v-on:click="context.btnGuide(2);">视频文案</a>
+                                <a v-bind:class="context.guideType==3?'active':''" v-on:click="context.btnGuide(3);">发布时间</a>
+                                <a v-bind:class="context.guideType==4?'active':''" v-on:click="context.btnGuide(4);">发布平台</a>
+                            </div>
+                        </div>
+                        <!-- 1 -->
+                        <div class="f-mgt20 f-mgl20" v-show="context.guideType==1">
+                            <div class="m-titlebox">
+                                <h2 class="u-title2" style="line-height: 48px;">封面技巧</h2>
+                            </div>
+                            <ul>
+                                <li>（1）突出重点：在视频三分之一或者三分之二处安置事物主体，第一时间抓住观众的吸引力。</li>
+                                <li>（2）封面文字：一般8个字左右为宜，不宜太多，字体调整为高饱和度。</li>
+                                <li>（3）排版格式：画面保持干净整洁，突出主体即可，无需其他元素点缀。</li>
+                                <li>（4）统一风格：整体风格一致，形成记忆点。</li>
+                            </ul>
+                            <div class="m-titlebox f-mgt10">
+                                <h2 class="u-title2" style="line-height: 48px;">优秀封面示例：</h2>
+                            </div>
+                            <ul class="coverlist f-clear">
+                                <li><img src="../../upload/videoplan/1.png"></li>
+                                <li><img src="../../upload/videoplan/2.png"></li>
+                                <li><img src="../../upload/videoplan/3.png"></li>
+                                <li><img src="../../upload/videoplan/4.png"></li>
+                                <li><img src="../../upload/videoplan/5.png"></li>
+                                <li><img src="../../upload/videoplan/6.png"></li>
+                            </ul>
+                        </div>
+                        <!-- 2 -->
+                        <div class="f-mgt20 f-mgl20" v-show="context.guideType==2">
+                            <div class="m-titlebox">
+                                <h2 class="u-title2" style="line-height: 48px;">文案技巧</h2>
+                            </div>
+                            <ul>
+                                <li>（1）设置悬念：通过巧妙地设置悬念，让人好奇地点进去看。</li>
+                                <li>（2）引导互动：将视频与标题文案结合，起到画龙点睛的作用，引导观众互动。</li>
+                                <li>（3）引起共鸣：说出观众心声，引发拥有类似经历的人的共鸣。</li>
+                                <li>（4）干货分享：具有指导性，能够帮助用户解决特定问题。</li>
+                                <li>（5）热点文案：结合热点话题或流行事件，给视频带来巨大流量。</li>
+                                <li>（6）影视文案：巧妙应用经典影视令人印象深刻台词带动用户情绪。</li>
+                            </ul>
+                            <div class="m-titlebox f-mgt10">
+                                <h2 class="u-title2" style="line-height: 48px;">优秀文案示例：</h2>
+                            </div>
+                            <ul class="copywriting">
+                                <li><i class="iconfont icon-huabi"></i>只需5个动作，7天后别人都问你脸怎么变小了！</li>
+                                <li><i class="iconfont icon-huabi"></i>为什么说人类可能是宇宙第一文明?</li>
+                                <li><i class="iconfont icon-huabi"></i>猫咪也开始有身材焦虑了！</li>
+                                <li><i class="iconfont icon-huabi"></i>解锁剩米饭的神仙吃法，剩米饭做鸡腿！</li>
+                                <li><i class="iconfont icon-huabi"></i>浅仿一下泰版藤堂静妆容，普通人画这个绝了！</li>
+                                <li><i class="iconfont icon-huabi"></i>朋友们，一定听过这首小调吧。</li>
+                            </ul>
+                        </div>
+                        <!-- 3 -->
+                        <div class="f-mgt20 f-mgl20" v-show="context.guideType==3">
+                            <div class="m-titlebox">
+                                <h2 class="u-title2" style="line-height: 48px;">短视频作品周数据</h2>
+                            </div>
+                            <div class="flex-con echart-item">
+                                <div id="echartA" style="height:200px;width:600px;margin:0 auto;"></div>
+                            </div>
+                            <div class="m-titlebox">
+                                <h2 class="u-title2" style="line-height: 48px;">短视频作品日数据</h2>
+                            </div>
+                            <div class="flex-con echart-item">
+                                <div id="echartB" style="height:200px;width:600px;margin:0 auto;"></div>
+                            </div>
+                        </div>
+                        <!-- 4 -->
+                        <div class="f-mgt20 f-mgl20" v-show="context.guideType==4">
+                            <div class="m-titlebox">
+                                <h2 class="u-title2" style="line-height: 48px;">短视频平台统计</h2>
+                            </div>
+                            <div class="flex-con echart-item">
+                                <div class="echart-item-hd">短视频app渗透排行榜及同比变化</div>
+                                <div id="echartC" style="height:450px;width:600px;margin:0 auto;"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="guide-publish-side f-mgl20">
+                        <div class="m-titlebox">
+                            <div class="u-title">短视频发布设置</div>
+                            <!-- <div class="u-title"><em class="driver"></em>短视频发布设置</div> -->
+                        </div>
+                        <table class="ap-tableform" id="tableform">
+                            <tbody>
+                                <tr>
+                                    <th>文案内容：</th>
+                                    <td>
+                                        <input type="text" v-model="context.saveEntity.Content" data-check="required:true"
+                                            maxlength="30" style="width:336px;">
+                                        <small class="f-cgray"><em v-text="context.saveEntity.Content.length" style="font-style:normal;"></em>/30</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>封面上传：</th>
+                                    <td>
+                                        <div class="f-clear upload-aligns">
+                                            <div class="uploader-box  upimg f-left" style="width:210px;height:140px;"
+                                                id="divCover">
+                                                <img name="coverPhoto" width="150" height="112" class="f-left" v-if="context.saveEntity.CoverImage!=''"
+                                                    v-bind:src="context.imgurl+context.saveEntity.CoverImage">
+                                                <div id="ImgUpload"></div>
+                                                <input id="hidCommodityAuxiliary" type="hidden" v-model="context.saveEntity.CoverImage"
+                                                    data-check="required:true" data-checkmsg="required:'请上传图片'" target="ImgUpload" />
+                                            </div>
+                                            <small class="f-mgl10 f-left f-cgray">图片要求：<br>
+                                                1. 大小不超过1M；<br>
+                                                2. 支持jpg、jpeg、png。<br>
+                                            </small>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>发布时间：</th>
+                                    <td>
+                                        <div class="radio-checkbox-box col3">
+                                            <ul class="f-clear">
+                                                <li v-for="(item,index) in context.weekList">
+                                                    <i v-on:click="context.btnWeek(item.value)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PublishWeek.indexOf(item.value)>-1}"></i><span
+                                                        v-bind:id="'PublishWeek'+index">{{item.value}}</span></li>
+                                                <input id="hidWeek" type="hidden" v-model="context.saveEntity.PublishWeek"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="PublishWeek6" />
+                                            </ul>
+                                            <ul class="f-mgt10">
+                                                <!-- <li class="l">
+                                                    <input type="time" data-check="required:true" style="width:150px;"
+                                                        v-model="context.saveEntity.PublishTime" maxlength="6"
+                                                        placeholder="选择时间"></span>
+                                                </li> -->
+                                                <li class="timebox">
+                                                    <!-- <input type="time" style="width:150px;" placeholder="选择时间"></span>  -->
+                                                    <el-time-picker id="elPublishTime" v-on:change="context.btnTimeSelect();" v-model="context.saveEntity.PublishTime"
+                                                        format="HH:mm" placeholder="请选择时间">
+                                                    </el-time-picker><span></span>
+                                                    <input id="hidPublishTime" type="hidden" v-model="context.saveEntity.PublishTime"
+                                                        data-check="required:true" data-checkmsg="required:'请选择'"
+                                                        target="elPublishTime" />
+                                                </li>
+                                            </ul>
+
+
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>发布平台：</th>
+                                    <td>
+                                        <div class="radio-checkbox-box col3">
+                                            <ul class="f-clear">
+                                                <li v-for="(item,index) in context.platList" v-bind:id="'PublishPlatform'+index">
+                                                    <i v-on:click="context.btnPlatform(item.value)" v-bind:class="{'u-checkbox':true,'icon-checkboxsel':context.saveEntity.PublishPlatform.indexOf(item.value)>-1}"></i>{{item.value}}</li>
+                                                <input id="hidPlatform" type="hidden" v-model="context.saveEntity.PublishPlatform"
+                                                    data-check="required:true" data-checkmsg="required:'请选择'" target="PublishPlatform6" />
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="f-mgt20 f-tac btns">
+                            <a class="u-button default" v-on:click="context.btnBefore()">上一步</a>
+                            <a class="u-button primary" v-on:click="context.btnSave()">确定并下一步</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

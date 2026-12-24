@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        // document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        //document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+       // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="' + sessionStorage.version + '>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../../js/html2canvas.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/FileSaver.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jszip/jszip.js?v=' + sessionStorage.version + '"><\/script>')
+
+        document.write('<script src="../viewmodels/exportimg.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <style>
+        body, button, input, select, textarea {
+           font: 14px/1.4 微软雅黑;
+           color: #657296;
+           line-height: 24px;
+    }
+    body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,p,blockquote,th,td,hr,button,article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section {
+       margin:0; padding:0; word-break:break-all; word-wrap: break-word;
+   }
+   address,caption,cite,code,dfn,th,var,i,small {
+       font-style:normal;
+       font-weight:400;
+   }
+   /**按钮*/
+   .u-button, a.u-button { display: inline-block; color: #3a58e3;border:0; min-width:80px; padding:0px 10px; line-height: 32px; text-align: center; border-radius:4px; margin: 0 5px; }
+   .u-button.long{min-width: 200px;}
+   .u-button:hover, a.u-button:hover { opacity: 0.8;}
+   .u-button.default {color: #3a58e3; border:1px solid #3a58e3; background: #fff;}
+   .u-button.primary,.u-button.primary:hover { background-image: linear-gradient(to bottom, #3a58e3 , #3a58e3); color: #fff;}
+   .m-btns,
+   .lay-m-btns { padding:10px 0; text-align: center; }
+
+   .f-mgt10 {margin-top: 10px;}
+   .f-mgt20{margin-top: 20px;}
+   .f-mgl20{margin-left: 20px;}
+   .f-pdt20{padding-top: 20px;}
+   .f-pd20{padding: 20px;}
+   .f-pd10{padding:10px;}
+
+   .m-vcenter-hcenter {display: flex; display: -webkit-flex;justify-content: center;-webkit-justify-content: center;align-items: center;-webkit-align-items: center;}
+   .display-flex {display: -webkit-box;display: -webkit-flex;display: -ms-flexbox;display: flex;}
+   .f-layerpd { padding:20px; flex: 1; overflow: auto;}
+   .f-layerpd + .m-btns {border-top: 1px solid #ddd; background-color: #f8f8f8;}
+   .f-layerpd .m-btns {padding: 15px 0;position: absolute;left:0;right:0;bottom:0;overflow: hidden;border-top:1px solid #ededed;}
+   .m-bottom-pop { padding: 15px 0;}
+   .f-cgray,a.f-cgray { color: #666!important;} 
+   .f-cgray .icon-tishi,
+   .f-cgray .icon-tishi + small{color:#ff4141;}
+   .f-cgray .icon-tishi + small{padding-left: 3px;}
+   .iconfont {
+       font-family: "iconfont" !important;
+       font-size: 16px;
+       font-style: normal;
+       -webkit-font-smoothing: antialiased;
+       -moz-osx-font-smoothing: grayscale;
+   }
+   [class^="icon-"],[class*=" icon-"]{font-family:"iconfont";font-size:16px;font-weight:normal;font-style:normal;text-decoration:inherit;-webkit-font-smoothing:antialiased;}
+   [class^="icon-"]:before,[class*=" icon-"]:before{ display: inline-block; text-decoration:inherit;speak:none}
+   .m-nodata { position: relative; text-align: center; width:233px; height:266px; margin:20px auto 0;}
+   .m-nodata::before { position: absolute; content: ""; display:block; width:233px; height:266px; left:50%; margin-left:-100px; top: 0; background: url(../../images/common/nodata.png) no-repeat center center; background-size: 100% 100%; }
+   .m-nodata::after { content: '暂无数据'; position: absolute; bottom:0; left: 0; right: 0; display: block; font-size: 16px; text-align: center;}
+   .border {  border: 1px solid rgba(101,113,254,.2);}
+   .u-radio, .u-checkbox { display: inline-block;  background: url(../../images/common/icons.png) -9999px -9999px no-repeat; cursor: pointer;margin-right: 2px;}
+   .u-checkbox {  width: 16px; height: 16px; background-position: right 0; vertical-align: middle;}  
+   .u-checkbox.icon-checkboxsel { background-position:right -25px; }
+   *, :after, :before { box-sizing: border-box; -o-box-sizing: border-box;-ms-box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-sizing: border-box;}
+   form { display: block; /*height: 100%;*/ padding-top: 1px;}
+
+   .m-tag a,.m-tag span ,
+   .title-tag{ text-decoration: none; display: inline-block; padding:3px 15px; margin-right:8px; margin-bottom: 5px;  border: solid 1px rgba(58,88,227,.2); background:rgba(58,88,227,.1); color:#666; border-radius:5px; white-space:nowrap; position:relative;}
+   .m-tag a i,.m-tag span { margin-right: 5px;}
+   /* 复选框 单选框 */
+   .radio-checkbox-box > ul{flex-wrap: wrap;}
+   .radio-checkbox-box > ul li{float:left;width:calc(15% - 10px);margin-right: 10px;line-height: 30px;display: flex;align-items: center;}
+
+   .radio-checkbox-box.col2 > ul  li {width:calc(45% - 10px);}
+
+
+
+   .radio-checkbox-box  div.display-flex div{width:80px;text-align: right;}
+   .radio-checkbox-box  div.display-flex ul{flex:1;}
+   .radio-checkbox-box.nofloat li { float: none; width:calc(100% - 10px);}
+   .radio-checkbox-box.autow > ul li { width: auto; min-width: 80px;}
+
+   /* 表单 */
+   .ap-tableform { width:100%;}
+   .ap-tableform td,.ap-tableform th { padding:9px 5px; line-height:1.8; vertical-align: top;}
+   .ap-tableform th { text-align:right; white-space:nowrap;}
+   .ap-tableform th.f-tal,.ap-tableform td.f-tal {text-align: left;}
+   .ap-tableform th.f-tac,.ap-tableform td.f-tac {text-align: center;}
+   .ap-tableform.inner th,.ap-tableform.inner td {padding:3px 3px;} 
+   .ap-tableform.bg th { background: rgba(58,124,254,.1); padding-right: 5px; vertical-align: middle;}
+   .ap-tableform.bg th,.ap-tableform.bg td { border:2px solid #fff;}
+   .ap-tableform td textarea { margin-right: 5px;}
+   .ap-tableform.bor th,.ap-tableform.bor td { border:1px solid #fff;}
+
+   .module-preview > div {border-radius: 4px;}
+   .module-preview > div .u-title{padding:5px 10px;background-color: rgba(58,88,227,.2);}
+   .module-preview > div ul{padding:10px 15px;}
+   .module-preview > div ul li{display: flex;align-items: center;}
+   .img-preview{flex:1;}
+
+   .img-preview-box .tag-title-box:first-child,
+   .img-preview-box .tag-title-box:only-child{margin-top: 0;}
+   .personanalysis{display: flex;}
+   .personanalysis li{border:1px solid rgba(58,88,227,.3);padding:10px;border-radius: 4px;margin-bottom:10px;position: relative;background-color: #fff;}
+   .personanalysis .person img{width:100px;}
+   .personanaly-right li::before,
+   .personanaly-right li::after,
+   .personanaly-left li::before,
+   .personanaly-left li::after{content:"";width: 0;height: 0;position: absolute;top:10px;border-top: 8px solid transparent;border-bottom: 8px solid transparent;z-index: 5;}
+   .personanaly-left li::before,
+   .personanaly-left li::after{border-left: 8px solid rgba(58,88,227,.3);right:-8px;}
+   .personanaly-left li::before{border-left: 8px solid white;right:-6px;z-index: 9;}
+   .personanaly-right li::after{border-right: 8px solid rgba(58,88,227,.3);left:-8px;}
+   .personanaly-right li::before{border-right: 8px solid white;left:-6px;z-index: 9;}
+   .m-showbox { border-radius: 5px; position: relative; border: 1px dashed rgba(58,88,227,.5);background-color: #fff;}
+   .m-showbox.marketpotent{flex-wrap: wrap;}
+   .m-showbox.marketpotent dl{width:calc(50% - 10px);height:90px;margin:0 10px 10px 0;}
+   .m-showbox.marketpotent dl dt,.m-showbox.marketpotent dl dt img{height:90px;width: 90px;}
+   .m-showbox.marketpotent.l dl{width:100%;margin-right:0;}
+
+   .cols-bar{padding:0;height:20px;line-height:20px;background:rgba(101,113, 254, .3);}
+
+   .tag-title-box .u-tag-title span{padding:5px 10px;border-radius: 4px 4px 0 0;color:#fff;display: block;width:110px;text-align:center;}
+   .tag-title-box .u-tag-title + div{box-shadow: 3px 0 6px rgba(114,114,136,0.1); border-radius: 4px;border-style: solid;}
+   .u-tag-inner-title span{background: rgba(101,113, 254,.2);padding:5px;border-radius: 4px;width:30px;text-align: center;display: block;}
+   .onsite-promo-border li{border:1px solid rgba(101,113, 254,.2);padding:10px;border-radius: 4px;flex-direction: column;align-items: self-start!important;}
+   .onsite-promo-border li small{color:#999;padding-left: 20px;}
+
+   .tag-title-box .u-tag-title.inner + div .driver,.u-tag-title.inner span{background: rgba(58,88,227,1);;}
+   .tag-title-box .u-tag-title.outside + div .driver,.u-tag-title.outside span{background: rgba(58,88,227,1);;}
+   .tag-title-box .u-tag-title.inner + div{border-color: rgba(58,88,227,.1);}
+   .tag-title-box .u-tag-title.outside + div{border-color:  rgba(58,88,227,.1);}
+   .tag-title-box .u-tag-title.inner + div.active{border-color:rgba(58,88,227,.3);}
+
+   .pptlist-box li,.pptlist-box >div{display: flex;align-items: center;padding:5px 0;}
+   .pptlist-box .icon-ppt{color:#d24122;font-size:32px;margin-right: 5px;}
+
+   
+   .item-nmedia-preview{height: calc(100vh - 380px);overflow-y: auto;}
+   .icon-print-view{font-size: 120px;color:#ddd;height:100px;}
+   .pptbox-preview{height:calc(100vh - 410px);display: flex;flex-direction: column;align-items: center;justify-content: center;color:#aaa;}
+   .export-imgwrapper .compete-item{position: relative;}
+   .export-imgwrapper .m-showbox i{position: absolute;top:10px;right:10px;}
+   .peopel-tags{display: flex;align-items: center;justify-content: center;}
+   .peopel-tags span{display: block;text-align: center;}
+   .peopel-tags .people img{width:80px;}
+   .fee-promo-channel li{border:1px solid #dcdcdc;border-radius:4px;background-color:#fff;padding:5px 10px;margin-bottom: 10px;display: flex;position: relative;;align-items: center;}
+   .fee-promo-channel li img{width:30px;height:30px;margin-right:5px;}
+
+   </style>
+</head>
+
+<body id="tee" style="height: 2000;">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <p class="f-cgray"><i class="iconfont icon-tishi"></i><small>选中需要导出图片的模块，点击导出即可。</small></p>
+            <div class="m-formbox export-imgwrapper display-flex module-preview f-mgt10">
+                <div class="border" style="min-height: 433px;">
+                    <div class="u-title">模块</div>
+                    <ul>
+                        <li v-for="(item,index) in context.moduleList" v-on:click="context.btnSel(index);">
+                            <i class="u-checkbox" v-bind:class="item.isSel?'icon-checkboxsel':''"></i>
+                            <span v-text="item.title"></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="f-mgl20 img-preview border">
+                    <div class="u-title">预览</div>
+                    <div class="f-pd20 img-preview-box" style="overflow-y: auto;height:433px;" id="divReview"
+                        v-bind:class="context.showLen==0?'m-vcenter-hcenter':''">
+                        <div class="m-nodata" v-if="context.showLen == 0"></div>
+                        <div class="tag-title-box f-mgt10" v-if="context.moduleList[0].isSel" id="divVideoPublish">
+
+                            <div class="u-tag-title inner"><span>短视频发布</span></div>
+                            <div class="m-showbox f-pd10" style="background-color:#fff;" v-bind:class="context.isSel?'active':''">
+                                <table width="100%" class="ap-tableform">
+                                    <tbody>
+                                        <tr>
+                                            <th width="80">发布平台：</th>
+                                            <td><img v-for="(item,index) in context.publishPlatList" v-bind:src="'../../images/common/'+item"
+                                                    style="width:30px;height: 30px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="80">视频标题：</th>
+                                            <td v-text="context.viewEntity.ReleaseTitle"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="80" class="f-vt">视频简介：</th>
+                                            <td>
+                                                <div v-text="context.viewEntity.VideoIntroduction"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="80">视频标签：</th>
+                                            <td>
+                                                <div class="m-tag">
+                                                    <span v-for="(item,index) in context.tagList" v-text="item"></span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th width="80">发布时间：</th>
+                                            <td>
+                                                <span v-text="context.viewEntity.PublishDate"></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tag-title-box f-mgt20" v-if="context.moduleList[1].isSel" id="divThemes">
+                            <div class="u-tag-title inner"><span>营销主题策划</span></div>
+                            <div class="m-showbox f-pd10" style="background-color:#fff;">
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <th width="80">营销主题：</th>
+                                            <td v-text="context.viewEntity.MarketThemes"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="80">营销目标：</th>
+                                            <td v-text="context.viewEntity.MarketObjectives"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tag-title-box f-mgt20" v-if="context.moduleList[2].isSel" id="divUserAnalysis">
+                            <div class="u-tag-title inner"><span style="border-radius:4px 4px 0 0;">用户分析</span></div>
+                            <div class="m-showbox f-pd10 m-vcenter-hcenter personanalysis">
+                                <div class="person">
+                                    <!-- 女性 -->
+                                    <!-- <img src="../../images/student/female.png">  -->
+                                    <img src="../../images/student/male.png">
+                                </div>
+                                <ul class="personanaly-right f-mgl20">
+                                    <li v-for="(item,index) in context.userPortraitList" v-text="item"></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tag-title-box f-mgt20" v-if="context.moduleList[3].isSel" id="divPromtioion">
+                            <div class="u-tag-title inner"><span>营销推广策划</span></div>
+                            <div class="m-showbox f-pd10 display-flex peopel-tags" style="background-color:#fff;">
+                                <table width="100%" class="ap-tableform">
+                                    <tbody>
+                                        <tr>
+                                            <th width="120">免费推广渠道：</th>
+                                            <td v-text="context.viewEntity.FreeChannel"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="120" class="f-vt">付费推广渠道：</th>
+                                            <td>
+                                                <div class="radio-checkbox-box col2 fee-promo-channel">
+                                                    <ul class="f-clear">
+                                                        <li class="f-clear" v-for="(item,index) in context.paymentChannelList">
+                                                            <img v-bind:src="'../../images/student/'+item.img">
+                                                            <span v-text="item.platName"></span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnExport">导出</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

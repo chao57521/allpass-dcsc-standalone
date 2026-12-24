@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/stockwarningdeal.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox">
+                <table class="ap-tableform" width="100%" id="tableform">
+                    <tbody>
+                        <tr>
+                            <th width="100">处理措施：</th>
+                            <td>
+                                <dl>
+                                    <dt class="title-tag"><span>采购订货</span></dt>
+                                    <dd class="display-flex">
+                                        <div>订货数量：</div>
+                                        <input type="text" placeholder="请输入" v-model="context.goodsNum" maxlength="6"
+                                            data-check="pint:true,minvalue:1,maxvalue:1000" style="width:100px;">
+                                        <small v-text="'预计到达天数：'+context.expectedDay+'天'"></small>
+                                    </dd>
+                                </dl>
+                                <dl class="f-mgt20">
+                                    <dt class="title-tag"><span>商品促销</span></dt>
+                                    <dd class="display-flex">
+                                        <div>促销方式：</div>
+                                        <div>
+                                            <span><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.PromotionWay=='优惠券'}"
+                                                    v-on:click="context.btnRadio('PromotionWay','优惠券')"></i>优惠券</span>
+                                            <span class="f-mgl20"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.PromotionWay=='商品折扣'}"
+                                                    v-on:click="context.btnRadio('PromotionWay','商品折扣')"></i>商品折扣</span>
+                                            <span class="f-mgl20" id="PromotionWay2"><i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.PromotionWay=='满减'}"
+                                                    v-on:click="context.btnRadio('PromotionWay','满减')"></i>满减</span>
+                                        </div>
+                                    </dd>
+                                </dl>
+                                <dl class="f-mgt20">
+                                    <dt class="title-tag"><span>商品状态修改</span></dt>
+                                    <dd class="display-flex">
+                                        <div>商品状态：</div>
+                                        <div id="divGoodStatus">
+                                            <span>
+                                                <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.GoodStatus=='下架'}"
+                                                    v-on:click="context.btnRadio('GoodStatus','下架')"></i>下架</span>
+                                            <span class="f-mgl20" id="GoodStatus1">
+                                                <i class="u-radio" v-bind:class="{'icon-radiosel':context.saveEntity.GoodStatus=='预售'}"
+                                                    v-on:click="context.btnRadio('GoodStatus','预售')"></i>预售
+                                                <input type="text" placeholder="请输入" v-model="context.presellDay"
+                                                    maxlength="6" v-bind:data-check="context.saveEntity.GoodStatus=='预售'?'required:true,pint:true,minvalue:1,maxvalue:100':null"
+                                                    style="width:100px;" v-show="context.saveEntity.GoodStatus=='预售'">
+                                                <em v-show="context.saveEntity.GoodStatus=='预售'">天</em>
+                                            </span>
+                                        </div>
+                                    </dd>
+                                </dl>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.btnCancel">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnConfirm">确定</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>

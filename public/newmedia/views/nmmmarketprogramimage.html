@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v=' + sessionStorage.version + '">')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v=' + sessionStorage.version + '">')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v=' + sessionStorage.version + '">')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../js/commonenum.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v=' + sessionStorage.version + '"><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/nmmmarketprogramimage.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox" style="margin:0 auto;width: 600px;">
+
+
+                <table id="image" cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform"
+                    style="table-layout: fixed;">
+                    <tbody>
+                        <tr>
+                            <th width="120">平台选择：</th>
+                            <td>
+                                <div class="radio-checkbox-box">
+                                    <ul class="display-flex">
+                                        <li v-for="(item, index) in context.PlatformSelected" :key="index">
+                                            <img v-bind:src="context.formatimgSrc(item)"
+                                                style="vertical-align: middle;width: 30px;"></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">视频标题：</th>
+                            <td>
+                                {{context.ReleaseTitle}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">视频简介：</th>
+                            <td>
+                                {{context.VideoIntroduction}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">视频标签：</th>
+                            <td>
+                                {{context.VideoTag}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">发布时间：</th>
+                            <td>
+                                {{context.PublishDate}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+                <table id="image2" cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform"
+                    style="table-layout: fixed;">
+                    <tbody>
+                        <tr>
+                            <th width="120">营销主题：</th>
+                            <td>
+                                {{context.MarketThemes}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">营销目标：</th>
+                            <td>
+                                {{context.MarketObjectivesContent}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table id="image3" cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform"
+                    style="table-layout: fixed;">
+                    <tbody>
+                        <tr>
+                            <td>
+                                {{context.Sex}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                {{context.Age}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                {{context.SpendingPower}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                {{context.Colony}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table id="image4" cellpadding="0" cellspacing="0" border="0" width="100%" id="" class="ap-tableform"
+                    style="table-layout: fixed;">
+                    <tbody>
+                        <tr>
+                            <th width="120">免费推广渠道：</th>
+                            <td>
+                                {{context.FreeChannel}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">付费推广渠道：</th>
+                            <td>
+                                <span v-for="(item,index) in context.PaymentChannel">{{item.name}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-bottom-pop f-tac border-top">
+            <button type="button" id="cancelBtn" v-on:click="context.cancel()" class="u-button default">取消</button>
+            <button type="button" id="butSave" v-on:click="context.save()" class="u-button primary">保存</button>
+        </div>
+    </form>
+</body>
+
+</html>

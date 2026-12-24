@@ -119,7 +119,7 @@ var AllpassHVE;
                     //     self.SpecTextValue.push(item)
                     // })
                     self.basicInfo.imageTitle = data1.ImageTitle;
-                    self.MaterialList = data1.MaterialList;
+                    self.MaterialList = data1.MaterialList || "";
                 }
                 var res = [];
                 if (data.Table1.length > 0) {

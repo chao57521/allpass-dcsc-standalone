@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <script>
+        document.write('<link rel="stylesheet" href="../../styles/core/base.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/core/common.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../styles/stu/stu.css?v="' + sessionStorage.version + '>')
+        document.write('<link rel="stylesheet" href="../../iconfont/iconfont.css?v="' + sessionStorage.version + '>')
+        // document.write('<link rel="stylesheet" href="../../ap_ui/widget/datepicker/styles/datepicker.css?v="'+sessionStorage.version+'>')
+    </script>
+
+    <!--UI框架-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/vue2.0/vue.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/axios.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_page.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_core/ap_ui.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/input/viewmodels/ap_input.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/button/viewmodels/ap_button.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/select/viewmodels/ap_select.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+    <!--基础js-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/signalr.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/jsencrypt.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/base64.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/Thread.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/lodash-min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/template/ap_template.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/basic/es6-promise.auto.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/jquery/jquery.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_ui/widget/validate/viewmodels/ap_validate.js?v=' + sessionStorage.version + '"><\/script>')
+    </script>
+    <!--数据埋点和上传-->
+    <script>
+        document.write('<script src="../../ap_utility/db/ap_db.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajax.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_utility/ajax/ap_ajaxpackage.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--项目公共方法-->
+    <script>
+        document.write('<script src="../../ap_scripts/common/acbbcommon.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/acbbconfig.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonfunction.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../js/commonenum.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/common/loginentity.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <!--弹出层-->
+    <script>
+        document.write('<script src="../../ap_scripts/basic/layer/layer.min.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/jz.art.js?v="' + sessionStorage.version + '><\/script>')
+        document.write('<script src="../../ap_scripts/dialog/ap_widget_dialog.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+    <script>
+        document.write('<script src="../viewmodels/benefitpromotion.js?v="' + sessionStorage.version + '><\/script>')
+    </script>
+
+</head>
+
+<body class="bodyScroll">
+    <form>
+        <input type="text" style="display:none">
+        <div class="f-layerpd f-pdt20">
+            <div class="m-formbox disgset">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="ap-tableform" id="tbform">
+                    <tbody>
+                        <tr>
+                            <th width="120">活动类型：</th>
+                            <td>
+                                <div class="radio-checkbox-box col3">
+                                    <ul class="f-clear">
+                                        <li v-for="(item,index) in context.activityTypeList" v-on:click="context.btnRadio('Sex',item.value)">
+                                            <i v-bind:class="{'u-radio':true,'icon-radiosel':context.activityType==item.value}">
+                                            </i><span v-bind:id="'sex'+index" v-text="item.value"></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">活动方式：</th>
+                            <td>
+                                <ap-select id="selActivityWay" swidth="150px" style="z-index:1200px;"
+                                    v-bind:itemcallback="context.btnActivityWay"></ap-select>
+                                <!-- <ap-select id="selPlatWay" swidth="150px" style="z-index:1200px;" v-bind:itemcallback="context.selPlatWayClick"
+                                    v-show="context.actType == 2"></ap-select> -->
+                                <input type="hidden" v-model="context.activityWay" data-check="required:true"
+                                    data-checkmsg="required:'请选择'" id="hidActivityWay" target="selActivityWay">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="120">活动内容：</th>
+                            <!-- 店铺活动 -->
+                            <td v-if="context.activityType == '店铺活动'">
+                                <!-- 优惠券 -->
+                                <div v-if="context.activityWay == '优惠券'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>类型：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li><i class="u-radio" v-bind:class="context.couponType=='代金券'?'icon-radiosel':''"
+                                                        v-on:click="context.btnCoupon('代金券',1);"></i>代金券</li>
+                                                <li><i class="u-radio" v-bind:class="context.couponType=='折扣券'?'icon-radiosel':''"
+                                                        v-on:click="context.btnCoupon('折扣券',1);"></i>折扣券</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>使用条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li class="stu3"><i id="contion1" class="u-radio" v-bind:class="context.userCondition=='不限制'?'icon-radiosel':''"
+                                                        v-on:click="context.btnCoupon('不限制',2);"></i>不限制</li>
+                                                <li class="stu3" style="white-space: nowrap;"><i class="u-radio" v-bind:class="context.userCondition=='满额'?'icon-radiosel':''"
+                                                        v-on:click="context.btnCoupon('满额',2);"></i>满
+                                                    <input type="text" placeholder="请输入" style="width:70px;"
+                                                        v-bind:disabled="context.userCondition!='满额'" v-model="context.couponamount"
+                                                        maxlength="6" v-bind:data-check="context.userCondition=='满额'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null">
+                                                    <a id="contion2">元</a>
+                                                </li>
+                                                <input type="hidden" v-model="context.userCondition" data-check="required:true"
+                                                    data-checkmsg="required:'请选择'" id="stuCon" target="contion2">
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way" v-show="context.couponType=='代金券'" style="padding:0;">
+                                        <span>优惠金额：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li><input type="text" placeholder="请输入" style="width:70px;" maxlength="6"
+                                                        v-model="context.couponvalue" v-bind:data-check="context.couponType=='代金券'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null">元</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way" v-show="context.couponType=='折扣券'" style="padding:0;">
+                                        <span>优惠折扣：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%;">打 <input type="text" placeholder="请输入" style="width:70px;"
+                                                        maxlength="6" v-bind:data-check="context.couponType=='折扣券'?'required:true,intordouble:true,minvalue:1,maxvalue:9.99':null"
+                                                        v-model="context.coupondiscount">折<small class="f-cgray">（最大值9.99）</small></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 满减 -->
+                                <div v-if="context.activityWay =='满减'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>类型：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li><i class="u-radio" v-bind:class="context.fullReduceType=='满额减'?'icon-radiosel':''"
+                                                        v-on:click="context.btnFullReduce('满额减');"></i>满额减</li>
+                                                <li><i class="u-radio" v-bind:class="context.fullReduceType=='满件减'?'icon-radiosel':''"
+                                                        v-on:click="context.btnFullReduce('满件减');"></i>满件减</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- 满额减 -->
+                                    <div class="display-flex promo-list-way" v-show="context.fullReduceType=='满额减'"
+                                        style="padding:0;">
+                                        <span>使用条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">满 <input type="text" placeholder="请输入" style="width:70px;"
+                                                        v-model="context.reduceCondition" v-bind:data-check="context.fullReduceType=='满额减'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null">元，可使用</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way f-mgt10" v-show="context.fullReduceType=='满额减'"
+                                        style="padding:0;">
+                                        <span>优惠金额：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li>减 <input type="text" placeholder="请输入" style="width:70px;" v-model="context.reduceamount"
+                                                        v-bind:data-check="context.fullReduceType=='满额减'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null">元</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- 满件减 -->
+                                    <div class="display-flex promo-list-way" v-show="context.fullReduceType=='满件减'"
+                                        style="padding:0;">
+                                        <span>使用条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">满 <input type="text" placeholder="请输入" v-model="context.fullpieceCondition"
+                                                        v-bind:data-check="context.fullReduceType=='满件减'?'required:true,pint:true,minvalue:1,maxvalue:10':null"
+                                                        style="width:70px;">件，可使用</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way f-mgt10" v-show="context.fullReduceType=='满件减'"
+                                        style="padding:0;">
+                                        <span>优惠折扣：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">打 <input type="text" placeholder="请输入" v-model="context.fullpieceamount"
+                                                        v-bind:data-check="context.fullReduceType=='满件减'?'required:true,intordouble:true,minvalue:1,maxvalue:9.99':null"
+                                                        style="width:70px;">折<small class="f-cgray">（最大值9.99）</small></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 满送赠品 -->
+                                <div v-if="context.activityWay =='满送赠品'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>类型：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li><i class="u-radio" v-bind:class="context.fullSendType=='满额送'?'icon-radiosel':''"
+                                                        v-on:click="context.fullSendClick('满额送');"></i>满额送</li>
+                                                <li><i class="u-radio" v-bind:class="context.fullSendType=='满件送'?'icon-radiosel':''"
+                                                        v-on:click="context.fullSendClick('满件送');"></i>满件送</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- 满额送 -->
+                                    <div class="display-flex promo-list-way" v-show="context.fullSendType=='满额送'" style="padding:0;">
+                                        <span>使用条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">满 <input type="text" placeholder="请输入" v-model="context.fullSendamount"
+                                                        v-bind:data-check="context.fullSendType=='满额送'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null"
+                                                        style="width:70px;">元，可送赠品</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- 满件送 -->
+                                    <div class="display-flex promo-list-way" v-show="context.fullSendType=='满件送'" style="padding:0;">
+                                        <span>使用条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">满 <input type="text" placeholder="请输入" v-model="context.fullSendCondition"
+                                                        v-bind:data-check="context.fullSendType=='满件送'?'required:true,pint:true,minvalue:1,maxvalue:10':null"
+                                                        style="width:70px;">件，可送赠品</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 限时折扣 -->
+                                <div v-if="context.activityWay == '限时折扣'">
+                                    <!-- 活动折扣 -->
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>活动折扣：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%"><input type="text" placeholder="请输入"
+                                                        v-bind:data-check="context.activityWay == '限时折扣'?'required:true,intordouble:true,minvalue:1,maxvalue:9.99':null"
+                                                        style="width:70px;" v-model="context.eventdiscounts">折</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- 活动时间 -->
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>活动时间：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%" v-text="context.examTime"></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 返现 -->
+                                <div v-if="context.activityWay == '返现'">
+                                    <!-- 活动折扣 -->
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>返现力度：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">拍下返 <input type="text" placeholder="请输入" style="width:70px;vertical-align: middle;"
+                                                        v-model="context.redpackets" v-bind:data-check="context.activityWay == '返现'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null">元红包</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 买送 -->
+                                <div v-if="context.activityWay =='买送'">
+                                    <!-- 优惠条件 -->
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>优惠条件：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <ul class="display-flex">
+                                                <li style="width:100%">满 <input type="text" placeholder="请输入" style="width:70px;vertical-align: middle;"
+                                                        v-model="context.buysend" v-bind:data-check="context.activityWay =='买送'?'required:true,pint:true,minvalue:1,maxvalue:10':null">件，送1件</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- 平台活动 -->
+                            <td v-if="context.activityType =='平台活动'">
+                                <!-- 预售活动 -->
+                                <div v-if="context.activityWay == '预售活动'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>活动时间：</span>
+                                        <div class="radio-checkbox-box col2" v-text="context.examTime">
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way">
+                                        <span>预付定金：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <input type="text" placeholder="请输入" v-model="context.downPayment"
+                                                maxlength="6" v-bind:data-check="context.activityWay =='预售活动'?'required:true,intordouble:true,minvalue:1,maxvalue:999.99':null"
+                                                style="width:100px;">元，可享受预售价格
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way f-mgt5" style="padding:0;">
+                                        <span>尾款时限：</span>
+                                        <div class="radio-checkbox-box col2">
+                                            <input type="text" placeholder="请输入" v-model="context.balanceTimeLimit"
+                                                maxlength="6" v-bind:data-check="context.activityWay =='预售活动'?'required:true,pint:true,minvalue:1,maxvalue:20':null"
+                                                style="width:100px;">天
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--跨店满减  -->
+                                <div v-if="context.activityWay == '跨店满减'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>活动时间：</span>
+                                        <div class="radio-checkbox-box col2" v-text="context.examTime">
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way f-mgt5" style="padding:0;">
+                                        <div class="radio-checkbox-box col2">满 <input type="text" placeholder="请输入"
+                                                v-model="context.spendingEnough" maxlength="7" v-bind:data-check="context.activityWay =='跨店满减'?'required:true,intordouble:true,minvalue:1,maxvalue:4999.99':null"
+                                                style="width:100px;">元
+                                            减 <input type="text" placeholder="请输入" v-model="context.derate" maxlength="7"
+                                                v-bind:data-check="context.activityWay =='跨店满减'?'required:true,intordouble:true,minvalue:1,maxvalue:4999.99':null"
+                                                style="width:100px;">元
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--超级红包  -->
+                                <div v-if="context.activityWay == '超级红包'">
+                                    <div class="display-flex promo-list-way" style="padding:0;">
+                                        <span>活动时间：</span>
+                                        <div class="radio-checkbox-box col2" v-text="context.examTime">
+                                        </div>
+                                    </div>
+                                    <div class="display-flex promo-list-way">
+                                        <div class="radio-checkbox-box col2">满 <input type="text" placeholder="请输入"
+                                                v-model="context.superPacket" maxlength="7" v-bind:data-check="context.activityWay =='超级红包'?'required:true,intordouble:true,minvalue:1,maxvalue:4999.99':null"
+                                                style="width:100px;">元
+                                            可用超级红包抵扣
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="m-btns">
+            <ap-button id="cancelBtn" type="button" classname="u-button default" v-on:click.native="context.cancelBut">取消</ap-button>
+            <ap-button id="butSave" type="button" class="u-button primary" v-on:click.native="context.btnComfirm">保存</ap-button>
+        </div>
+    </form>
+</body>
+
+</html>
