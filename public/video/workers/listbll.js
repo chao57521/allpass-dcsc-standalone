@@ -89,6 +89,229 @@ var allpasssvp;
                 });
             });
         };
+        /**
+         * 分页查询分类
+         */
+        listbll.prototype.classifySearchAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "ClassifySearchAPI", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 新增/编辑分类
+         */
+        listbll.prototype.classifySaveAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "ClassifySaveAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 删除分类
+         */
+        listbll.prototype.classifyDeleteAPI = function (args, callback) {
+            var con = { ClassifyID: args };
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "ClassifyDeleteAPI", con, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 修改作品所属分类
+         */
+        listbll.prototype.updateVideoListClassifyID = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "UpdateVideoListClassifyID", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 新建视频作品
+         */
+        listbll.prototype.addVideoList = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "AddVideoList", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 查询素材
+         */
+        listbll.prototype.materialSearchAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "MaterialSearchAPI", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 查询用户素材
+         */
+        listbll.prototype.materialSearchUserIDAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "MaterialSearchUserIDAPI", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 保存素材
+         */
+        listbll.prototype.materialSaveAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "MaterialSaveAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 删除素材
+         */
+        listbll.prototype.deleteMaterialList = function (args, callback) {
+            var con = { MaterialID: args };
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "DeleteMaterialList", con, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 获取素材分类
+         */
+        listbll.prototype.getAllMaterialClassifyList = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "GetAllMaterialClassifyList", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 获取视频信息（编辑页）
+         */
+        listbll.prototype.getVideoInfoAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "GetVideoInfoAPI", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 获取视频详情（素材编辑）
+         */
+        listbll.prototype.getVideoDetail = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.get(url + "GetVideoDetail", { params: args }, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 新增视频场景
+         */
+        listbll.prototype.addVideoDetailAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "AddVideoDetailAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 新增视频场景素材
+         */
+        listbll.prototype.addVideoDetailSourceAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "AddVideoDetailSourceAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 更新视频场景素材
+         */
+        listbll.prototype.updateVideoDetailSourceAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "UpdateVideoDetailSourceAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 保存场景内容
+         */
+        listbll.prototype.contentSaveAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "ContentSaveAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 删除场景内容
+         */
+        listbll.prototype.contentDeleteAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "ContentDeleteAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 删除视频音轨
+         */
+        listbll.prototype.deleteVideoAudio = function (args, callback) {
+            var con = { VideoID: args };
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "DeleteVideoAudio", con, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 删除视频
+         */
+        listbll.prototype.deleteVideoDeleteAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "DeleteVideoDeleteAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 更新视频展示宽度
+         */
+        listbll.prototype.updateVideoListShowWidthAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "UpdateVideoListShowWidthAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 更新视频播放速度
+         */
+        listbll.prototype.updateVideoSpeedAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "UpdateVideoSpeedAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
+        /**
+         * 提交视频作品
+         */
+        listbll.prototype.videoSubmitAPI = function (args, callback) {
+            this.initService("VideoAPI", function (url) {
+                acbbAxioPackage.post(url + "VideoSubmitAPI", args, function (response) {
+                    callback(JSON.parse(response));
+                });
+            });
+        };
         return listbll;
     }(ap.core.worker));
     allpasssvp.listbll = listbll;
